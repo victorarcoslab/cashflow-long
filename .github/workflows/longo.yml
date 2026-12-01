@@ -41,7 +41,8 @@ jobs:
         run: |
           [ -n "$LONGO_ENV" ] || { echo "::error::segredo LONGO_ENV não encontrado neste repositório"; exit 1; }
           printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
-          while IFS='=' read -r k v; do [ -n "$v" ] && echo "::add-mask::$v"; done < longo/.env
+          while IFS='=' read -r k v; do if [ -n "$v" ]; then echo "::add-mask::$v"; fi; done < longo/.env
+          for k in GEMINI_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do grep -q "^$k=." longo/.env || { echo "::error::LONGO_ENV sem a linha $k"; exit 1; }; done
       - name: dependências
         run: |
           pip install -q requests numpy pillow skia-python
@@ -57,9 +58,9 @@ jobs:
       - name: vídeo longo
         run: |
           ARGS=""
-          [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
-          [ "${{ inputs.teste }}" = "1" ] && ARGS="$ARGS --teste"
-          [ "${{ inputs.privado }}" = "1" ] && export LONGO_PRIVADO=1
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          if [ "${{ inputs.teste }}" = "1" ]; then ARGS="$ARGS --teste"; fi
+          if [ "${{ inputs.privado }}" = "1" ]; then export LONGO_PRIVADO=1; fi
           python longo/longo.py run $ARGS
       - name: guarda o estado
         if: always()
