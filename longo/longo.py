@@ -693,6 +693,12 @@ def run(day: str | None, teste: bool):
         if publish:
             step = "publicar"
             when = datetime.fromisoformat(day).replace(hour=int(MODO.get("hora_utc", 20)), tzinfo=timezone.utc)
+            if os.environ.get("LONGO_HORA"):             # rodada avulsa: estreia em outra hora (HH:MM UTC) do mesmo dia
+                hh, mm = (int(x) for x in os.environ["LONGO_HORA"].split(":"))
+                when = when.replace(hour=hh, minute=mm)
+            soon = datetime.now(timezone.utc) + timedelta(minutes=15)
+            if when < soon:                              # a hora já passou ou está em cima: estreia em 15 minutos
+                when = soon.replace(second=0, microsecond=0)
             vid = yt_upload(m / "video.mp4", seo["title"], seo["description"], seo["tags"], when)
             entry.update(video_id=vid, publish_at=when.isoformat())
             try:

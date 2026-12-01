@@ -9,6 +9,7 @@ on:
     inputs:
       date: {description: "data AAAA-MM-DD (vazio = próxima que falta)", default: ""}
       teste: {description: "1 = teste curto, não publica", default: "0"}
+      hora: {description: "hora de estreia HH:MM UTC só desta rodada (vazio = a do modo.json)", default: ""}
       privado: {description: "1 = ensaio: vídeo completo enviado como PRIVADO, sem agendar", default: "0"}
 
 concurrency: {group: longo, cancel-in-progress: false}
@@ -61,6 +62,7 @@ jobs:
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.teste }}" = "1" ]; then ARGS="$ARGS --teste"; fi
           if [ "${{ inputs.privado }}" = "1" ]; then export LONGO_PRIVADO=1; fi
+          if [ -n "${{ inputs.hora }}" ]; then export LONGO_HORA="${{ inputs.hora }}"; fi
           python longo/longo.py run $ARGS
       - name: guarda o estado
         if: always()
