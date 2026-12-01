@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-02",
+ "topic": "The inventory turnover ratio and working capital trap",
+ "title": "The $15,000 Closet: Why Her Retail Business Ran Out of Cash",
+ "premise": "Chloe opens a trendy boutique with $20,000 in savings and a great first month, but she soon finds herself unable to pay for new stock despite having a room full of clothes. The story follows her journey from 'successful' shop owner to the brink of bankruptcy as she learns that unsold inventory isn't an asset—it's a cash graveyard. She eventually discovers the 'Inventory Turnover Ratio' and uses aggressive markdowns to save her business.",
+ "characters": [
+  {
+   "name": "Chloe",
+   "look": "A bright yellow headband and a clipboard"
+  },
+  {
+   "name": "Sarah",
+   "look": "Large green-framed glasses and a minimalist blazer"
+  }
+ ],
+ "numbers": "Initial Savings: $20,000. Fixed Monthly Costs (Rent/Staff): $5,000. Spring Stock Purchase: $15,000 (300 dresses @ $50 each). Sales Goal: $100 per dress. Month 1: 80 dresses sold ($8,000 revenue). Month 1 Cash Balance: $20,000 - $15,000 (Stock) - $5,000 (Rent) + $8,000 (Sales) = $8,000. Month 2: 60 dresses sold ($6,000 revenue). Month 2 Cash Balance: $8,000 - $5,000 (Rent) + $6,000 (Sales) = $9,000. Summer Stock Invoice: $15,000. Cash Shortfall: -$6,000. Unsold Spring Stock: 160 dresses (Book value $8,000, but $0 cash). Markdown Strategy: 160 dresses sold @ $40 (below cost) = $6,400. Final Cash for Summer Stock: $9,000 + $6,400 = $15,400.",
+ "words": 1661,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Chloe is staring at a final notice from her clothing supplier for fifteen thousand dollars, totally panicking right now.",
+     "scene": "Chloe wearing a bright yellow headband and looking stressed while staring at a paper bill inside her bright boutique shop.",
+     "label": "$15,000 Bill"
+    },
+    {
+     "say": "Behind her, the racks are stuffed with beautiful, high-end dresses that she cannot seem to turn into actual spendable money.",
+     "scene": "Chloe holding a clipboard, standing between crowded clothing racks filled with colorful unsold dresses, looking completely overwhelmed.",
+     "label": "Stuffed Racks"
+    },
+    {
+     "say": "She has sixteen thousand dollars worth of inventory on the hangers, but only nine thousand dollars sitting in the bank account.",
+     "scene": "Chloe sitting at a wooden counter, pointing a pen at a bank statement with a sad facial expression, surrounded by clothes.",
+     "label": "$9,000 in Bank"
+    },
+    {
+     "say": "I am technically profitable, she whispers. So why can us pay our bills? Let us go back to when she started.",
+     "scene": "Chloe looking directly forward with a confused expression, holding her yellow headband, while store lights glow softly behind her.",
+     "label": "The Beginning"
+    }
+   ]
+  },
+  {
+   "title": "The Perfect Launch",
+   "beats": [
+    {
+     "say": "Chloe loved fashion and dreamed of owning a boutique, saving up twenty thousand dollars from her previous design job over five years.",
+     "scene": "Chloe holding a piggy bank and smiling happily in a bright, empty retail space with wooden floors and large glass windows.",
+     "label": "$20,000 Savings"
+    },
+    {
+     "say": "She found a cozy storefront on a busy street corner and signed a lease, feeling confident that her style would instantly attract shoppers.",
+     "scene": "Chloe standing outside her new shop with a clipboard, looking up at the storefront sign while holding a shiny set of keys.",
+     "label": "New Lease"
+    },
+    {
+     "say": "To fill the empty racks, she placed her very first major spring stock order for three hundred trendy dresses from a local wholesale vendor.",
+     "scene": "Chloe using a laptop computer on a wooden counter, clicking a button to order bulk clothing from a digital supplier catalog.",
+     "label": "Bulk Order"
+    },
+    {
+     "say": "The dresses cost fifty dollars each, making the total invoice fifteen thousand dollars paid upfront directly to her apparel supplier.",
+     "scene": "Chloe looking at a large shipping invoice on her clipboard, holding a pen with a slightly nervous expression as numbers add up.",
+     "label": "$15,000 Invoice"
+    },
+    {
+     "say": "That left her with just five thousand dollars in cash reserves to cover rent, utilities, and daily living expenses for the coming months.",
+     "scene": "Chloe counting a small stack of paper bills at the cash register, looking down with a cautious and thoughtful facial expression.",
+     "label": "$5,000 Left"
+    },
+    {
+     "say": "Opening day arrived with bright sunshine and colorful balloons tied to the front door, drawing curious pedestrians inside the warm boutique.",
+     "scene": "Chloe wearing her yellow headband and waving happily behind the front counter as cheerful customers walk through the open glass door.",
+     "label": "Opening Day"
+    },
+    {
+     "say": "Her pricing strategy was straightforward: set the retail tag at one hundred dollars per dress to cover costs and generate a healthy margin.",
+     "scene": "Chloe attaching a small price tag that reads one hundred dollars onto the sleeve of a blue dress hanging on a display rack.",
+     "label": "$100 Retail"
+    },
+    {
+     "say": "During the first month, customers loved the collection, and Chloe successfully sold eighty dresses, bringing in eight thousand dollars in total revenue.",
+     "scene": "Chloe handing a shopping bag filled with clothes to a smiling customer across the wooden checkout counter, looking very proud.",
+     "label": "80 Dresses Sold"
+    },
+    {
+     "say": "She felt like a retail mogul watching the cash register fill up with crisp bills after every successful weekend sale and afternoon rush.",
+     "scene": "Chloe opening her cash register drawer and smiling brightly at the neat rows of paper money sitting inside the plastic compartments.",
+     "label": "$8,000 Revenue"
+    },
+    {
+     "say": "Her friends dropped by to congratulate her on the fast start, praising her natural talent for picking winning styles that people adored.",
+     "scene": "Chloe chatting with a friend who wears large green-framed glasses inside the boutique, both laughing and holding coffee cups together.",
+     "label": "First Success"
+    },
+    {
+     "say": "Chloe sells her first eighty dresses and feels like a mogul, but she hasn't looked closely at her actual bank balance yet.",
+     "scene": "Chloe closing her store notebook at the end of the day, turning off the lights while racks of clothes cast long shadows behind her.",
+     "label": "Closing Up"
+    }
+   ]
+  },
+  {
+   "title": "The First Month Mirage",
+   "beats": [
+    {
+     "say": "The morning sun shined through the large front windows as Chloe sat down with her accountant friend Sarah to review the monthly numbers.",
+     "scene": "Chloe and Sarah sitting together at a small table inside the shop, looking at a spreadsheet printed out on a white sheet of paper.",
+     "label": "Reviewing Numbers"
+    },
+    {
+     "say": "Sarah adjusted her large green glasses and pointed out that revenue and actual cash in the bank are two completely different things.",
+     "scene": "Sarah pointing a red pen at the spreadsheet while Chloe listens intently, resting her chin on her hand with a curious look.",
+     "label": "Revenue vs Cash"
+    },
+    {
+     "say": "Let us trace where every single dollar went, Sarah suggested, writing down the starting savings of twenty thousand dollars on a notepad.",
+     "scene": "Sarah writing numbers on a notepad with a pen while Chloe watches closely, holding her clipboard with the yellow headband visible.",
+     "label": "Starting Funds"
+    },
+    {
+     "say": "We subtract the fifteen thousand dollars paid for the initial spring stock, leaving us with five thousand dollars in the business account.",
+     "scene": "Sarah crossing out a line on the notepad while Chloe looks at her bank app on a smartphone screen showing low funds.",
+     "label": "Stock Expense"
+    },
+    {
+     "say": "Then we must pay the monthly fixed costs of five thousand dollars for store rent, staff wages, and electricity bills right on time.",
+     "scene": "Chloe handing a paper check over the counter to a landlord character standing outside the open door with a clipboard.",
+     "label": "Fixed Costs"
+    },
+    {
+     "say": "That left our bank balance at zero before the first sale was even recorded, making things much tighter than Chloe originally expected.",
+     "scene": "Chloe looking at her smartphone calculator with wide eyes and a worried expression as the screen displays a zero balance.",
+     "label": "Zero Balance"
+    },
+    {
+     "say": "Fortunately, the eight thousand dollars from selling eighty dresses came in, bringing the cash balance up to eight thousand dollars total.",
+     "scene": "Chloe smiling slightly as Sarah adds the eight thousand dollar sales figure to the bottom of their financial ledger paper sheet.",
+     "label": "$8,000 Cash"
+    },
+    {
+     "say": "Month two brought slightly slower foot traffic as the initial launch excitement faded away into ordinary weekday shopping patterns.",
+     "scene": "Chloe standing alone behind her empty checkout counter, looking out the quiet street window while holding her yellow headband.",
+     "label": "Month Two"
+    },
+    {
+     "say": "During month two, she managed to sell sixty dresses, generating another six thousand dollars in revenue to help keep the lights on.",
+     "scene": "Chloe scanning a dress barcode with a handheld digital scanner while a customer hands her cash across the wooden counter.",
+     "label": "60 Dresses Sold"
+    },
+    {
+     "say": "After paying another five thousand dollars in fixed rent and costs for month two, her cash balance hovered at nine thousand dollars.",
+     "scene": "Sarah pointing at the final calculation on the notepad, showing nine thousand dollars while Chloe rubs her temples in thought.",
+     "label": "$9,000 Balance"
+    },
+    {
+     "say": "The shop is busy, but Chloe realizes her cash is dwindling much faster than the dresses are leaving the display racks.",
+     "scene": "Chloe standing by the front window looking worried, watching people walk past her boutique without coming inside to browse.",
+     "label": "Cash Dwindling"
+    }
+   ]
+  },
+  {
+   "title": "The Season Change Problem",
+   "beats": [
+    {
+     "say": "Spring was turning quickly into summer, and shoppers were already asking for lighter fabrics, brighter colors, and warm weather styles.",
+     "scene": "A customer holding up a heavy winter-style dress and shaking her head while Chloe stands nearby holding a clipboard with notes.",
+     "label": "Weather Change"
+    },
+    {
+     "say": "Chloe knew she needed to update her inventory immediately or risk losing customers to larger competing clothing stores down the street.",
+     "scene": "Chloe looking through her clothing racks, noticing that many hangers are filled with unsold spring dresses taking up valuable space.",
+     "label": "Need New Stock"
+    },
+    {
+     "say": "She contacted her apparel supplier to order the brand new summer collection, hoping to maintain momentum and keep her boutique thriving.",
+     "scene": "Chloe talking on her smartphone while typing on her laptop computer, looking determined to get the new summer dresses delivered.",
+     "label": "Calling Supplier"
+    },
+    {
+     "say": "The supplier required another fifteen thousand dollars upfront for the upcoming summer stock order, matching her very first seasonal purchase.",
+     "scene": "Chloe staring at her computer screen displaying a new invoice of fifteen thousand dollars from her clothing vendor online.",
+     "label": "New $15,000 Invoice"
+    },
+    {
+     "say": "Chloe opened her banking app and checked her current balance, feeling her stomach drop when she saw the nine thousand dollar figure.",
+     "scene": "Chloe holding her smartphone in both hands with a pale face, looking at the nine thousand dollar balance displayed on screen.",
+     "label": "Only $9,000"
+    },
+    {
+     "say": "Simple math revealed a painful truth: she was facing a severe cash shortfall of six thousand dollars just to buy the new collection.",
+     "scene": "Sarah writing a large subtraction equation on a whiteboard, showing fifteen thousand minus nine thousand equals six thousand shortfall.",
+     "label": "$6,000 Shortfall"
+    },
+    {
+     "say": "How could she be short on cash when her boutique was packed with expensive clothes that people loved during the opening weeks?",
+     "scene": "Chloe throwing her hands up in frustration while standing in the middle of her boutique, surrounded by racks of unsold spring dresses.",
+     "label": "Trapped in Stock"
+    },
+    {
+     "say": "She walked over to the inventory racks and started counting the remaining garments left over from her initial spring collection order.",
+     "scene": "Chloe walking slowly down the clothing aisle, counting dresses one by one on the metal hangers with her yellow headband on.",
+     "label": "Counting Inventory"
+    },
+    {
+     "say": "To her shock, there were still one hundred sixty unsold spring dresses hanging neatly on the racks gathering dust every single day.",
+     "scene": "A close-up shot of densely packed clothing hangers with colorful price tags, showing an overwhelming amount of unsold inventory.",
+     "label": "160 Unsold Dresses"
+    },
+    {
+     "say": "Those dresses had a book value of eight thousand dollars on paper, but they contributed zero dollars of spendable cash to her bank.",
+     "scene": "Chloe looking at a price tag on a dress, realizing that paper value does not pay the supplier invoice sitting on her desk.",
+     "label": "Book Value Only"
+    },
+    {
+     "say": "Her supplier sends the invoice for the summer collection, and the amount is nearly double what Chloe has left in the bank.",
+     "scene": "Chloe looking at the final past-due payment notice on her counter while holding her head in her hands with deep concern.",
+     "label": "Supplier Notice"
+    }
+   ]
+  },
+  {
+   "title": "Assets You Can't Spend",
+   "beats": [
+    {
+     "say": "Panicking, Chloe called her old friend Sarah, a veteran retail accountant who always wore large green framed glasses.",
+     "scene": "Chloe holding her smartphone to her ear with a worried expression, standing next to clothing racks inside her quiet boutique.",
+     "label": ""
+    },
+    {
+     "say": "Sarah arrived ten minutes later carrying a minimalist black blazer and a warm cup of coffee for Chloe.",
+     "scene": "Sarah walking into the boutique carrying a coffee cup, smiling warmly at Chloe while wearing her distinctive green framed glasses.",
+     "label": ""
+    },
+    {
+     "say": "Chloe pointed dramatically at the overflowing racks of spring dresses, venting her deep frustration about the sudden cash crisis.",
+     "scene": "Chloe gesturing frantically toward the stuffed clothing racks, while Sarah looks closely at the garments with a calm expression.",
+     "label": ""
+    },
+    {
+     "say": "Sarah gently set her coffee cup down on the wooden counter and asked to see the shop financial records.",
+     "scene": "Sarah placing her paper coffee cup on the checkout counter next to Chloe's open clipboard containing handwritten ledger pages.",
+     "label": ""
+    },
+    {
+     "say": "Sarah flipped through the pages of expenses, sales figures, and supplier invoices without saying a word of judgment.",
+     "scene": "Sarah turning the pages of the clipboard ledger, wearing her green framed glasses while scanning the columns of numbers.",
+     "label": ""
+    },
+    {
+     "say": "You think you are rich because your balance sheet shows eight thousand dollars in unsold spring inventory.",
+     "scene": "Sarah tapping her pen against the ledger paper, looking directly at Chloe who stands nearby with crossed arms.",
+     "label": "Asset Myth"
+    },
+    {
+     "say": "Sarah explained that inventory sitting on a rack is not actual money that you can use to pay rent.",
+     "scene": "Sarah gesturing toward the dusty dresses hanging on the metal rack while speaking calmly to Chloe in the shop aisle.",
+     "label": ""
+    },
+    {
+     "say": "An asset is only valuable if it converts into cash quickly enough to keep your business operations running smoothly.",
+     "scene": "Chloe listening intently to Sarah, resting her chin on her hand with a realization dawning on her tired face.",
+     "label": ""
+    },
+    {
+     "say": "If clothes sit in the back room for months, they stop being merchandise and start becoming a financial trap.",
+     "scene": "Sarah pointing toward a dark corner of the boutique storage area where extra boxes of clothing are stacked high.",
+     "label": ""
+    },
+    {
+     "say": "Retail survival depends entirely on how fast you buy, sell, and replace your merchandise throughout the selling season.",
+     "scene": "Chloe nodding slowly as Sarah draws a simple timeline diagram on a small notepad resting on the counter.",
+     "label": ""
+    },
+    {
+     "say": "Sarah stopped writing, looked up over her green glasses, and asked Chloe what her inventory turnover ratio was.",
+     "scene": "Sarah staring intently at Chloe over her green framed glasses, holding a pen above the notepad with a curious look.",
+     "label": "Turnover Ratio"
+    }
+   ]
+  },
+  {
+   "title": "The Math of Turnover",
+   "beats": [
+    {
+     "say": "Chloe blinked in total confusion, admitting she had never heard that phrase during her entire time in business.",
+     "scene": "Chloe scratching her head with a confused expression, standing next to Sarah who holds her notepad with a patient smile.",
+     "label": ""
+    },
+    {
+     "say": "Sarah grabbed a fresh sheet of paper and wrote down the formula for calculating annual inventory turnover rates.",
+     "scene": "Sarah writing numbers and arrows on a fresh piece of paper using a black marker while Chloe watches closely.",
+     "label": "COGS / Average"
+    },
+    {
+     "say": "The calculation takes your total cost of goods sold and divides it by the average inventory value over time.",
+     "scene": "Sarah pointing to the equation she just wrote on the paper, explaining the retail math concept step by step.",
+     "label": "Inventory Math"
+    },
+    {
+     "say": "This simple number tells a business owner how many times their entire stock is sold and replaced annually.",
+     "scene": "Chloe holding her clipboard, trying to copy down the formula while standing behind the wooden checkout counter.",
+     "label": ""
+    },
+    {
+     "say": "Healthy boutiques typically turn their inventory over four to six times every single year to stay profitable.",
+     "scene": "Sarah drawing a small chart on the paper showing upward sloping lines representing healthy retail cash flow cycles.",
+     "label": "4-6x Target"
+    },
+    {
+     "say": "Together, they plugged Chloe's numbers into the formula based on her first two months of actual store operations.",
+     "scene": "Chloe and Sarah leaning in close over the checkout counter, working together on the financial calculation using a calculator.",
+     "label": ""
+    },
+    {
+     "say": "The result popped up on the calculator screen, and both of them stared at the decimal point in disbelief.",
+     "scene": "Chloe looking down at a small calculator screen with wide eyes, while Sarah places a comforting hand on her shoulder.",
+     "label": "Low Result"
+    },
+    {
+     "say": "Chloe had a turnover ratio of less than one point five, meaning her stock moved at a glacial pace.",
+     "scene": "Chloe looking stressed as she taps the calculator buttons again, confirming the shockingly low ratio number on the display.",
+     "label": "1.5 Ratio"
+    },
+    {
+     "say": "At this rate, it would take her nearly a full year to sell the remaining spring collection dresses.",
+     "scene": "Chloe walking slowly past the endless rows of unsold spring dresses, realizing how long those garments would sit there.",
+     "label": "One Full Year"
+    },
+    {
+     "say": "Summer collection shipments were scheduled to arrive in just two weeks, making her current timeline completely impossible.",
+     "scene": "Sarah pointing at a calendar hanging on the boutique wall, highlighting a circled date only fourteen days away.",
+     "label": "2 Weeks Left"
+    },
+    {
+     "say": "Chloe felt her heart sink as she realized her lovely spring dresses were basically financial anchor weights holding her back.",
+     "scene": "Chloe sitting down on a stool behind the counter with her head in her hands, looking completely overwhelmed by the math.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The Painful Markdown",
+   "beats": [
+    {
+     "say": "Sarah tapped her calculator again and pointed at the bright orange sale tags sitting on the front counter beside the register.",
+     "scene": "Sarah with green glasses pointing at orange sale tags on a wooden counter with a calculator next to her, looking serious.",
+     "label": "Sale Tags"
+    },
+    {
+     "say": "Chloe took a deep breath, picked up a marker, and wrote forty dollars on the very first neon sign.",
+     "scene": "Chloe wearing a yellow headband writing forty dollars on a neon pink price tag with a black marker at her desk.",
+     "label": "$40 Price"
+    },
+    {
+     "say": "That price was ten dollars below what she originally paid the manufacturer for each and every single spring dress.",
+     "scene": "Chloe holding a floral dress next to a rack, looking slightly pained while attaching the new discount tag to the sleeve.",
+     "label": "Below Cost"
+    },
+    {
+     "say": "She walked over to the glass storefront window and hung up a huge neon sign announcing the emergency stock clearance.",
+     "scene": "Chloe hanging a bright clearance banner across the front window of her boutique while looking out at the sunny street.",
+     "label": "Clearance"
+    },
+    {
+     "say": "Within twenty minutes of unlocking the front door, three curious shoppers walked inside and started browsing the clearance racks.",
+     "scene": "Three stick figure shoppers eagerly flipping through dresses on the front clothing rack inside the bright retail boutique shop.",
+     "label": "Shoppers"
+    },
+    {
+     "say": "Word spread fast through the neighborhood about the massive designer dress discounts happening at the trendy little clothing store.",
+     "scene": "A customer smiling while holding two bagged dresses at the checkout counter while Chloe hands over the receipt happily.",
+     "label": "Fast Sales"
+    },
+    {
+     "say": "By late afternoon, the main clothing rack was half empty, and the cash register drawer was finally filling up with bills.",
+     "scene": "Chloe looking into an open cash register filled with paper currency, smiling broadly with a sense of relief on her face.",
+     "label": "Cash Coming In"
+    },
+    {
+     "say": "Customers tried on hats, shoes, and accessories, grabbing extra items they spotted while hunting for the discounted spring dresses.",
+     "scene": "A shopper holding a discounted dress and an extra sun hat near the front mirror inside the crowded boutique store.",
+     "label": "Extra Sales"
+    },
+    {
+     "say": "By closing time, Chloe counted out one hundred sixty sold dresses, turning old dead stock into actual hard cash.",
+     "scene": "Chloe sitting at her desk counting stacks of dollar bills late at night with an empty clothing rack behind her.",
+     "label": "$6,400 Total"
+    },
+    {
+     "say": "She had brought in six thousand four hundred dollars from the clearance event, pushing her total bank balance higher.",
+     "scene": "Chloe typing her new bank account balance into her laptop while looking at the screen with a relieved smile.",
+     "label": "Bank Balance"
+    },
+    {
+     "say": "She slashes prices to forty dollars, below her cost, and watches as the shop finally empties, but will it be enough to pay the fifteen thousand dollar summer invoice?",
+     "scene": "Chloe locking the front glass door of her boutique at night with the lights off, looking at the empty racks proudly.",
+     "label": "Shop Empties"
+    }
+   ]
+  },
+  {
+   "title": "The Working Capital Lesson",
+   "beats": [
+    {
+     "say": "The very next morning, Chloe marched straight to her laptop and opened her online business banking portal with nervous hands.",
+     "scene": "Chloe sitting at her desk typing on a laptop with a focused expression, looking at a banking dashboard on screen.",
+     "label": "Online Banking"
+    },
+    {
+     "say": "Her total available cash balance now sat comfortably at fifteen thousand four hundred dollars after the successful clearance event.",
+     "scene": "Chloe pointing at the fifteen thousand four hundred dollar balance displayed on her laptop screen, looking very relieved.",
+     "label": "$15,400 Cash"
+    },
+    {
+     "say": "She immediately typed in the fifteen thousand dollar payment to her clothing supplier and hit the send button with zero hesitation.",
+     "scene": "Chloe clicking the send button on her laptop keyboard with a confident smile while looking at the supplier invoice form.",
+     "label": "Invoice Paid"
+    },
+    {
+     "say": "A green confirmation checkmark appeared on the screen, showing the bill was fully paid with four hundred dollars left over.",
+     "scene": "A green checkmark icon glowing on the laptop screen while Chloe celebrates by raising both hands in the air.",
+     "label": "Paid in Full"
+    },
+    {
+     "say": "Sarah walked through the boutique front door holding two cups of coffee and smiled when she saw the empty clearance racks.",
+     "scene": "Sarah holding two coffee cups walking into the boutique and smiling at Chloe who is standing by the empty racks.",
+     "label": "Coffee Break"
+    },
+    {
+     "say": "They sat down together at the front counter to design a brand new purchasing strategy for the upcoming autumn inventory season.",
+     "scene": "Chloe and Sarah sitting together at the wooden counter reviewing a spreadsheet on a tablet computer with cheerful expressions.",
+     "label": "New Strategy"
+    },
+    {
+     "say": "Instead of ordering three hundred items at once, Chloe would now order smaller batches every single month to protect cash.",
+     "scene": "Chloe drawing a small pie chart on a notepad with a pen, explaining her new monthly ordering plan to Sarah.",
+     "label": "Smaller Batches"
+    },
+    {
+     "say": "This Just-in-Time inventory method meant her cash would never get trapped inside stuffed clothing racks or dusty back rooms again.",
+     "scene": "Chloe organizing a neat, sparse clothing rack with just a few items, showing a minimalist and efficient retail layout.",
+     "label": "Just-in-Time"
+    },
+    {
+     "say": "Her close call taught her a powerful lesson about running a retail business without drowning in excess dead merchandise.",
+     "scene": "Chloe standing proudly in her clean, well-organized shop holding her clipboard and smiling brightly at the camera.",
+     "label": "Lesson Learned"
+    },
+    {
+     "say": "She survives, realizing that in retail, cash isn't king, cash flow is, and inventory is just unspent cash that loses value every day it sits on a shelf.",
+     "scene": "Chloe pointing a pen at a chalkboard that displays the phrase 'Cash Flow is King' in clean, bold capital letters.",
+     "label": "Cash Flow"
+    },
+    {
+     "say": "If you want to master your money one story at a time, hit subscribe for a brand new cashflow tale every single day.",
+     "scene": "A clean subscribe button animation glowing on a simple blue background with a cute stick figure waving goodbye happily.",
+     "label": "Subscribe Now"
+    }
+   ]
+  }
+ ]
+}
