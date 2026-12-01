@@ -1,24 +1,12 @@
 {
- "ok": false,
- "problems": [
-  "math: Working 8 hours per day for both Saturday and Sunday over 4 weekends equals 64 hours, but at $15 per hour the total payroll is $960, while the narration states $1,000. [Working eight hours every Saturday and Sunday added up quickly over the course of four busy weekends each month. Sixty f]"
- ],
- "duration": 658.2,
+ "ok": true,
+ "problems": [],
+ "duration": 624.0,
  "verdict": {
-  "approve": false,
-  "confidence": 0.95,
-  "defects": [
-   {
-    "kind": "math",
-    "quote": "Working eight hours every Saturday and Sunday added up quickly over the course of four busy weekends each month. Sixty four total hours of labor per month meant paying nearly one thousand dollars extra in payroll expenses.",
-    "explain": "Working 8 hours per day for both Saturday and Sunday over 4 weekends equals 64 hours, but at $15 per hour the total payroll is $960, while the narration states $1,000.",
-    "stated": "1000",
-    "recomputed": "960"
-   }
-  ],
-  "defeitos_validos": [
-   "math: Working 8 hours per day for both Saturday and Sunday over 4 weekends equals 64 hours, but at $15 per hour the total payroll is $960, while the narration states $1,000. [Working eight hours every Saturday and Sunday added up quickly over the course of four busy weekends each month. Sixty f]"
-  ]
+  "approve": true,
+  "confidence": 1.0,
+  "defects": [],
+  "defeitos_validos": []
  },
  "motor": "traco"
 }
