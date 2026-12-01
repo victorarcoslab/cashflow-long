@@ -167,7 +167,8 @@ def too_similar(title: str, olds: list[str]) -> str | None:
 
 
 def history() -> list[dict]:
-    return jload(DATA / "historico.json", [])
+    """Um arquivo por data (data/<data>/publicado.json): duas rodadas seguidas nunca disputam o mesmo arquivo."""
+    return [jload(p) for p in sorted(DATA.glob("*/publicado.json"))]
 
 
 def step_roteiro(day: str, d: Path, teste: bool) -> dict:
@@ -698,7 +699,7 @@ def run(day: str | None, teste: bool):
                 yt_thumbnail(vid, m / "capa.jpg")
             except Exception as e:
                 alert(day, "capa", str(e))
-            hist = history() + [entry]; jsave(DATA / "historico.json", hist)
+            jsave(d / "publicado.json", entry)
             log(f"agendado no YouTube: https://youtu.be/{vid} para {when.isoformat()}")
         else:
             jsave(d / "pronto.json", {**entry, "publicado": False})

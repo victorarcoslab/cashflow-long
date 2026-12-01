@@ -14,6 +14,6 @@ Gemini (roteiro, SEO, revisão), Kokoro "Michael" (voz), ffmpeg (montagem). Não
 - Portões: checagem das contas do roteiro antes de narrar; QA automático (duração, preto, congelado, silêncio,
   imagens repetidas, capítulos, capa) + revisor do Gemini com folha de contato. Reprovado = não publica e vira
   linha em `data/alertas.jsonl`; a rodada seguinte escreve outro roteiro.
-- Tema nunca repete: compara com os longos anteriores (`data/historico.json`) e com todos os títulos do canal.
+- Tema nunca repete: compara com os longos anteriores (`data/<data>/publicado.json`) e com todos os títulos do canal.
 
 Medido em 2026-12-01 (teste local, 4 núcleos): 3,5 min de vídeo montados em 62 s; Gemini ~12 chamadas por vídeo.
