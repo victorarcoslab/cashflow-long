@@ -1,1 +1,2 @@
 {"at": "2026-12-01T19:02:47+00:00", "date": "2026-12-03", "step": "roteiro", "msg": "RuntimeError: roteiro reprovado 3x: part \"The Million Dollar Illusion\" has 133 words, needs 143 to 292; part \"The Cost of Making Stuff\" has 138 words, needs 143 to 292; part \"The Trap of Unpaid Invoices\" has 126 words, needs 143 to 292", "resolved": false}
+{"at": "2026-12-01T19:36:48+00:00", "date": "2026-12-03", "step": "montagem", "msg": "TypeError: unhashable type: 'dict'", "resolved": false}
