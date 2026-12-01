@@ -1,6 +1,6 @@
 {
- "ativo": false,
- "publicar": false,
+ "ativo": true,
+ "publicar": true,
  "motor": "traco",
  "motores_aprovados": ["traco"],
  "adiantar_dias": 2,

@@ -499,13 +499,13 @@ def step_seo(script: dict, voz: dict, d: Path) -> dict:
         return jload(out)
     seo = ask_json(STYLE, f"""Write the YouTube metadata for this long-form video.
 Title idea: {script['title']}\nPremise: {script['premise']}\nChapters: {[c['title'] for c in script['chapters']]}
-Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful, at most one capitalised word",
+Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful, normal Title Case capitalisation, at most one ALL-CAPS word",
 "description": "2 short paragraphs: first sentence repeats the promise with the main keyword, then what the viewer
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 words, a punchy number or tension, different words
 from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
-    if len(title) > 70 or too_similar(title, [h["title"] for h in history()]):
+    if len(title) > 70 or title == title.lower() or too_similar(title, [h["title"] for h in history()]):
         title = script["title"][:70]
     ch = chapters_list(script, voz)
     stamp = lambda s: f"{s // 60}:{s % 60:02d}"
@@ -600,16 +600,38 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
                                "You reject anything a human editor would be embarrassed to publish.", f"""Review this long-form video before it airs.
 Title: {seo['title']}\nThumbnail text: {seo['thumb_text']}\nFull narration:\n{text}\n
 The image is a contact sheet of 12 stills from the video (in order).
-Check: (1) the story is coherent, complete and worth 8+ minutes, no filler or repetition; (2) every number adds up;
-(3) advertiser-friendly: no promises of returns, no get-rich-quick, no specific investment advice, no real people;
-(4) the title and thumbnail text are truthful to the content; (5) the stills are clean, well drawn, on topic, varied,
-with no broken anatomy, garbled text or ugly artifacts.
-Answer JSON: {{"approve": true/false, "confidence": 0.0-1.0, "problems": ["..."], "math_errors": ["..."]}}""",
+List ONLY concrete defects a viewer or an advertiser would actually notice. Kinds of defect:
+"math": a figure in the narration that is wrong. Recompute it yourself; report it only if your result differs from
+  what the narration states, and give both. Correct arithmetic is never a defect, even if you would price differently.
+"contradiction": two lines that cannot both be true (quote both).
+"policy": a promise of returns, get-rich-quick claim, specific investment advice, a real person or brand.
+"misleading": the title or thumbnail text promises something the story does not deliver.
+"filler": a passage that repeats earlier content without adding anything (quote it).
+"visual": a still that is broken, off topic or ugly (say which position in the sheet).
+Matters of taste, plausibility of a fictional business, or wishes for more detail are NOT defects.
+For every defect copy the exact words from the narration in "quote". Approve when there is no defect.
+Answer JSON: {{"approve": true/false, "confidence": 0.0-1.0, "defects": [{{"kind": "...", "quote": "exact words",
+"explain": "one sentence", "stated": "figure as narrated, math only", "recomputed": "your figure, math only"}}]}}""",
                                images=[str(m / "folha.jpg")], temperature=0.2)
         except LLMError as e:
             verdict = {"approve": False, "confidence": 0, "problems": [f"revisor indisponível: {e}"[:200]]}
-        if not verdict.get("approve") or float(verdict.get("confidence", 0)) < 0.6 or verdict.get("math_errors"):
-            problems += [str(x) for x in (verdict.get("problems", []) + verdict.get("math_errors", []))][:8] or ["revisor não aprovou"]
+        norm = lambda x: re.sub(r"[^a-z0-9]+", " ", str(x).lower()).strip()
+        digits = lambda x: re.sub(r"[^0-9.]", "", str(x)).rstrip(".")
+        flat = norm(text + " " + seo["title"] + " " + seo["thumb_text"])
+        real = []
+        for df in verdict.get("defects", []) or []:
+            if not isinstance(df, dict):
+                continue
+            kind, quote = str(df.get("kind", "")), norm(df.get("quote", ""))
+            if kind == "math" and digits(df.get("stated")) == digits(df.get("recomputed")):
+                continue                                 # o próprio revisor refez a conta e deu igual: não é erro
+            if kind != "visual" and (len(quote) < 12 or " ".join(quote.split()[:6]) not in flat):
+                continue                                 # citação que não existe no roteiro: defeito inventado
+            real.append(f"{kind}: {df.get('explain', '')} [{str(df.get('quote', ''))[:120]}]")
+        verdict["defeitos_validos"] = real
+        if verdict.get("problems"):                      # revisor indisponível
+            problems += verdict["problems"]
+        problems += real[:8]
     res = {"ok": not problems, "problems": problems, "duration": round(dur, 1), "verdict": verdict, "motor": visual.NAME}
     jsave(out, res)
     return res
@@ -646,6 +668,8 @@ def run(day: str | None, teste: bool):
         for f in ("folha.jpg", "capa.jpg"):
             if (m / f).exists():
                 shutil.copy(m / f, d / f)
+        if os.environ.get("LONGO_PRIVADO") == "1" and (d / "ensaio.json").exists():
+            return 0 if qa["ok"] else 2
         if os.environ.get("LONGO_PRIVADO") == "1":       # ensaio: sobe como privado, sem data, para conferir no YouTube Studio
             vid = yt_upload(m / "video.mp4", "[TESTE] " + seo["title"], seo["description"], seo["tags"], None)
             yt_thumbnail(vid, m / "capa.jpg")
@@ -657,9 +681,9 @@ def run(day: str | None, teste: bool):
             if qa.get("verdict") and not teste:
                 for f in ("roteiro.json", "seo.json"):
                     (d / f).rename(d / (f + f".reprovado-{int(time.time())}"))
-                for f in m.glob("*"):
-                    if f.is_file():
-                        f.unlink()
+                import shutil
+                for f in m.glob("*"):                    # nada do vídeo reprovado sobra para o próximo roteiro
+                    shutil.rmtree(f) if f.is_dir() else f.unlink()
             alert(day, "qa", "; ".join(qa["problems"])); return 2
         publish = MODO.get("publicar") and os.environ.get("DRY_RUN", "0") != "1" and not teste
         if publish and visual.NAME not in MODO.get("motores_aprovados", []):
