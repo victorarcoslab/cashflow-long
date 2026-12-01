@@ -24,7 +24,7 @@ DATA, MEDIA = HERE / "data", HERE / "media"
 MODO = json.loads((HERE / "modo.json").read_text())
 CANAL = json.loads((HERE / "canal.json").read_text())      # tudo que é próprio do canal (tema, tom, textos fixos)
 W, H, FPS = 1920, 1080, 30
-WORDS_MIN, WORDS_MAX = 1300, 1750          # ~8,5 a 11 min na voz Michael (~160 palavras/min com pausas)
+WORDS_MIN, WORDS_MAX = 1350, 1800          # ~8,5 a 11 min na voz Michael (~160 palavras/min com pausas)
 BANNED = CANAL.get("proibido", []) + ["free money", "get rich quick", "guaranteed return", "guaranteed profit", "risk-free", "risk free",
           "can't lose", "cannot lose", "double your money", "financial advice from", "100% safe"]
 STYLE = CANAL["estilo"]
@@ -213,7 +213,7 @@ they are spoken is not needed: write $4,200 and 12%); "scene" = what the still i
 drawable: who (by name), doing what, where, with which object and facial expression, max 30 words, no text in
 the picture; "label" = optional short on-screen figure or phrase (max 4 words, e.g. "$4,200 debt"), only when a
 number or key term is spoken, else "". Vary places and actions: never two beats in a row with the same scene.
-Each chapter has about {per} words (9 to 11 beats)."""
+Each chapter has EXACTLY 11 beats of 18 to 24 words each (about {per} words per chapter). Count the beats before answering: short chapters are rejected."""
     chapters, prev = [], ""
     groups = [[-1, 0, 1, 2], [3, 4], [5, 6]] if not teste else [[-1, 0, 1]]
     for g in groups:
@@ -246,7 +246,7 @@ Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"sa
                 problems.append(f"expected {len(g)} parts, got {len(parts)}")
             for p, i in zip(parts, g):
                 wc = sum(len(b.get("say", "").split()) for b in p.get("beats", []))
-                lo, hi = (35, 120) if i < 0 else (per * 0.66, per * 1.35)
+                lo, hi = (35, 120) if i < 0 else (per * (0.8 if attempt < 2 else 0.5), per * 1.4)   # na última tentativa aceita curto: a expansão abaixo completa
                 if not lo <= wc <= hi:
                     problems.append(f'part "{p.get("title")}" has {wc} words, needs {int(lo)} to {int(hi)}')
                 for b in p.get("beats", []):
@@ -263,6 +263,29 @@ Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"sa
         for p, i in zip(parts, g):
             chapters.append({"title": "Intro" if i < 0 else outline["chapters"][i]["title"], "beats": p["beats"]})
             prev += " " + " ".join(b["say"] for b in p["beats"])
+    # capítulos curtos: pede beats a mais só onde falta, até o total dar 8 minutos ou mais
+    for _ in range(3):
+        total = sum(len(b["say"].split()) for c in chapters for b in c["beats"])
+        short = [ci for ci, c in enumerate(chapters) if ci > 0 and sum(len(b["say"].split()) for b in c["beats"]) < per * 0.9]
+        if teste or total >= WORDS_MIN or not short:
+            break
+        listing = "\n".join(f"Chapter index {ci} \"{chapters[ci]['title']}\":\n" + "\n".join(f"  {bi}: {b['say']}" for bi, b in enumerate(chapters[ci]["beats"])) for ci in short)
+        need = max(2, -(-(WORDS_MIN + 60 - total) // (21 * len(short))))
+        ext = ask_json(STYLE, f"""This video script is too short. Story outline: {json.dumps({k: outline[k] for k in ('title', 'premise', 'characters', 'numbers')})}
+These chapters need more depth:\n{listing}\n
+For EACH of these chapters write {need} to {need + 1} NEW beats that deepen it: a concrete scene, a specific detail, a short
+exchange between characters, the feeling of the moment, or the reasoning step by step. No recap, no filler, no new
+figures that contradict the ledger. Say after which existing beat number each new beat goes.
+{beats_rule}
+Answer JSON: {{"adds": [{{"chapter": chapter index, "after": beat number, "say": "...", "scene": "...", "label": ""}}]}}""", temperature=0.9)
+        adds = [a for a in ext.get("adds", []) if isinstance(a, dict) and a.get("scene") and 8 <= len(str(a.get("say", "")).split()) <= 38
+                and not any(x in str(a["say"]).lower() for x in BANNED)]
+        for a in sorted(adds, key=lambda a: (int(a.get("chapter", -1)), -int(a.get("after", 0)))):
+            ci = int(a.get("chapter", -1))
+            if ci in short:
+                pos = min(max(int(a.get("after", 0)) + 1, 1), len(chapters[ci]["beats"]))
+                chapters[ci]["beats"].insert(pos, {"say": a["say"].strip(), "scene": a["scene"], "label": a.get("label", "")})
+        log(f"expansão: +{len(adds)} beats em {len(short)} capítulos")
     # revisão das contas e da coerência antes de gastar narração e imagens (corrige só os beats errados)
     for _ in range(2):
         numbered = [f"{ci}.{bi} {b['say']}" for ci, c in enumerate(chapters) for bi, b in enumerate(c["beats"])]
