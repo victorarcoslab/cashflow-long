@@ -1,0 +1,71 @@
+name: longo
+# Vídeo longo diário. Liga/desliga em longo/modo.json.
+# Um segredo só: LONGO_ENV, com as linhas GEMINI_API_KEY=, YOUTUBE_CLIENT_ID=, YOUTUBE_CLIENT_SECRET=, YOUTUBE_REFRESH_TOKEN=.
+on:
+  schedule:
+    - cron: "41 14 * * *"       # depois da rodada dos Shorts (10:17 UTC), para não disputar a cota do Gemini
+    - cron: "41 18,22 * * *"    # reserva: o agendador do GitHub às vezes pula; só trabalha se ainda faltar vídeo
+  workflow_dispatch:
+    inputs:
+      date: {description: "data AAAA-MM-DD (vazio = próxima que falta)", default: ""}
+      teste: {description: "1 = teste curto, não publica", default: "0"}
+      privado: {description: "1 = ensaio: vídeo completo enviado como PRIVADO, sem agendar", default: "0"}
+
+concurrency: {group: longo, cancel-in-progress: false}
+permissions: {contents: write}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      KOKORO_PYTHON: /opt/kokoro/bin/python
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - uses: actions/cache@v4
+        with:
+          path: longo/media
+          key: longo-media-${{ github.run_id }}
+          restore-keys: longo-media-
+      - name: segredos
+        env:
+          LONGO_ENV: ${{ secrets.LONGO_ENV }}
+        run: |
+          [ -n "$LONGO_ENV" ] || { echo "::error::segredo LONGO_ENV não encontrado neste repositório"; exit 1; }
+          printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
+          while IFS='=' read -r k v; do [ -n "$v" ] && echo "::add-mask::$v"; done < longo/.env
+      - name: dependências
+        run: |
+          pip install -q requests numpy pillow skia-python
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
+          which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: vídeo longo
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
+          [ "${{ inputs.teste }}" = "1" ] && ARGS="$ARGS --teste"
+          [ "${{ inputs.privado }}" = "1" ] && export LONGO_PRIVADO=1
+          python longo/longo.py run $ARGS
+      - name: guarda o estado
+        if: always()
+        run: |
+          find longo/media -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+          rm -rf longo/media/*/clips
+          git config user.name "estudio-bot"; git config user.email "estudio-bot@users.noreply.github.com"
+          git add -A longo/data && git commit -qm "estado: longo $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
