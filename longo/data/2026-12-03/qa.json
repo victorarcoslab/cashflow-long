@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "problems": [
+  "Month 6 math error: 500 units * $50 = $25,000 revenue. Expenses: blanks ($13,000) + shipping ($4,500) + ads ($6,000) + software ($50) + returns ($1,500) = $25,050 total costs. $25,000 - $25,050 = -$50 net profit. However, the text introduces severe scaling problems without explaining how the per-unit cost jumped so drastically ($26/unit cost later cited in the text contradicts the month 6 bulk pricing math of $13,000 for 500 units which is $26 blanks anyway, meaning blanks alone consumed the whole price before shipping/ads).",
+  "In the unit economics breakdown, blanks ($26) + shipping ($9) + packaging ($3) = $38 base cost. With a $50 retail price, gross profit is $12. Then ads ($12) brings it to $0. But the text later says a 40% price increase from $50 makes it $70, whereas a 40% increase on $50 is actually $70 ($50 * 1.4 = 70). However, the narrative logic has slight inconsistencies in how margins are framed continuously.",
+  "Month 6 expenses add up to $25,050, resulting in a -$50 loss, which is mathematically correct based on the inputs provided, but the underlying inventory costs ($13,000 for 500 blanks = $26 each) means the blank cost alone equals over half the revenue, making the unit loss inevitable without factoring in shipping and ads. This stretches plausibility for a standard e-commerce case study without clarifying wholesale vs retail tiering."
+ ],
+ "duration": 643.5,
+ "verdict": {
+  "approve": false,
+  "confidence": 0.95,
+  "problems": [
+   "Month 6 math error: 500 units * $50 = $25,000 revenue. Expenses: blanks ($13,000) + shipping ($4,500) + ads ($6,000) + software ($50) + returns ($1,500) = $25,050 total costs. $25,000 - $25,050 = -$50 net profit. However, the text introduces severe scaling problems without explaining how the per-unit cost jumped so drastically ($26/unit cost later cited in the text contradicts the month 6 bulk pricing math of $13,000 for 500 units which is $26 blanks anyway, meaning blanks alone consumed the whole price before shipping/ads).",
+   "In the unit economics breakdown, blanks ($26) + shipping ($9) + packaging ($3) = $38 base cost. With a $50 retail price, gross profit is $12. Then ads ($12) brings it to $0. But the text later says a 40% price increase from $50 makes it $70, whereas a 40% increase on $50 is actually $70 ($50 * 1.4 = 70). However, the narrative logic has slight inconsistencies in how margins are framed continuously."
+  ],
+  "math_errors": [
+   "Month 6 expenses add up to $25,050, resulting in a -$50 loss, which is mathematically correct based on the inputs provided, but the underlying inventory costs ($13,000 for 500 blanks = $26 each) means the blank cost alone equals over half the revenue, making the unit loss inevitable without factoring in shipping and ads. This stretches plausibility for a standard e-commerce case study without clarifying wholesale vs retail tiering."
+  ]
+ },
+ "motor": "traco"
+}
