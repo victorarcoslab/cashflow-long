@@ -681,7 +681,9 @@ def run(day: str | None, teste: bool):
             log("pronto, sem publicar (teste, DRY_RUN, publicar=false ou motor não aprovado)")
         return 0
     except Exception as e:
-        alert(day, step, f"{type(e).__name__}: {e}")
+        import traceback
+        where = " | ".join(f"{Path(f.filename).name}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__)[-3:])
+        alert(day, step, f"{type(e).__name__}: {e} [{where}]")
         return 1
 
 
