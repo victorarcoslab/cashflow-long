@@ -288,11 +288,11 @@ Answer JSON: {{"adds": [{{"chapter": chapter index, "after": beat number, "say":
                 chapters[ci]["beats"].insert(pos, {"say": a["say"].strip(), "scene": a["scene"], "label": a.get("label", "")})
         log(f"expansão: +{len(adds)} beats em {len(short)} capítulos")
     # revisão das contas e da coerência antes de gastar narração e imagens (corrige só os beats errados)
-    for _ in range(2):
+    for _ in range(3):
         numbered = [f"{ci}.{bi} {b['say']}" for ci, c in enumerate(chapters) for bi, b in enumerate(c["beats"])]
         rev = ask_json("You are a meticulous fact, logic and math checker for a YouTube channel.", f"""Check this narration line by line.
 Planned figures: {outline.get('numbers')}\nLines (chapter.beat text):\n""" + "\n".join(numbered) + """\n
-First rebuild the money ledger yourself: starting amount, every income and cost in order, running balance after each line that mentions a figure. Then find ONLY real errors: a balance or total that your ledger does not reproduce, costs that exceed the money available without the story saying where it came from, arithmetic that does not add up, figures that contradict an earlier line, a character or
+Recompute EVERY calculation the narration states or implies (hours x rate, units x price, percentages, sums, differences, monthly x months) and compare with the spoken figure. Also rebuild the money ledger yourself: starting amount, every income and cost in order, running balance after each line that mentions a figure. Then find ONLY real errors: a balance or total that your ledger does not reproduce, costs that exceed the money available without the story saying where it came from, arithmetic that does not add up, figures that contradict an earlier line, a character or
 fact that changes without explanation, a forbidden promise of returns. For each, rewrite the line so the story
 stays the same but is correct (same length, 16 to 26 words).
 Answer JSON: {"fixes": [{"id": "chapter.beat", "problem": "...", "say": "corrected line"}]} (empty list if all good)""", temperature=0.2)
