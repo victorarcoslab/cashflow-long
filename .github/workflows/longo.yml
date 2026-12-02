@@ -4,7 +4,7 @@ name: longo
 on:
   schedule:
     - cron: "41 14 * * *"       # depois da rodada dos Shorts (10:17 UTC), para não disputar a cota do Gemini
-    - cron: "41 18,22 * * *"    # reserva: o agendador do GitHub às vezes pula; só trabalha se ainda faltar vídeo
+    - cron: "41 2,6,18,22 * * *"  # reserva e gaveta: cada rodada faz 1 data até ter 7 dias agendados à frente; cheia, não faz nada
   workflow_dispatch:
     inputs:
       date: {description: "data AAAA-MM-DD (vazio = próxima que falta)", default: ""}
