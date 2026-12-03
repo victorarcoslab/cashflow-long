@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-04",
+ "topic": "Understanding the real cost of lifestyle creep after a raise",
+ "title": "She Got a $20,000 Raise and Saved Less Than Before",
+ "premise": "Maya landed a promotion that bumped her annual salary from $55,000 to $75,000, bringing her monthly take-home pay up by $1,200. Eager to reward years of tight budgeting, she upgraded her apartment, car lease, and dining habits. Within six months, her higher income completely vanished into higher bills, leaving her with a lower savings rate than when she started.",
+ "characters": [
+  {
+   "name": "Maya",
+   "look": "stick figure wearing a small yellow hair bow"
+  },
+  {
+   "name": "Sam",
+   "look": "stick figure wearing round wire-rimmed glasses"
+  }
+ ],
+ "numbers": "Month 0 (Old Baseline): Salary $55,000/yr ($3,400/mo net). Rent $1,200, Car $300, Food $400, Utilities $200, Fun $300, Savings $1,000. Balance: $1,000 saved/mo. Month 1 (The Raise): Salary $75,000/yr ($4,600/mo net, +$1,200). Rent jumps to $1,600 (+$400). Balance: Net income $4,600 minus new expenses leaves $800 unallocated. Month 2: New car lease at $550 (+$250). Balance: Remaining pool shrinks. Month 3: Upgraded dining and subscriptions cost $750 (+$350). Balance: Discretionary buffer is gone. Month 4: Total new monthly expenses = $3,800. Actual monthly savings drop to $800 (down from $1,000 at lower salary). Month 6: Annual bonus of $2,000 arrives, but is instantly absorbed by credit card debt from furniture upgrades, leaving her net worth unchanged.",
+ "words": 1467,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Maya stares at her banking app showing a seventy-five thousand dollar salary deposit, yet her checking account balance feels surprisingly empty.",
+     "scene": "Maya, a stick figure with a small yellow hair bow, staring at a phone displaying a bank app with a worried face.",
+     "label": "$75,000 salary"
+    },
+    {
+     "say": "Her balance is actually lower today than it was back when she earned fifty-five thousand dollars a year.",
+     "scene": "Maya holding her head in her hands at a kitchen table, looking at two different bank statements.",
+     "label": "Lower balance"
+    },
+    {
+     "say": "Let us go back six months to see how a twelve hundred dollar monthly raise turned into a quiet trap.",
+     "scene": "Sam, a stick figure with round wire-rimmed glasses, pointing at a calendar marked six months ago.",
+     "label": "Six months ago"
+    },
+    {
+     "say": "She never saw it coming, and the math tells the whole story.",
+     "scene": "Maya looking at a rising graph that suddenly dips downward into negative space.",
+     "label": "The trap"
+    }
+   ]
+  },
+  {
+   "title": "The Promotion Party",
+   "beats": [
+    {
+     "say": "Maya raises a glass of sparkling water at a corner bistro, celebrating the hard-earned promotion that changed her life.",
+     "scene": "Maya clinking glasses with Sam across a small wooden table, smiling broadly under a string of patio lights.",
+     "label": "The Promotion"
+    },
+    {
+     "say": "Her annual salary jumped from fifty-five thousand to seventy-five thousand dollars overnight, bringing real excitement to her routine.",
+     "scene": "Maya holding an official promotion letter in her hands, looking ecstatic in a modest office cubicle.",
+     "label": "$75,000 salary"
+    },
+    {
+     "say": "After taxes and deductions, her monthly take home pay increased by exactly twelve hundred dollars every single month.",
+     "scene": "Sam showing Maya a calculator displaying a net pay increase of twelve hundred dollars.",
+     "label": "+$1,200 monthly"
+    },
+    {
+     "say": "For three years, she lived on a strict budget, never buying expensive coffee or new clothes.",
+     "scene": "Maya sitting at her desk with a worn notebook, carefully entering numbers with a pen.",
+     "label": "Tight budget"
+    },
+    {
+     "say": "She saved one thousand dollars every month like clockwork, watching her safety net grow slowly.",
+     "scene": "Maya dropping coins into a clear glass jar labeled savings, which is nearly full.",
+     "label": "$1,000 saved/mo"
+    },
+    {
+     "say": "Her old baseline was simple: twelve hundred for rent, three hundred for her car, and four hundred for groceries.",
+     "scene": "Maya writing out a pie chart of her old baseline expenses on a kitchen chalkboard.",
+     "label": "Old baseline"
+    },
+    {
+     "say": "Utilities cost two hundred, fun cost three hundred, and the rest went straight into her savings account.",
+     "scene": "Maya ticking off utility bills and fun money on a neat paper list.",
+     "label": "$300 fun"
+    },
+    {
+     "say": "Now, with twelve hundred extra dollars hitting her checking account, she feels she has earned the right to relax.",
+     "scene": "Maya stretching back in her office chair and sighing with relief, smiling at the ceiling.",
+     "label": "Time to relax"
+    },
+    {
+     "say": "Why keep pinching pennies when her hard work finally paid off in such a visible way?",
+     "scene": "Maya tapping her smartphone screen with a confident smirk while walking down the sidewalk.",
+     "label": "Hard work"
+    },
+    {
+     "say": "She decides to reward herself with a nicer place to live, starting this very weekend.",
+     "scene": "Maya browsing apartment listing websites on her laptop while holding a warm mug of tea.",
+     "label": "Nicer place"
+    },
+    {
+     "say": "How did a four hundred dollar apartment upgrade trigger a cascade of much larger lifestyle changes?",
+     "scene": "Sam looking confused at a stack of shiny new apartment brochures spread across the floor.",
+     "label": "The cascade"
+    }
+   ]
+  },
+  {
+   "title": "The Apartment Trap",
+   "beats": [
+    {
+     "say": "Maya steps into a sunny one-bedroom apartment with tall windows and a modern kitchen, falling in love immediately.",
+     "scene": "Maya standing in a bright empty apartment with wide windows, looking around with wide eyes.",
+     "label": "New apartment"
+    },
+    {
+     "say": "The rent is sixteen hundred dollars a month, which is exactly four hundred dollars higher than her previous place.",
+     "scene": "Maya holding a lease agreement page showing the sixteen hundred dollar monthly rent figure.",
+     "label": "$1,600 rent"
+    },
+    {
+     "say": "At first, she thinks her remaining eight hundred dollars of unallocated raise gives her plenty of breathing room.",
+     "scene": "Maya smiling while using a calculator app on her phone to check her remaining monthly margin.",
+     "label": "Room to breathe"
+    },
+    {
+     "say": "However, empty rooms require furniture, and her old hand-me-down couch suddenly looks out of place.",
+     "scene": "Maya frowning at a worn-out brown sofa sitting inside her new sunlit living room.",
+     "label": "Old couch"
+    },
+    {
+     "say": "She visits a trendy showroom and orders a matching velvet sofa and dining set using a store credit card.",
+     "scene": "Maya pointing at a stylish gray sofa inside a furniture store showroom with a sales associate.",
+     "label": "New furniture"
+    },
+    {
+     "say": "Then come the utility bills, which are significantly higher because the apartment has twice the square footage.",
+     "scene": "Maya opening a surprisingly high electricity bill at her kitchen counter with a slight wince.",
+     "label": "Higher utilities"
+    },
+    {
+     "say": "Internet and parking fees add another hidden layer of monthly costs she forgot to factor in.",
+     "scene": "Maya writing down parking and internet fees in her budget planner with a worried expression.",
+     "label": "Hidden costs"
+    },
+    {
+     "say": "Before she even finishes unpacking her boxes, half of her monthly raise is already completely spoken for.",
+     "scene": "Maya standing among cardboard boxes in her living room, holding a bill with a stressed look.",
+     "label": "Raise consumed"
+    },
+    {
+     "say": "Sam visits her new place and gently reminds her about the furniture payments starting next month.",
+     "scene": "Sam holding a furniture store payment schedule while talking to Maya over the kitchen island.",
+     "label": "Payment schedule"
+    },
+    {
+     "say": "Maya waves off the concern, telling him she makes seventy-five thousand dollars now and can easily handle it.",
+     "scene": "Maya waving her hand dismissively with a confident smile while holding a coffee cup.",
+     "label": "No worries"
+    },
+    {
+     "say": "What happened when she walked onto a car dealership lot feeling richer than ever before?",
+     "scene": "Sam shaking his head as Maya scrolls through automobile listings on her tablet computer.",
+     "label": "Car lot"
+    }
+   ]
+  },
+  {
+   "title": "Wheels and Status",
+   "beats": [
+    {
+     "say": "Maya parks her reliable ten-year-old sedan next to a row of sleek new crossover vehicles gleaming in the sun.",
+     "scene": "Maya stepping out of her dented older sedan in a shiny car dealership parking lot.",
+     "label": "Old car"
+    },
+    {
+     "say": "Her current car runs fine, but it lacks heated seats, Bluetooth audio, and the modern look she now desires.",
+     "scene": "Maya looking inside the window of a shiny red SUV on display with admiring eyes.",
+     "label": "Shiny SUV"
+    },
+    {
+     "say": "A friendly salesperson hands her the keys to a brand-new model for a quick test drive around town.",
+     "scene": "A smiling car salesman handing a key fob to Maya sitting behind the wheel of a new car.",
+     "label": "Test drive"
+    },
+    {
+     "say": "She loves how quiet the cabin is and how effortlessly it accelerates down the highway.",
+     "scene": "Maya driving the new car with a relaxed smile, resting her hand on the leather steering wheel.",
+     "label": "Smooth ride"
+    },
+    {
+     "say": "When they discuss numbers, the salesman focuses on a monthly payment of five hundred fifty dollars.",
+     "scene": "Maya sitting at a dealer desk looking at a paper showing the monthly lease payment.",
+     "label": "$550 lease"
+    },
+    {
+     "say": "That is an increase of two hundred fifty dollars over her old car note, but she convinces herself it is worth it.",
+     "scene": "Maya signing the lease paperwork with a small pen while nodding to the salesperson.",
+     "label": "+$250 car note"
+    },
+    {
+     "say": "She drives the new car home and parks it proudly in her assigned apartment parking stall.",
+     "scene": "Maya admiring her brand new vehicle parked directly in front of her apartment building entrance.",
+     "label": "New parking stall"
+    },
+    {
+     "say": "With the apartment upgrade and the new car lease combined, her twelve hundred dollar raise is entirely gone.",
+     "scene": "Sam sitting at a table with Maya, pointing at two receipts that total twelve hundred dollars.",
+     "label": "Raise gone"
+    },
+    {
+     "say": "Her remaining discretionary budget pool shrinks down to almost nothing before the month even ends.",
+     "scene": "Maya looking at her empty checking account balance on her phone with a sudden look of panic.",
+     "label": "Empty pool"
+    },
+    {
+     "say": "She still has groceries, social outings, and everyday utilities to pay for from her standard baseline.",
+     "scene": "Maya holding a grocery basket in a supermarket aisle while checking prices with a hesitant expression.",
+     "label": "Groceries & bills"
+    },
+    {
+     "say": "Why did invisible subscription creep prove even more dangerous than these big purchases?",
+     "scene": "Sam looking at a long list of recurring digital subscription charges on a laptop screen.",
+     "label": "Subscription creep"
+    }
+   ]
+  },
+  {
+   "title": "Death by Small Luxuries",
+   "beats": [
+    {
+     "say": "Maya walks down the grocery aisle tossing artisanal cheese and organic produce into her basket without looking at price tags.",
+     "scene": "Maya with yellow bow drops expensive items into a shopping basket at a brightly lit grocery store.",
+     "label": "$750 monthly creep"
+    },
+    {
+     "say": "She stops by the corner cafe every single morning to pick up a flavored latte and a warm bakery pastry.",
+     "scene": "Maya smiles holding a paper coffee cup inside a cozy local coffee shop with a wooden counter.",
+     "label": "$5 specialty coffee"
+    },
+    {
+     "say": "At home she signs up for three different video streaming services and a premium music app to enjoy on weekends.",
+     "scene": "Maya taps her smartphone screen on the couch with a look of casual satisfaction in her living room.",
+     "label": "Streaming bundles"
+    },
+    {
+     "say": "None of these little purchases feel significant on their own because each charge slips quietly onto her plastic card.",
+     "scene": "Maya looks down at her credit card with a slight frown while sitting at her kitchen counter.",
+     "label": "Small charges"
+    },
+    {
+     "say": "She grabs takeout sushi on Tuesday nights and gourmet burger delivery on Fridays to celebrate surviving a busy work week.",
+     "scene": "Maya opens a paper delivery bag filled with food boxes on her kitchen island with a relaxed expression.",
+     "label": "Weekend delivery"
+    },
+    {
+     "say": "Fitness app memberships and cloud storage fees quietly join the stack of monthly recurring charges waiting in her inbox.",
+     "scene": "Maya scrolls through notification emails on her phone screen with a neutral expression in her apartment.",
+     "label": "Auto-renewals"
+    },
+    {
+     "say": "When she tallies up the groceries, coffee runs, and subscriptions, the total comes to an extra three hundred fifty dollars.",
+     "scene": "Maya writes down numbers on a yellow legal pad with a black pen sitting at her wooden desk.",
+     "label": "+$350 total"
+    },
+    {
+     "say": "Her original twelve hundred dollar raise from the big promotion has now been sliced into tiny invisible pieces.",
+     "scene": "Maya stares at a pile of receipts scattered across her desk looking mildly surprised by the total.",
+     "label": "Raise vanished"
+    },
+    {
+     "say": "Sam drops by her apartment for a casual chat and notices the sleek new espresso machine sitting on the counter.",
+     "scene": "Sam with round wire-rimmed glasses points at a shiny espresso machine while talking to Maya in her kitchen.",
+     "label": "Nice espresso"
+    },
+    {
+     "say": "Maya laughs and explains that she earned the right to enjoy the little comforts after working so hard for years.",
+     "scene": "Maya gestures warmly toward her kitchen counter while talking to Sam with an upbeat facial expression.",
+     "label": "Well deserved"
+    },
+    {
+     "say": "What did her monthly budget spreadsheet look like after six months of treating herself to all these upgrades?",
+     "scene": "Maya looks at her laptop screen showing a spreadsheet with a questioning look in her bright apartment.",
+     "label": "The ledger"
+    }
+   ]
+  },
+  {
+   "title": "The Shocking Ledger",
+   "beats": [
+    {
+     "say": "Maya finally opens her financial tracking software to review where all her hard earned promotion money actually went.",
+     "scene": "Maya squints at a financial dashboard on her laptop screen while sitting at her desk at home.",
+     "label": "Budget review"
+    },
+    {
+     "say": "Her old baseline showed a salary of fifty five thousand dollars yielding thirty four hundred net take home pay each month.",
+     "scene": "Maya points a pen at a column of figures representing her past income on her laptop monitor.",
+     "label": "$3,400 old net"
+    },
+    {
+     "say": "Back then, rent was twelve hundred, car was three hundred, food was four hundred, utilities two hundred, and fun three hundred.",
+     "scene": "Maya taps her calculator while reviewing a neatly organized column of past monthly expenses on screen.",
+     "label": "Old baseline"
+    },
+    {
+     "say": "She managed to save one thousand dollars every single month, achieving a solid thirty percent personal savings rate overall.",
+     "scene": "Maya smiles looking at a historical savings graph showing a steady upward trend on her monitor.",
+     "label": "30% saved"
+    },
+    {
+     "say": "Now her new net monthly income sits at forty six hundred dollars after a twenty thousand dollar annual salary bump.",
+     "scene": "Maya looks at her updated pay stub on screen with a proud nod in her quiet apartment.",
+     "label": "$4,600 new net"
+    },
+    {
+     "say": "However, rent jumped to sixteen hundred, her car lease hit five hundred fifty, and food plus utilities rose significantly.",
+     "scene": "Maya highlights several rising expense rows in red on her spreadsheet with a worried expression.",
+     "label": "Higher bills"
+    },
+    {
+     "say": "Total monthly expenses now reach thirty eight hundred dollars, leaving her with actual monthly savings of just eight hundred.",
+     "scene": "Maya stares at the final savings calculation on her screen with eyes wide open in disbelief.",
+     "label": "$800 new savings"
+    },
+    {
+     "say": "Her actual savings rate dropped from thirty percent down to seventeen percent despite her much higher earning power.",
+     "scene": "Maya holds her head in her hands while looking at the side by side comparison on her laptop.",
+     "label": "17% savings rate"
+    },
+    {
+     "say": "Sam looks over her shoulder at the ledger and points out that her spending absorbed every single extra dollar earned.",
+     "scene": "Sam leans over the back of Maya's chair pointing at the lower savings percentage on her screen.",
+     "label": "Income absorbed"
+    },
+    {
+     "say": "An annual bonus of two thousand dollars arrived last month, but credit card debt from furniture upgrades instantly swallowed it.",
+     "scene": "Maya looks at a credit card statement showing a balance that matches her recent bonus deposit amount.",
+     "label": "Bonus gone"
+    },
+    {
+     "say": "How did a sudden cash emergency expose the fragility of her new baseline just when she felt most secure?",
+     "scene": "Maya looks up from her laptop with a tense expression as her phone lights up with a notification.",
+     "label": "Emergency hits"
+    }
+   ]
+  },
+  {
+   "title": "The Reality Check",
+   "beats": [
+    {
+     "say": "Maya sits at her kitchen table staring at a sudden dental bill and an unexpected car insurance hike totaling fifteen hundred dollars.",
+     "scene": "Maya with yellow bow sits at wooden table holding medical bill looking stressed with wide eyes.",
+     "label": "$1,500 bills"
+    },
+    {
+     "say": "She opens her banking app expecting her usual cash buffer to handle the emergency without breaking a sweat this month.",
+     "scene": "Maya looks at smartphone screen displaying low numbers while biting her lower lip nervously.",
+     "label": "App balance"
+    },
+    {
+     "say": "Her checking account balance blinks back just four hundred dollars, far short of what she needs to pay the bills.",
+     "scene": "Close up of phone screen showing $400 balance with red warning exclamation mark next to it.",
+     "label": "$400 left"
+    },
+    {
+     "say": "Panic settles into her chest as she realizes her higher salary left her more vulnerable than her old income.",
+     "scene": "Maya drops phone onto table and puts both hands on her head looking up at the ceiling.",
+     "label": ""
+    },
+    {
+     "say": "With no cash reserves available, she reluctantly opens her credit card app to cover the remaining balance due immediately.",
+     "scene": "Maya types credit card details into laptop keyboard with a defeated expression on her face.",
+     "label": "Credit card"
+    },
+    {
+     "say": "The new plastic balance instantly adds high interest debt to her already inflated monthly expenses and lifestyle commitments.",
+     "scene": "A glowing credit card icon floats above the laptop with a negative sign next to it.",
+     "label": "New debt"
+    },
+    {
+     "say": "She walks across the room to Sam's desk, holding the bills and confessing that her raise solved nothing.",
+     "scene": "Maya stands beside Sam's desk holding paper bills out toward him looking genuinely embarrassed.",
+     "label": ""
+    },
+    {
+     "say": "Sam sets his coffee mug down and nods sympathetically, explaining that lifestyle creep is a trap almost everyone hits.",
+     "scene": "Sam with wire rimmed glasses points calmly at a notepad on his desk while speaking to Maya.",
+     "label": "Lifestyle creep"
+    },
+    {
+     "say": "He reminds her that earning seventy five thousand dollars is fantastic, but spending seventy four thousand defeats the entire purpose.",
+     "scene": "Sam draws a simple math equation on paper showing income nearly matching expenses line for line.",
+     "label": "Same gap"
+    },
+    {
+     "say": "Maya crosses her arms and asks how anyone fixes this invisible trap without returning to painful college style deprivation.",
+     "scene": "Maya stands with crossed arms looking curious and eager for a practical solution from Sam.",
+     "label": ""
+    },
+    {
+     "say": "Sam smiles warmly and pulls out a fresh sheet of paper to show her the half raise rule strategy.",
+     "scene": "Sam slides a clean notepad across the desk toward Maya with an encouraging smile.",
+     "label": "Next step"
+    }
+   ]
+  },
+  {
+   "title": "The 50% Rule",
+   "beats": [
+    {
+     "say": "Sam explains the half raise rule, which means locking away fifty percent of any future pay bump instantly.",
+     "scene": "Sam writes fifty percent on the notepad with a black marker while Maya watches closely.",
+     "label": "50% rule"
+    },
+    {
+     "say": "Whenever a promotion happens, half the net income increase goes straight to investments before it touches checking.",
+     "scene": "A dollar bill splits into two equal arrows pointing toward a bank and a shopping cart.",
+     "label": "Split raise"
+    },
+    {
+     "say": "The other half of the raise can be used to upgrade lifestyle habits without guilt or budget anxiety.",
+     "scene": "Maya nods in agreement while holding a coffee cup with a happy and relaxed facial expression.",
+     "label": "Guilt free"
+    },
+    {
+     "say": "This clever strategy lets lifestyle grow alongside career success while expanding personal wealth at the exact same time.",
+     "scene": "Two parallel rising line graphs showing both savings and lifestyle growing together steadily.",
+     "label": "Smart growth"
+    },
+    {
+     "say": "Maya takes the pen from Sam's hand and calculates how much she can safely invest from her raise.",
+     "scene": "Maya sits down at the desk leaning over notepad with pen in hand looking focused and determined.",
+     "label": "The math"
+    },
+    {
+     "say": "She sets up an automatic transfer to funnel four hundred dollars directly into investments every single payday morning.",
+     "scene": "Maya taps smartphone screen to confirm an automatic monthly transfer with a satisfied smile.",
+     "label": "$400 auto"
+    },
+    {
+     "say": "Her new spending baseline stabilizes immediately, leaving plenty of room for both comfortable living and future security.",
+     "scene": "Maya stands up feeling relieved as digital savings icons float gently upward on the screen.",
+     "label": "Stable base"
+    },
+    {
+     "say": "Looking at her updated ledger, she finally understands that true wealth isn't about how much money you make.",
+     "scene": "Maya and Sam look at the balanced financial ledger together smiling warmly in the bright room.",
+     "label": "True wealth"
+    },
+    {
+     "say": "Income growth only builds real security if the financial gap between your earnings and your spending steadily widens.",
+     "scene": "A wide visual gap opens up between two stick figures representing income and expenses.",
+     "label": "Wider gap"
+    },
+    {
+     "say": "Income growth only builds wealth if the gap between earning and spending widens.",
+     "scene": "Maya waves goodbye to Sam and walks out of the room holding her notebook with total confidence.",
+     "label": "Core lesson"
+    },
+    {
+     "say": "Subscribe for a new financial story every single day to master your money one simple lesson at a time.",
+     "scene": "Stick figure Maya waves at the camera next to a large subscribe bell icon on screen.",
+     "label": "Subscribe daily"
+    }
+   ]
+  }
+ ]
+}
