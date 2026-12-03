@@ -46,7 +46,7 @@ jobs:
           for k in GEMINI_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do grep -q "^$k=." longo/.env || { echo "::error::LONGO_ENV sem a linha $k"; exit 1; }; done
       - name: dependências
         run: |
-          pip install -q requests numpy pillow skia-python
+          pip install -q requests numpy pillow skia-python opencv-python-headless
           sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
           which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
           sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
@@ -64,6 +64,11 @@ jobs:
           if [ "${{ inputs.privado }}" = "1" ]; then export LONGO_PRIVADO=1; fi
           if [ -n "${{ inputs.hora }}" ]; then export LONGO_HORA="${{ inputs.hora }}"; fi
           python longo/longo.py run $ARGS
+      - name: capas e títulos (a cada 3 dias capa e título novos em todos os vídeos longos publicados)
+        if: always() && inputs.teste != '1'
+        run: |
+          python longo/longo.py capas || true
+          python longo/longo.py titulos || true
       - name: guarda o estado
         if: always()
         run: |
