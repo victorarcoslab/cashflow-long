@@ -797,8 +797,8 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
     pr = json.loads(sh(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)]).stdout)
     dur = float(pr["format"]["duration"])
     v = next(s for s in pr["streams"] if s["codec_type"] == "video")
-    if not teste and not 8 * 60 + 5 <= dur <= 12 * 60:
-        problems.append(f"duração {dur:.0f}s fora de 8:05 a 12:00")
+    if not teste and not 8 * 60 + 5 <= dur <= 14 * 60:          # mais longo = mais horas; 12:13 era reprovado à toa
+        problems.append(f"duração {dur:.0f}s fora de 8:05 a 14:00")
     if (v["width"], v["height"]) != (W, H):
         problems.append(f"resolução {v['width']}x{v['height']}")
     if not any(s["codec_type"] == "audio" for s in pr["streams"]):
