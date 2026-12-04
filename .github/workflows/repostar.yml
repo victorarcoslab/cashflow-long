@@ -1,0 +1,64 @@
+name: repostar
+# Reenvia todos os longos como vídeos novos (título, descrição, tags e capa novos), públicos em minutos.
+# Disparo: mudar a 1ª palavra de longo/repostar.txt (a "onda") e dar push no main.
+on:
+  push:
+    branches: [main]
+    paths: [longo/repostar.txt]
+
+concurrency: {group: longo, cancel-in-progress: false}
+permissions: {contents: write}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      # chave Gemini própria do canal (projeto Google separado = cota separada); vazia → usa a do .env
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KOKORO_PYTHON: /opt/kokoro/bin/python
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - uses: actions/cache@v4
+        with:
+          path: longo/media
+          key: longo-media-${{ github.run_id }}
+          restore-keys: longo-media-
+      - name: segredos
+        env:
+          LONGO_ENV: ${{ secrets.LONGO_ENV }}
+        run: |
+          [ -n "$LONGO_ENV" ] || { echo "::error::segredo LONGO_ENV não encontrado neste repositório"; exit 1; }
+          printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
+          while IFS='=' read -r k v; do if [ -n "$v" ]; then echo "::add-mask::$v"; fi; done < longo/.env
+          for k in GEMINI_API_KEY YOUTUBE_CLIENT_ID YOUTUBE_CLIENT_SECRET YOUTUBE_REFRESH_TOKEN; do grep -q "^$k=." longo/.env || { echo "::error::LONGO_ENV sem a linha $k"; exit 1; }; done
+      - name: dependências
+        run: |
+          pip install -q requests numpy pillow skia-python opencv-python-headless
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
+          which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: repostar todos os longos
+        run: python longo/longo.py repostar
+      - name: guarda o estado
+        if: always()
+        run: |
+          find longo/media -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+          rm -rf longo/media/*/clips
+          git config user.name "estudio-bot"; git config user.email "estudio-bot@users.noreply.github.com"
+          git add -A longo/data && git commit -qm "estado: repostar $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
