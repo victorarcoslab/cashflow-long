@@ -146,7 +146,10 @@ def ask_json(system: str, user: str, images: list[str] | None = None, temperatur
     for _ in range(2):
         txt = ask(system, user, images, json_mode=True, temperature=temperature)
         try:
-            return parse_json(txt)
+            res = parse_json(txt)
+            if isinstance(res, list) and res and isinstance(res[0], dict):   # todos os pedidos daqui esperam um objeto
+                res = res[0]                     # o Gemini às vezes embrulha o objeto pedido numa lista
+            return res
         except (json.JSONDecodeError, ValueError) as e:
             last = e
             user += "\n\nYour previous answer was not valid JSON. Answer with ONLY the JSON."
