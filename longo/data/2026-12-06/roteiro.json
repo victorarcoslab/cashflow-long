@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-06",
+ "topic": "Navigating cottage food laws, margins, and home kitchen scaling",
+ "title": "Selling Food From Home? Check the Cottage Food Law First",
+ "premise": "Marisol turns her home kitchen into a boutique jam business, pricing her jars at six dollars until simple math reveals she is earning less than minimum wage. After raising her price to nine dollars and finding success, a three thousand dollar wholesale order forces her to face strict home-food legal limits. By analyzing commercial overhead before scaling prematurely, she learns how to maximize profits legally right from her home kitchen.",
+ "characters": [
+  {
+   "name": "Marisol",
+   "look": "stick figure wearing a bright yellow apron"
+  },
+  {
+   "name": "Marcus",
+   "look": "stick figure with square glasses and a clipboard"
+  }
+ ],
+ "numbers": "Batch size: 50 jars. Initial costs per jar: Blackberries $2.00, Jar & Label $1.00, Sugar/Pectin $0.50, Fuel $0.50 = $4.00 total COGS. Initial price: $6.00/jar. Profit per jar = $2.00. Batch 1 (50 jars): Revenue $300.00 - COGS $200.00 = $100.00 profit for 10 hours work ($10.00/hr). New price: $9.00/jar. Profit per jar = $5.00. Month 2 (200 jars @ $9.00): Revenue $1,800.00 - COGS $800.00 = $1,000.00 profit. Wholesale offer: 500 jars @ $6.00 = $3,000.00 revenue. Commercial costs: Kitchen rent $600.00/mo ($30/hr x 20 hrs), Insurance $150.00/mo, Licenses $500.00 initial. Commercial batch profit for 500 jars: $3,000.00 rev - $2,000.00 COGS = $1,000.00 gross profit. Less overhead ($600.00 rent + $150.00 ins) = $250.00 net profit for 500 jars. Optimized Cottage Strategy: Bulk ingredient buying drops COGS to $3.00/jar. Retails at $10.00/jar. Profit per jar = $7.00. Annual Cottage Cap limit: $20,000.00 max revenue. Max legal volume: 2,000 jars @ $10.00 = $20,000.00 revenue. Total COGS: $6,000.00 (2,000 x $3.00). Annual permits/market fees: $500.00. Final Annual Net Profit: $13,500.00.",
+ "words": 1458,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Selling food from home? Check the cottage food law first. Marisol stared at a $3,000 wholesale order for her famous blackberry jam.",
+     "scene": "Marisol in a bright yellow apron stands in her kitchen, holding a large paper purchase order with wide surprised eyes.",
+     "label": "$3,000 Order"
+    },
+    {
+     "say": "Cashing it meant doubling her income, or committing a state misdemeanor that could wipe out her entire savings.",
+     "scene": "Marisol looks split between a pile of cash on one side and a red warning sign on the other.",
+     "label": "State Misdemeanor?"
+    },
+    {
+     "say": "To understand how a delicious jam recipe led to this legal crossroad, we must go back to her very first jar.",
+     "scene": "Marisol stirs a bubbling pot of blackberries on a home stove, smiling proudly.",
+     "label": "The First Jar"
+    }
+   ]
+  },
+  {
+   "title": "The $6 Jar Trap",
+   "beats": [
+    {
+     "say": "Marisol loved making artisanal blackberry jam, so she decided to turn her hobby into a real weekend business.",
+     "scene": "Marisol in a yellow apron places glass jars neatly on her kitchen counter.",
+     "label": "Weekend Business"
+    },
+    {
+     "say": "She bought enough fresh berries, glass jars, sugar, pectin, and cooking fuel to produce her very first batch of fifty jars.",
+     "scene": "Marisol stands next to groceries including fresh berries, glass jars, bags of sugar, and pectin.",
+     "label": "50 Jars Batch"
+    },
+    {
+     "say": "To figure out her pricing, Marisol checked local grocery stores and settled on selling each jar for six dollars.",
+     "scene": "Marisol writes $6.00 on a small stick-on price tag attached to a jam jar.",
+     "label": "$6.00 Per Jar"
+    },
+    {
+     "say": "Her friends loved the jam, and within just two days, she sold all fifty jars at the neighborhood farmers market.",
+     "scene": "Marisol hands a jar to a happy customer at a wooden market stall while holding cash.",
+     "label": "Sold Out!"
+    },
+    {
+     "say": "With three hundred dollars in total revenue sitting in her hands, Marisol felt like a complete financial genius.",
+     "scene": "Marisol holds a fan of dollar bills above her head with a giant smile.",
+     "label": "$300 Revenue"
+    },
+    {
+     "say": "However, when she sat down to calculate her actual expenses, the financial reality hit her like a cold shower.",
+     "scene": "Marisol sits at a table with a notepad, looking confused as she taps a pencil.",
+     "label": "Calculating Expenses"
+    },
+    {
+     "say": "The fresh blackberries cost two dollars per jar, while the jar and custom label added another dollar.",
+     "scene": "Marisol points at a breakdown of raw materials written on a whiteboard.",
+     "label": "$3.00 Materials"
+    },
+    {
+     "say": "Sugar, pectin, and stove fuel added another dollar, bringing her true cost of goods sold to four dollars per jar.",
+     "scene": "Marisol looks shocked as a math equation adds ingredients and fuel up to $4.00.",
+     "label": "$4.00 Total COGS"
+    },
+    {
+     "say": "Subtracting four dollars in costs from her six dollar price left her with just two dollars of profit per jar.",
+     "scene": "Marisol holds two single dollar bills in one hand and four in the other.",
+     "label": "$2.00 Profit"
+    },
+    {
+     "say": "Her entire fifty jar batch earned her one hundred dollars in profit, but the batch required ten full hours of work.",
+     "scene": "Marisol slumps at her desk near a clock showing ten hours passing by.",
+     "label": "10 Hours Work"
+    },
+    {
+     "say": "She was earning just ten dollars an hour, leaving her wondering why her bank account barely grew after selling out.",
+     "scene": "Marisol looks at a slim wallet while an open loop question mark hovers above her head.",
+     "label": "$10.00 / Hour"
+    }
+   ]
+  },
+  {
+   "title": "The $9 Price Adjustment",
+   "beats": [
+    {
+     "say": "Realizing ten dollars an hour was unsustainable, Marisol decided to re-evaluate her pricing strategy before her next batch.",
+     "scene": "Marisol crosses out $6.00 on her clipboard and puts a question mark next to it.",
+     "label": "Repricing Strategy"
+    },
+    {
+     "say": "She repositioned her product as premium craft jam and raised the price from six dollars to nine dollars per jar.",
+     "scene": "Marisol places a new sleek black label on a glass jar with $9.00 clearly visible.",
+     "label": "$9.00 Per Jar"
+    },
+    {
+     "say": "Her cost of goods remained four dollars, which meant her profit per jar jumped from two dollars to five dollars.",
+     "scene": "Marisol points happily to a bar chart showing profit growing from two to five dollars.",
+     "label": "$5.00 Profit"
+    },
+    {
+     "say": "She worried higher prices would scare customers away, but buyers at the market appreciated the local organic quality.",
+     "scene": "A customer hands Marisol cash happily while admiring the premium jar.",
+     "label": "Premium Quality"
+    },
+    {
+     "say": "In her second month, Marisol produced and sold two hundred jars at nine dollars each, generating eighteen hundred dollars revenue.",
+     "scene": "Marisol stacks crates of jam jars onto her market table with a confident grin.",
+     "label": "$1,800 Revenue"
+    },
+    {
+     "say": "Her total production costs came out to eight hundred dollars, leaving her with a solid one thousand dollars net profit.",
+     "scene": "Marisol calculates on a tablet showing $1,800 minus $800 equals $1,000 profit.",
+     "label": "$1,000 Profit"
+    },
+    {
+     "say": "Her hourly wage jumped to twenty five dollars, proving that pricing based on value rather than cost changes everything.",
+     "scene": "Marisol flexes her arm with a dollar sign floating next to a clock.",
+     "label": "$25.00 / Hour"
+    },
+    {
+     "say": "With extra cash in hand, she reinvested into custom printed jars and professional marketing signs for her booth.",
+     "scene": "Marisol sets up a colorful banner at her market stall that reads Artisanal Jam.",
+     "label": "Reinvesting Cash"
+    },
+    {
+     "say": "Repeat customers began pre-ordering jars in bulk, and local cafes started asking if they could serve her jam.",
+     "scene": "Marisol takes pre-orders on a notepad while talking to a coffee shop owner.",
+     "label": "Growing Demand"
+    },
+    {
+     "say": "Her home kitchen was running smoothly until a sharp-dressed man named Marcus walked up to her market stall.",
+     "scene": "Marcus, a stick figure with square glasses and a clipboard, approaches Marisol's stall.",
+     "label": "Marcus Arrives"
+    },
+    {
+     "say": "With sales booming at nine dollars a jar, what was this surprise health inspector holding in his hand?",
+     "scene": "Marcus holds up an official clipboard paper looking sternly at Marisol.",
+     "label": "Surprise Inspection"
+    }
+   ]
+  },
+  {
+   "title": "The 4 Cottage Rules",
+   "beats": [
+    {
+     "say": "Marcus introduced himself as a county inspector and explained that home food businesses must follow cottage food laws.",
+     "scene": "Marcus points to a badge on his shirt while Marisol listens intently with open eyes.",
+     "label": "Cottage Food Law"
+    },
+    {
+     "say": "Rule number one covers allowed foods, restricting home kitchens to non-potentially hazardous items like jams, breads, and candies.",
+     "scene": "Marcus points to a checklist showing jam and bread with green checkmarks.",
+     "label": "Rule 1: Allowed Foods"
+    },
+    {
+     "say": "Perishable items containing meat, dairy, or cooked vegetables require full commercial kitchen licensing due to bacteria risks.",
+     "scene": "Marcus shows pictures of milk and meat with red cross marks next to them.",
+     "label": "No High Risk Foods"
+    },
+    {
+     "say": "Rule number two dictates sales venues, limiting producers to direct-to-consumer sales like farmers markets or direct home delivery.",
+     "scene": "Marcus draws a line directly from a home kitchen to a farmers market stall.",
+     "label": "Rule 2: Direct Sales"
+    },
+    {
+     "say": "Wholesale distribution to grocery stores or out-of-state shipping is strictly prohibited under standard cottage food operator permits.",
+     "scene": "Marcus puts a big red X over a picture of a supermarket and shipping box.",
+     "label": "No Wholesale"
+    },
+    {
+     "say": "Rule number three requires specific labeling, including ingredients, allergen warnings, and a clear home-kitchen disclosure statement.",
+     "scene": "Marcus holds up a magnifying glass over a jam label pointing out tiny text details.",
+     "label": "Rule 3: Labeling"
+    },
+    {
+     "say": "Marisol realized her current labels lacked the mandatory state disclosure text and her home address information.",
+     "scene": "Marisol compares her current simple sticker to Marcus's sample compliant label.",
+     "label": "Missing Text"
+    },
+    {
+     "say": "Rule number four imposes a strict annual revenue cap, limiting total home sales to twenty thousand dollars per year.",
+     "scene": "Marcus points to a large dollar meter stuck at the $20,000 mark.",
+     "label": "Rule 4: Revenue Cap"
+    },
+    {
+     "say": "Marcus gave Marisol a friendly warning and thirty days to update her product labels to stay legally compliant.",
+     "scene": "Marcus hands a friendly checklist document to Marisol, who nods with relief.",
+     "label": "30-Day Warning"
+    },
+    {
+     "say": "Marisol quickly redesigned her jar stickers to list all ingredients and the required state cottage food statement.",
+     "scene": "Marisol applies new detailed labels to her jam jars with a smiling expression.",
+     "label": "Labels Updated"
+    },
+    {
+     "say": "Her labels were easily fixed, but what about the strict twenty thousand dollar annual revenue cap facing her growth?",
+     "scene": "Marisol looks thoughtfully at a calendar while holding a calculator above her desk.",
+     "label": "$20,000 Cap"
+    }
+   ]
+  },
+  {
+   "title": "The $3,000 Wholesale Temptation",
+   "beats": [
+    {
+     "say": "Just as Marisol fixed her labels, a local boutique grocery store reached out with a massive order.",
+     "scene": "Marisol in her kitchen wearing her bright yellow apron, looking wide-eyed at her phone displaying a new email.",
+     "label": "$3,000 Wholesale Order"
+    },
+    {
+     "say": "The buyer wanted five hundred jars of blackberry jam for six dollars each, totaling three thousand dollars in revenue.",
+     "scene": "Marisol sitting at her kitchen table with a notepad, calculator out, writing down the purchase order details.",
+     "label": "500 Jars @ $6.00"
+    },
+    {
+     "say": "Marisol was ecstatic because three thousand dollars in a single invoice felt like the ultimate validation for her business.",
+     "scene": "Marisol dancing in her kitchen, holding her yellow apron strings with a huge smile on her face.",
+     "label": "$3,000 Revenue"
+    },
+    {
+     "say": "But then she remembered the second rule Marcus shared: cottage food operators cannot legally sell to wholesale retail stores.",
+     "scene": "Marcus standing by the kitchen counter with square glasses, pointing sternly to a clipboard showing direct-to-consumer rules.",
+     "label": "No Wholesale Allowed"
+    },
+    {
+     "say": "Cottage laws restrict sales to direct-to-consumer channels like farmers markets, pop-up events, and direct home deliveries.",
+     "scene": "Marisol standing behind a wooden farmers market stall, handing a jam jar to a smiling customer.",
+     "label": "Direct Sales Only"
+    },
+    {
+     "say": "If she accepted the store order while cooking at home, she would violate state food safety regulations completely.",
+     "scene": "Marisol looking worried, holding an official government warning document near her stove and bubbling jam pots.",
+     "label": "Legal Risk"
+    },
+    {
+     "say": "Fines for illegal food sales could easily erase all of her hard-earned profit and shut her business down entirely.",
+     "scene": "Marisol sitting at her desk with her head in her hands next to a stack of unpaid bill notices.",
+     "label": "Heavy Fines"
+    },
+    {
+     "say": "Refusing the big order felt painful, but Marisol refused to risk everything she had built over a simple legal violation.",
+     "scene": "Marisol typing on her laptop at the dining table, politely declining the store request on screen.",
+     "label": "Refusing Order"
+    },
+    {
+     "say": "To sell to grocery stores legally, Marisol needed to move her production into a licensed commercial kitchen facility.",
+     "scene": "Marisol looking through a window into a massive stainless steel commercial kitchen with industrial pressure cookers.",
+     "label": "Commercial Kitchen"
+    },
+    {
+     "say": "A commercial space would remove the home business sales cap and allow unlimited wholesale distribution across the state.",
+     "scene": "Marisol standing outside a large brick building with a sign that reads Shared Culinary Space.",
+     "label": "Unlimited Growth"
+    },
+    {
+     "say": "If she can't sell wholesale from home, what happens if she rents a commercial kitchen to fulfill the big order?",
+     "scene": "Marisol leaning on a stainless steel counter inside a commercial kitchen, scratching her head thoughtfully.",
+     "label": "Is It Worth It?"
+    }
+   ]
+  },
+  {
+   "title": "Commercial Kitchen Reality Check",
+   "beats": [
+    {
+     "say": "Marisol toured a local shared commercial kitchen that rented for thirty dollars per hour to small food makers.",
+     "scene": "Marisol walking with a commercial kitchen manager through an industrial kitchen packed with giant steel appliances.",
+     "label": "$30/Hour Rent"
+    },
+    {
+     "say": "Producing five hundred jars would take twenty hours of kitchen time, costing six hundred dollars in monthly rent alone.",
+     "scene": "Marisol writing six hundred dollars on her clipboard while standing next to a huge six-burner commercial stove.",
+     "label": "$600 Kitchen Rent"
+    },
+    {
+     "say": "She also needed specialized commercial liability insurance at one hundred fifty dollars per month to operate legally there.",
+     "scene": "Marcus with square glasses reviewing an insurance policy document with Marisol over a metal workbench.",
+     "label": "$150/Month Insurance"
+    },
+    {
+     "say": "Adding five hundred dollars for initial commercial permits meant significant overhead costs before cooking a single jar.",
+     "scene": "Marisol handing checks for permit fees across a wooden counter to a city official.",
+     "label": "$500 Licensing"
+    },
+    {
+     "say": "Selling five hundred jars at six dollars wholesale would generate three thousand dollars in gross top-line revenue.",
+     "scene": "Marisol writing large numbers on a whiteboard, adding three thousand dollars at the very top line.",
+     "label": "$3,000 Revenue"
+    },
+    {
+     "say": "Her ingredients and jars for five hundred units still cost four dollars each, total COGS equaling two thousand dollars.",
+     "scene": "Marisol stacking crates of empty glass jars and bags of sugar against a tile wall.",
+     "label": "$2,000 Product COGS"
+    },
+    {
+     "say": "Subtracting two thousand dollars in costs left a gross profit of exactly one thousand dollars for the entire batch.",
+     "scene": "Marisol subtracting numbers on a whiteboard, circling one thousand dollars gross profit in red marker.",
+     "label": "$1,000 Gross Profit"
+    },
+    {
+     "say": "Next, subtracting six hundred dollars for kitchen rent and one hundred fifty for insurance destroyed her remaining margins.",
+     "scene": "Marisol staring blankly at her financial notepad as overhead costs eat away her calculated profit.",
+     "label": "-$750 Overhead"
+    },
+    {
+     "say": "Her net profit for making five hundred jars in the commercial space was only two hundred fifty dollars total.",
+     "scene": "Marisol holding a single tiny stack of cash looking disappointed next to giant stacks of jam jars.",
+     "label": "$250 Net Profit"
+    },
+    {
+     "say": "At home, selling just two hundred jars at nine dollars made her one thousand dollars in net profit.",
+     "scene": "Marisol looking at two side-by-side sticky notes comparing home profit against commercial profit.",
+     "label": "Home vs Commercial"
+    },
+    {
+     "say": "How could selling five hundred jars to a store yield far less profit than selling two hundred jars from home?",
+     "scene": "Marisol leaning back in her chair with arms crossed, contemplating the strange reality of commercial overhead.",
+     "label": "The Scaling Paradox"
+    }
+   ]
+  },
+  {
+   "title": "Optimizing Inside the Cap",
+   "beats": [
+    {
+     "say": "Marcus pointed out that scaling standard production meant taking on massive expenses before making any real profit.",
+     "scene": "Marcus stands beside a giant whiteboard, pointing at a high overhead bar chart while Marisol listens intently.",
+     "label": "Commercial Overhead"
+    },
+    {
+     "say": "Instead of expanding outward to expensive commercial kitchens, Marisol decided to optimize her current home operations first.",
+     "scene": "Marisol stands in her home kitchen, carefully inspecting empty glass jars arranged neatly on her sparkling counter.",
+     "label": "Optimize First"
+    },
+    {
+     "say": "She contacted local berry farmers directly and bought seasonal fruit in bulk, lowering her fruit cost significantly.",
+     "scene": "Marisol talks with a farmer at an outdoor barn, taking a wooden crate filled with fresh dark blackberries.",
+     "label": "Bulk Ingredients"
+    },
+    {
+     "say": "Ordering custom glass jars by the thousand reduced packaging expenses down to just sixty cents per jar.",
+     "scene": "Marisol cuts open a large cardboard box filled with glass jars on her living room rug with scissors.",
+     "label": "Packaging Savings"
+    },
+    {
+     "say": "Her total production cost dropped from four dollars all the way down to three dollars for every jar.",
+     "scene": "Marisol writes numbers in a ledger book at her dining table, smiling brightly as she adds totals up.",
+     "label": "$3 COGS Per Jar"
+    },
+    {
+     "say": "Next, she introduced custom printed ribbon labels and positioned her product as a premium craft jam.",
+     "scene": "Marisol ties a golden ribbon around a polished glass jam jar sitting on a decorative wooden display stand.",
+     "label": "Premium Product"
+    },
+    {
+     "say": "Raising her price to ten dollars per jar felt bold, but market customers gladly paid for quality ingredients.",
+     "scene": "A customer at a farmer's market booth hands Marisol a ten-dollar bill while holding a decorative jam jar.",
+     "label": "$10 Retail Price"
+    },
+    {
+     "say": "With a ten dollar price and three dollar cost, her net profit reached seven dollars on each unit.",
+     "scene": "Marisol holds a green profit bar cutout on a wooden desk, looking thrilled with the rising numbers.",
+     "label": "$7 Profit Per Jar"
+    },
+    {
+     "say": "Under her state cottage food law, her home business faced a legal revenue ceiling of twenty thousand dollars.",
+     "scene": "Marcus stands holding an official legal state document with a red stamp next to Marisol in her living room.",
+     "label": "$20,000 Revenue Limit"
+    },
+    {
+     "say": "To maximize revenue without breaking rules, she calculated her maximum annual volume at exactly two thousand jars.",
+     "scene": "Marisol uses a calculator at her kitchen counter surrounded by carefully organized boxes of finished jam jars.",
+     "label": "2,000 Jars Max"
+    },
+    {
+     "say": "Marisol wondered if staying completely within home limits could actually produce her ideal full-time income this year.",
+     "scene": "Marisol leans on her kitchen window frame, looking thoughtfully outside while clutching her financial notebook.",
+     "label": "Home Income Potential"
+    }
+   ]
+  },
+  {
+   "title": "The $13,500 Home Payoff",
+   "beats": [
+    {
+     "say": "Selling two thousand jars at ten dollars each allowed Marisol to hit the full twenty thousand dollar revenue cap.",
+     "scene": "Marisol stands behind a lively market stand with a chalkboard showing total sales hitting twenty thousand dollars.",
+     "label": "$20,000 Gross Revenue"
+    },
+    {
+     "say": "Her total cost of goods sold for all two thousand units came out to six thousand dollars overall.",
+     "scene": "Marisol reviews a stack of organized supply invoices laid neatly across her wooden dining room table.",
+     "label": "$6,000 Total COGS"
+    },
+    {
+     "say": "Annual home food permits and farmers market vendor fees added five hundred dollars in total operating expenses.",
+     "scene": "Marcus hands Marisol a stamped vendor permit outside a brightly decorated community market hall building.",
+     "label": "$500 Annual Fees"
+    },
+    {
+     "say": "Subtracting ingredient costs and annual fees left Marisol with thirteen thousand five hundred dollars in net profit.",
+     "scene": "Marisol holds a green piggy bank with a wide smile on her face while sitting in her cozy kitchen.",
+     "label": "$13,500 Net Profit"
+    },
+    {
+     "say": "Working under eight hours a week, her effective hourly wage jumped to roughly thirty-five dollars an hour.",
+     "scene": "Marisol points happily to a wall clock hanging inside her spotless home kitchen next to labeled jars.",
+     "label": "$35 Per Hour"
+    },
+    {
+     "say": "By turning down the retail wholesale offer, she saved thousands in commercial rent while remaining fully legal.",
+     "scene": "Marisol politely declines a folded retail contract document, sliding it back across a desk to a store manager.",
+     "label": "Smart Legal Choice"
+    },
+    {
+     "say": "Marisol realized that maximizing unit profit inside legal limits yields better returns than expanding too early.",
+     "scene": "Marcus taps his notebook approvingly while Marisol stacks high-margin jam jars neatly into a wooden box.",
+     "label": "Optimize Before Scaling"
+    },
+    {
+     "say": "Before selling homemade products, every founder must verify allowed ingredients, sales channels, labeling, and annual caps.",
+     "scene": "Marisol checks items off a four-point clipboard checklist on her desk under a bright desk lamp.",
+     "label": "Cottage Food Checklist"
+    },
+    {
+     "say": "Understanding your true unit economics prevents taking on risky commercial leases before your margins justify the move.",
+     "scene": "Marisol sits calmly at her kitchen counter with financial spreadsheets and jar profit calculations laid out.",
+     "label": "Master Unit Economics"
+    },
+    {
+     "say": "Mastering your numbers at home turns a simple kitchen passion into a highly profitable, legal small business.",
+     "scene": "Marisol smiles proudly in her yellow apron, holding two decorative jam jars inside her brightly lit kitchen.",
+     "label": "Profitable Passion"
+    },
+    {
+     "say": "Subscribe to Cashflow Tales right now for a new practical story on entrepreneurship and personal finance every day.",
+     "scene": "Marisol and Marcus stand together waving cheerfully toward the viewer beside a bright yellow channel logo display.",
+     "label": "Subscribe Daily"
+    }
+   ]
+  }
+ ],
+ "origem_short": {
+  "id": "dNdkiSeCiUY",
+  "title": "Selling Food From Home? Check the Cottage Food Law First",
+  "views": 1176,
+  "median": 71.0,
+  "mold": ""
+ }
+}
