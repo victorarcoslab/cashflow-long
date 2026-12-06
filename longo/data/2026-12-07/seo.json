@@ -59,14 +59,14 @@
   "who": "Augusto",
   "before": {
    "object": "receipt",
-   "object_text": "REPAIR",
-   "number": "$3,000",
+   "object_text": "REPAIRS",
+   "number": "$800",
    "emotion": "shocked"
   },
   "after": {
    "object": "cash",
    "object_text": "PROFIT",
-   "number": "$1,550",
+   "number": "+$1,750",
    "emotion": "proud"
   }
  }

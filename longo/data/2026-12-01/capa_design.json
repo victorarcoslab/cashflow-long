@@ -2,6 +2,6 @@
  "chave": "h1:0:painel:aquarela",
  "layout": "historia-split",
  "estilo": "historia",
- "objeto": "card>cash",
- "quando": "2026-12-06T22:45:04.032498+00:00"
+ "objeto": "receipt>chart",
+ "quando": "2026-12-06T23:27:55.902662+00:00"
 }

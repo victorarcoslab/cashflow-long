@@ -56,16 +56,16 @@
  "thumb_split": {
   "who": "Chloe",
   "before": {
-   "object": "letter",
-   "object_text": "INVOICE",
+   "object": "cash",
+   "object_text": "$-6K",
    "number": "-$6,000",
-   "emotion": "shocked"
+   "emotion": "scared"
   },
   "after": {
-   "object": "cash",
-   "object_text": "",
+   "object": "shop",
+   "object_text": "TURNOVER",
    "number": "$15,400",
-   "emotion": "proud"
+   "emotion": "happy"
   }
  }
 }

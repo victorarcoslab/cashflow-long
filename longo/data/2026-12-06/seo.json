@@ -58,13 +58,13 @@
   "who": "Marisol",
   "before": {
    "object": "receipt",
-   "object_text": "500 JARS",
+   "object_text": "RENT $600",
    "number": "$250",
    "emotion": "shocked"
   },
   "after": {
-   "object": "boxes",
-   "object_text": "HOME BIZ",
+   "object": "cash",
+   "object_text": "",
    "number": "$13,500",
    "emotion": "proud"
   }

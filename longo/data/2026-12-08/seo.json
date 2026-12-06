@@ -57,14 +57,14 @@
  "thumb_split": {
   "who": "Mark",
   "before": {
-   "object": "receipt",
-   "object_text": "15% OFF",
+   "object": "tag",
+   "object_text": "-15%",
    "number": "-$450",
    "emotion": "shocked"
   },
   "after": {
-   "object": "shop",
-   "object_text": "PREMIUM",
+   "object": "chart",
+   "object_text": "PROFIT",
    "number": "$4,000",
    "emotion": "proud"
   }

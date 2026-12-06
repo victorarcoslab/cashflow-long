@@ -56,16 +56,16 @@
  "thumb_split": {
   "who": "Leo",
   "before": {
-   "object": "card",
-   "object_text": "DECLINED",
+   "object": "receipt",
+   "object_text": "PAID $0",
    "number": "$0",
-   "emotion": "shocked"
+   "emotion": "worried"
   },
   "after": {
-   "object": "cash",
+   "object": "chart",
    "object_text": "PROFIT",
-   "number": "+$600",
-   "emotion": "proud"
+   "number": "$600",
+   "emotion": "happy"
   }
  }
 }

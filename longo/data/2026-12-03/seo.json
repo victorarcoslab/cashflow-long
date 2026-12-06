@@ -57,15 +57,15 @@
   "who": "Maya",
   "before": {
    "object": "phone",
-   "object_text": "$0.00",
+   "object_text": "$0 BAL",
    "number": "-$50",
-   "emotion": "shocked"
+   "emotion": "worried"
   },
   "after": {
-   "object": "cash",
+   "object": "boxes",
    "object_text": "PROFIT",
    "number": "$500",
-   "emotion": "proud"
+   "emotion": "happy"
   }
  }
 }

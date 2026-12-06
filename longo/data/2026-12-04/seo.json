@@ -58,13 +58,13 @@
   "who": "Maya",
   "before": {
    "object": "receipt",
-   "object_text": "BILLS",
-   "number": "$800",
-   "emotion": "shocked"
+   "object_text": "PAID",
+   "number": "-$20,000",
+   "emotion": "worried"
   },
   "after": {
    "object": "piggy",
-   "object_text": "SAVED",
+   "object_text": "SAVE",
    "number": "$1,000",
    "emotion": "happy"
   }

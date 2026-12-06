@@ -1,12 +1,33 @@
 {
- "ok": true,
- "problems": [],
+ "ok": false,
+ "problems": [
+  "visual: The visual text in position 4 incorrectly displays “$7,500 FLAT REVENUE” instead of matching the narrated $10,000 figure. [Liam checks his dashboard and sees $10,000 in new revenue]",
+  "visual: The visual text in position 8 incorrectly references “40 HRS ON DEREK” which completely contradicts the lawn care subscription story about Liam. [Liam pulled up his spreadsheet, determined to calculate the true cost of acquiring clients who leave after sixty days.]"
+ ],
  "duration": 750.4,
  "verdict": {
-  "approve": true,
+  "approve": false,
   "confidence": 1.0,
-  "defects": [],
-  "defeitos_validos": []
+  "defects": [
+   {
+    "kind": "visual",
+    "quote": "Liam checks his dashboard and sees $10,000 in new revenue",
+    "explain": "The visual text in position 4 incorrectly displays “$7,500 FLAT REVENUE” instead of matching the narrated $10,000 figure.",
+    "stated": null,
+    "recomputed": null
+   },
+   {
+    "kind": "visual",
+    "quote": "Liam pulled up his spreadsheet, determined to calculate the true cost of acquiring clients who leave after sixty days.",
+    "explain": "The visual text in position 8 incorrectly references “40 HRS ON DEREK” which completely contradicts the lawn care subscription story about Liam.",
+    "stated": null,
+    "recomputed": null
+   }
+  ],
+  "defeitos_validos": [
+   "visual: The visual text in position 4 incorrectly displays “$7,500 FLAT REVENUE” instead of matching the narrated $10,000 figure. [Liam checks his dashboard and sees $10,000 in new revenue]",
+   "visual: The visual text in position 8 incorrectly references “40 HRS ON DEREK” which completely contradicts the lawn care subscription story about Liam. [Liam pulled up his spreadsheet, determined to calculate the true cost of acquiring clients who leave after sixty days.]"
+  ]
  },
  "motor": "traco"
 }
