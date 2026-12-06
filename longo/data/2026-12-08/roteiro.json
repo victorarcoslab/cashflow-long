@@ -1,0 +1,460 @@
+{
+ "date": "2026-12-08",
+ "topic": "How small price discounts exponentially increase required sales volume",
+ "title": "Why a 15% Discount Almost Destroyed His Business",
+ "premise": "Mark runs a custom picture framing shop that generates $3,000 in monthly net profit on 125 orders. Facing a minor seasonal slowdown, he offers a 15% discount to attract customers, believing he only needs a small bump in orders to cover the difference. He discovers that a 15% price cut slashes his unit margin by 37.5%, forcing him into an operational bottleneck that destroys his cash flow.",
+ "characters": [
+  {
+   "name": "Mark",
+   "look": "Stick figure wearing a blue backward baseball cap"
+  },
+  {
+   "name": "Elena",
+   "look": "Stick figure with round green glasses and a clipboard"
+  }
+ ],
+ "numbers": "Normal Month: 125 frames at $100 each = $12,500 revenue. Direct costs per frame = $60 ($40 materials, $20 labor). Gross margin per frame = $40. Total gross profit = 125 * $40 = $5,000. Monthly fixed shop rent and utilities = $2,000. Net profit (Mark's take-home pay) = $3,000. Discount Month (15% off): Price drops to $85. Direct costs remain $60. Gross margin per frame drops to $25 ($85 - $60). Required sales for $5,000 gross profit = 200 frames ($5,000 / $25). Actual Discount Month performance: Sold 200 frames * $85 = $17,000 top-line revenue. Standard direct costs = 200 * $60 = $12,000. Overtime scrap waste (+ $3/unit) = $600. Temporary assistant labor (40 hours at $20/hr) = $800. Rush supply shipping fees = $1,050. Refunds for 10 ruined frames = $1,000 ($850 refunded cash + $150 wasted materials). Total direct costs = $15,450. Gross profit = $17,000 - $15,450 = $1,550. Minus fixed rent/utilities ($2,000) = Net loss of -$450. Restructured Month (Value-add at $120): Price increased to $120 for premium assembly. Direct costs = $60. Gross margin per frame = $60. Volume = 100 frames. Total revenue = $12,000. Total direct costs = 100 * $60 = $6,000. Gross profit = $6,000. Fixed costs = $2,000. Net profit = $4,000.",
+ "words": 1629,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Mark slumped over his workbench, staring at two hundred finished picture frames while nursing his sore, bandaged hands.",
+     "scene": "Mark wearing a blue backward baseball cap sitting exhausted at a workbench surrounded by stacks of framed photos.",
+     "label": "200 frames built"
+    },
+    {
+     "say": "Top-line revenue hit a record seventeen thousand dollars this month, yet his business checking balance read negative four hundred fifty.",
+     "scene": "Mark looking horrified at a glowing laptop screen displaying a red negative balance next to total sales numbers.",
+     "label": "-$450 net balance"
+    },
+    {
+     "say": "With rent due tomorrow, let us rewind sixty days to see how a small fifteen percent discount sparked total disaster.",
+     "scene": "A calendar on the shop wall with pages rapidly flipping back sixty days into the past.",
+     "label": "60 days earlier"
+    }
+   ]
+  },
+  {
+   "title": "The Comfortable Baseline",
+   "beats": [
+    {
+     "say": "Mark ran a cozy custom picture framing shop, assembling high-quality wooden frames for local artists and proud neighborhood homeowners.",
+     "scene": "Mark in his blue cap carefully placing a glass pane inside a neat wooden frame inside his shop.",
+     "label": ""
+    },
+    {
+     "say": "In a typical month, Mark sold exactly one hundred twenty-five custom frames at a clean price of one hundred dollars each.",
+     "scene": "Mark writing 125 orders at $100 on a clean whiteboard beside his neatly organized woodworking tools.",
+     "label": "125 orders @ $100"
+    },
+    {
+     "say": "Every frame cost sixty dollars to make, including forty dollars for wood and glass plus twenty dollars for his own labor.",
+     "scene": "Mark separating raw wooden mouldings and glass sheets on a table into neat piles labeled with price tags.",
+     "label": "$60 direct cost"
+    },
+    {
+     "say": "That left Mark with a healthy gross margin of forty dollars per frame, generating five thousand dollars in total gross profit.",
+     "scene": "Mark smiling while sliding forty dollar bills into a cash drawer next to completed wooden frame orders.",
+     "label": "$40 gross margin"
+    },
+    {
+     "say": "After paying two thousand dollars for shop rent and utilities, Mark pocketed a comfortable three thousand dollars in monthly net profit.",
+     "scene": "Mark handing a check to a landlord standing near the shop entrance while holding a small profit stack.",
+     "label": "$2,000 shop rent"
+    },
+    {
+     "say": "For three steady years, this predictable three thousand dollar income comfortably paid Mark's personal bills and kept his lifestyle stable.",
+     "scene": "Mark leaning back in his shop chair sipping coffee, looking relaxed while surveying his organized retail space.",
+     "label": "$3,000 net profit"
+    },
+    {
+     "say": "But when November arrived, cold weather slowed foot traffic, dropping his monthly order volume down to just one hundred ten frames.",
+     "scene": "Mark looking out the shop window at rain falling on an empty sidewalk, holding a sparsely filled order book.",
+     "label": "110 frame orders"
+    },
+    {
+     "say": "Selling one hundred ten frames generated eleven thousand dollars in top-line revenue, leaving six thousand six hundred dollars in direct costs.",
+     "scene": "Mark writing new numbers on his ledger, pointing with his pen at the lower sales total.",
+     "label": "$11,000 revenue"
+    },
+    {
+     "say": "That meant his total monthly gross profit dropped to four thousand four hundred dollars instead of his usual five thousand target.",
+     "scene": "Mark calculating numbers on a calculator at his counter, looking mildly stressed at the display figure.",
+     "label": "$4,400 gross profit"
+    },
+    {
+     "say": "After paying fixed rent, Mark took home only two thousand four hundred dollars, leaving him six hundred dollars short of normal.",
+     "scene": "Mark staring at his personal bank account balance on his phone with a worried expression on his face.",
+     "label": "$2,400 net income"
+    },
+    {
+     "say": "Worried about another slow month ahead, Mark wondered how he could quickly make up that missing six hundred dollars in profit.",
+     "scene": "Mark tapping his chin thoughtfully while looking at a blank promotional sign standing outside his shop door.",
+     "label": "$600 profit gap"
+    }
+   ]
+  },
+  {
+   "title": "The 15% Trap",
+   "beats": [
+    {
+     "say": "Mark decided he needed a quick marketing campaign to attract budget-conscious holiday shoppers and boost his overall sales volume fast.",
+     "scene": "Mark sketching a bright promotional poster on his counter with colorful markers while smiling enthusiastically.",
+     "label": "Holiday Sale Plan"
+    },
+    {
+     "say": "He figured cutting prices by fifteen percent would lure in customers while only requiring a tiny increase in overall unit sales.",
+     "scene": "Mark holding up a finger to explain his simple mental math concept to an imaginary customer.",
+     "label": "15% discount"
+    },
+    {
+     "say": "Mark updated his shop banner, dropping the standard custom picture frame price from one hundred dollars down to eighty-five dollars.",
+     "scene": "Mark hanging a bold new sales banner in the front window that proudly displays the discount price tag.",
+     "label": "$85 frame sale"
+    },
+    {
+     "say": "Local shoppers noticed the discounted price tag instantly, and foot traffic inside the small shop quickly began to pick up.",
+     "scene": "Two customers entering the shop doorway, pointing happily at the front window discount banner.",
+     "label": ""
+    },
+    {
+     "say": "Mark posted the sale on social media, prompting local art collectors to share the lower price with all their friends.",
+     "scene": "Mark tapping his smartphone screen to publish an online advertisement while standing behind his front register desk.",
+     "label": ""
+    },
+    {
+     "say": "Within three days, order slips covered the wooden workbench, far outpacing the standard week's volume during peak summer months.",
+     "scene": "Mark placing dozens of written paper order slips into organized wooden cubbies behind his main counter desk.",
+     "label": "Order surge"
+    },
+    {
+     "say": "Mark grinned wide as his cash register chimed constantly, believing his simple discount strategy was an absolute genius business move.",
+     "scene": "Mark punching buttons on an old cash register with a large smile, money drawer popping wide open.",
+     "label": ""
+    },
+    {
+     "say": "His friend Elena, a seasoned business analyst wearing green glasses, walked into the shop carrying her trusty metal clipboard.",
+     "scene": "Elena with round green glasses walking through the shop entrance holding a clipboard, looking around at the busy store.",
+     "label": ""
+    },
+    {
+     "say": "Elena greeted Mark warmly, then paused near the window banner to carefully review the math behind his new promotional campaign.",
+     "scene": "Elena tapping her pen against her chin while studying the discount poster with a thoughtful, serious expression.",
+     "label": ""
+    },
+    {
+     "say": "Elena tapped her calculator, pointing out that dropping the retail price to eighty-five dollars while material costs stayed fixed threatened his store's survival.",
+     "scene": "Elena writing quick formulas on her clipboard, her eyes narrowing as she double-checks the subtraction figures.",
+     "label": "Margin check"
+    },
+    {
+     "say": "As orders kept flooding in, Elena looked up from her clipboard with a deeply worried expression on her face.",
+     "scene": "Elena looking over her green glasses directly at Mark, holding out her clipboard with concern.",
+     "label": "Warning sign"
+    }
+   ]
+  },
+  {
+   "title": "The Hidden Margin Math",
+   "beats": [
+    {
+     "say": "Elena stepped over to the counter and asked Mark if he realized what dropping prices did to his profit margins.",
+     "scene": "Elena standing at the workbench beside Mark, pointing her pen at the newly written order total on his notepad.",
+     "label": ""
+    },
+    {
+     "say": "Mark chuckled, explaining that a fifteen percent price cut just meant he needed fifteen percent more orders to break even.",
+     "scene": "Mark leaning against the counter, smiling casually and waving his hand to dismiss her financial concern.",
+     "label": "Mark's assumption"
+    },
+    {
+     "say": "Elena shook her head, reminding him that raw materials and labor still cost exactly sixty dollars for every single frame.",
+     "scene": "Elena pointing to a stack of wood and glass materials, writing $60 fixed cost clearly on her clipboard pad.",
+     "label": "$60 direct cost"
+    },
+    {
+     "say": "At eighty-five dollars per sale, subtracting sixty dollars in costs left him with only twenty-five dollars gross profit per frame.",
+     "scene": "Elena showing Mark a written equation of $85 price minus $60 direct cost equals $25 margin remaining.",
+     "label": "$25 gross margin"
+    },
+    {
+     "say": "She pointed out that while retail price dropped fifteen percent, his profit per unit actually collapsed by thirty-seven point five percent.",
+     "scene": "Elena drawing a steep downward red arrow on her clipboard comparing $40 margin down to $25 margin.",
+     "label": "37.5% margin drop"
+    },
+    {
+     "say": "Mark pulled out his sales ledger to check if high holiday volume could somehow balance out that devastating profit margin drop.",
+     "scene": "Mark removing his blue baseball cap, rubbing his forehead in utter shock as he looks at the clipboard math.",
+     "label": ""
+    },
+    {
+     "say": "Elena explained that to reach his target gross profit of five thousand dollars, he now needed to sell vastly more frames.",
+     "scene": "Elena writing $5,000 profit goal at the top of a fresh whiteboard next to the workbench.",
+     "label": "$5,000 profit goal"
+    },
+    {
+     "say": "Dividing five thousand dollars by twenty-five dollars meant Mark had to build and sell two hundred frames this month.",
+     "scene": "Elena writing 5,000 / 25 = 200 frames in large bold numbers on the whiteboard.",
+     "label": "200 frames needed"
+    },
+    {
+     "say": "Instead of a fifteen percent bump, Mark actually needed a massive sixty percent surge in volume just to stay even.",
+     "scene": "Mark looking wide-eyed between his old volume of 125 frames and the terrifying new goal of 200 frames.",
+     "label": "+60% volume required"
+    },
+    {
+     "say": "Mark looked at his small manual workshop, realizing building two hundred frames in thirty days would stretch his physical limits completely.",
+     "scene": "Mark looking around his compact, single-room workshop packed with saws, corner clamps, and raw wood materials.",
+     "label": "Workshop limit"
+    },
+    {
+     "say": "He stacked raw oak moldings to the ceiling, prepping his chop saw for an impossible month of non-stop cutting and joinery.",
+     "scene": "Stacks of order forms overwhelming Mark's desk while Mark nervously holds a hand saw beside a massive pile of timber.",
+     "label": "200 frame orders"
+    }
+   ]
+  },
+  {
+   "title": "The Operational Bottleneck",
+   "beats": [
+    {
+     "say": "Mark jumped straight into production, pushing his daily schedule from eight hours to sixteen just to keep pace with incoming orders.",
+     "scene": "Mark wearing his blue cap pours black coffee into a mug while surrounded by tall stacks of raw wooden molding.",
+     "label": "16-hour days"
+    },
+    {
+     "say": "But working eighty hours a week quickly drained his focus, causing his glass cutter to slip and ruin expensive corner moldings.",
+     "scene": "Mark rubbing his red eyes in frustration beside a trash can filled with cracked glass sheets and ruined wood cutoffs.",
+     "label": "Scrap rate rises"
+    },
+    {
+     "say": "Those tired mistakes added three dollars of wasted material to every single frame, silently eating deeper into his remaining profit margin.",
+     "scene": "Mark holding a tape measure next to a pile of miscut picture mats while looking distressed.",
+     "label": "+$3 waste per unit"
+    },
+    {
+     "say": "Realizing he was falling behind on delivery promises, Mark panicked and hired a temporary assistant to help assemble backing boards.",
+     "scene": "Mark pointing frantically at a wall calendar packed with red deadline circles while a new stick figure stands nearby.",
+     "label": "Temp worker hired"
+    },
+    {
+     "say": "Paying the temporary assistant twenty dollars an hour for forty hours added eight hundred dollars of unexpected labor to his payroll expenses.",
+     "scene": "Mark handing a check to the assistant who holds a staple gun next to partially assembled frames.",
+     "label": "$800 temp labor"
+    },
+    {
+     "say": "To make matters worse, Mark ran out of glass and custom wood moldings halfway through the high-volume monthly rush.",
+     "scene": "Mark looking inside an empty wooden storage rack with wide eyes while holding an empty cardboard box.",
+     "label": "Out of materials"
+    },
+    {
+     "say": "He had to pay steep rush shipping fees totaling one thousand fifty dollars to get suppliers to deliver fresh materials overnight.",
+     "scene": "A delivery driver handing a clipboard and heavy packages to Mark at the open shop doorway.",
+     "label": "$1,050 rush shipping"
+    },
+    {
+     "say": "Rushing through assembly caused quality control to fail, resulting in damaged glass corners delivered directly to disappointed local customers.",
+     "scene": "Mark holding a phone to his ear with a stressed expression as an angry customer icon pops up.",
+     "label": "Quality slips"
+    },
+    {
+     "say": "Mark had to issue full cash refunds for ten ruined frames, costing eight hundred fifty dollars plus another hundred fifty in lost materials.",
+     "scene": "Mark handing cash refunds across his counter to a customer carrying a frame with a cracked glass face.",
+     "label": "$1,000 total refunds"
+    },
+    {
+     "say": "By the final day of the month, Mark sat exhausted among two hundred finished frames with bandaged fingers and aching shoulders.",
+     "scene": "Mark sitting on a stool wearing hand bandages, surrounded by tall stacks of completed picture frames.",
+     "label": "200 frames built"
+    },
+    {
+     "say": "Mark filed the final stack of receipts into his ledger, terrified to calculate his true net income after such an expensive production nightmare.",
+     "scene": "Mark looking nervously at a stack of unpaid bills resting beside his register cash drawer.",
+     "label": "Bills due"
+    }
+   ]
+  },
+  {
+   "title": "The Record Sales Failure",
+   "beats": [
+    {
+     "say": "Mark logged into his business dashboard and smiled briefly when he saw total revenue reach a record seventeen thousand dollars.",
+     "scene": "Mark looking at a laptop screen showing a bright rising sales chart while smiling slightly despite his tiredness.",
+     "label": "$17,000 gross revenue"
+    },
+    {
+     "say": "Elena walked into the shop holding her clipboard, ready to calculate the true cost behind Mark's exhausting record sales month.",
+     "scene": "Elena wearing round green glasses holding a clipboard and pen while standing beside Mark at the counter.",
+     "label": "Financial review"
+    },
+    {
+     "say": "She logged twelve thousand dollars in standard direct costs for the raw materials and standard assembly labor of two hundred frames.",
+     "scene": "Elena writing on her clipboard while tapping a calculator next to stacks of receipts.",
+     "label": "$12,000 direct costs"
+    },
+    {
+     "say": "Elena then added six hundred dollars in extra scrap waste caused by Mark working exhausted late nights at the saw.",
+     "scene": "Elena pointing her pen at the trash bin filled with ruined wood strips while Mark looks embarrassed.",
+     "label": "+$600 scrap waste"
+    },
+    {
+     "say": "Next came eight hundred dollars for temporary assistant labor plus one thousand fifty dollars for overnight rush material freight charges.",
+     "scene": "Elena adding lines to a ledger while showing Mark the shipping receipts and time cards.",
+     "label": "$1,850 extra costs"
+    },
+    {
+     "say": "Finally, she factored in the one thousand dollar total cost for the ten ruined frames that required immediate cash refunds.",
+     "scene": "Elena circling a figure on her clipboard while Mark slumps his shoulders in dismay.",
+     "label": "$1,000 refund loss"
+    },
+    {
+     "say": "Total direct expenses hit fifteen thousand four hundred fifty dollars, leaving a meager gross profit of just fifteen hundred fifty dollars.",
+     "scene": "Mark staring wide-eyed at Elena's clipboard display showing gross profit dropping drastically.",
+     "label": "$1,550 gross profit"
+    },
+    {
+     "say": "After subtracting his fixed shop rent and utilities of two thousand dollars, Mark ended the month four hundred fifty dollars negative.",
+     "scene": "Mark holding his head in both hands with a red minus symbol hovering above his cash register.",
+     "label": "-$450 net loss"
+    },
+    {
+     "say": "Mark shut off the workshop lights and collapsed onto his stool, realizing his massive sales rush had actually destroyed his personal savings.",
+     "scene": "Mark sitting on an upside-down wooden crate looking at his empty bank account printout in complete shock.",
+     "label": "Worked more, made less"
+    },
+    {
+     "say": "Mark realized that slashing prices cut his safety cushion, turning operational small mistakes into catastrophic cash flow losses very quickly.",
+     "scene": "Elena drawing a downward sloping profit line on a whiteboard while Mark listens intently.",
+     "label": "Thin margin risk"
+    },
+    {
+     "say": "Elena pulled out a fresh yellow notepad, determined to build a brand-new pricing strategy that would rescue Mark's failing picture shop.",
+     "scene": "Mark looking out his shop window with a tired expression, wondering what step to take next.",
+     "label": "Escape the trap?"
+    }
+   ]
+  },
+  {
+   "title": "Flipping the Price Lever",
+   "beats": [
+    {
+     "say": "Elena set down her coffee cup and gently slid her yellow notepad across the wood shavings covering Mark's messy workbench.",
+     "scene": "Elena with round green glasses hands a yellow notepad to Mark in a messy shop covered in wood shavings.",
+     "label": "The Margin Problem"
+    },
+    {
+     "say": "Elena drafted three clear columns on her pad, showing Mark how repositioning his store around premium craft could completely save his cash flow.",
+     "scene": "Elena points her pen at a chart on her clipboard showing a steep margin line dropping to twenty-five dollars.",
+     "label": "$25 Margin"
+    },
+    {
+     "say": "Instead of competing on cheap rates, Mark agreed to bundle museum-grade matting and UV-protective glass into every new order.",
+     "scene": "Mark stares wide-eyed at an illustration of a scale balancing one heavy frame against many small frames.",
+     "label": "+60% Volume Needed"
+    },
+    {
+     "say": "By adding high-end mounting hardware, he could transform a basic framing job into an irresistible luxury presentation for local buyers.",
+     "scene": "Mark stands overwhelmed, surrounded by bills, broken glass fragments, scrap wood, and high shipping receipts.",
+     "label": "Hidden Costs"
+    },
+    {
+     "say": "\"You cannot outrun slim margins with endless volume,\" Elena advised, turning the page. \"You must compete on value, not price.\"",
+     "scene": "Elena leans forward confidently, pointing to the word VALUE written in bold letters on her notepad.",
+     "label": "Compete on Value"
+    },
+    {
+     "say": "She suggested adding archival glass, dust covers, and premium mounting hardware to justify raising his base price to one hundred twenty dollars.",
+     "scene": "Elena shows Mark a sleek frame sample featuring gold accent hardware and protective clear glass.",
+     "label": "$120 Premium Frame"
+    },
+    {
+     "say": "Direct costs would stay at sixty dollars, leaving Mark with a sixty-dollar profit margin on every single custom frame he built.",
+     "scene": "Elena writes a math equation on a small whiteboard showing one hundred twenty minus sixty equals sixty.",
+     "label": "$60 Unit Margin"
+    },
+    {
+     "say": "At sixty dollars per frame, Mark would only need thirty-four orders to cover his two thousand dollars in monthly shop expenses.",
+     "scene": "Mark looks surprised as he holds a pocket calculator displaying eighty-four on the screen.",
+     "label": "84 Orders Break-Even"
+    },
+    {
+     "say": "Selling one hundred premium frames would yield six thousand dollars in gross profit without forcing Mark to work exhausting night shifts.",
+     "scene": "Mark stands comfortably next to a neat stack of frames, looking relaxed under soft daytime lighting.",
+     "label": "$6,000 Gross Profit"
+    },
+    {
+     "say": "Mark hesitated, fearing that raising prices during a seasonal slowdown would scare away all his loyal framing shop customers.",
+     "scene": "Mark bites his lip nervously while holding his cap, imagining an empty shop front.",
+     "label": "Fear of Price Increase"
+    },
+    {
+     "say": "Mark hung a crisp wooden sign in his front window, advertising museum-quality custom framing packages starting at one hundred twenty dollars.",
+     "scene": "Mark pulls down his old discount banner and hangs a new price sign in his storefront window.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The High-Margin Payoff",
+   "beats": [
+    {
+     "say": "To Mark's surprise, customers actually appreciated the premium upgrades and placed orders without complaining about the higher cost.",
+     "scene": "A customer smiles and hands a credit card to Mark over a clean counter displaying a premium frame.",
+     "label": "$120 Per Frame"
+    },
+    {
+     "say": "By the end of the month, Mark completed exactly one hundred custom picture frames, generating twelve thousand dollars in total sales.",
+     "scene": "Mark taps a digital register showing twelve thousand dollars in total monthly top-line revenue.",
+     "label": "$12,000 Revenue"
+    },
+    {
+     "say": "With direct costs at sixty dollars per unit, his total direct expense came out to precisely six thousand dollars.",
+     "scene": "Elena reviews neat supplier receipts on her clipboard alongside orderly stacks of raw framing material.",
+     "label": "$6,000 Direct Costs"
+    },
+    {
+     "say": "Because he worked normal forty-hour weeks, he had zero scrap waste, zero temporary labor expenses, and zero customer refunds.",
+     "scene": "Mark hangs his woodworking tools neatly on a pegboard inside an organized, quiet shop.",
+     "label": "Zero Wasted Labor"
+    },
+    {
+     "say": "Subtracting direct costs from total revenue left Mark with a healthy gross profit of six thousand dollars for the month.",
+     "scene": "Mark points happily to a chalkboard breakdown subtracting six thousand dollars from twelve thousand dollars.",
+     "label": "$6,000 Gross Profit"
+    },
+    {
+     "say": "After paying his two thousand dollar fixed shop rent and utilities, Mark pocketed a record net profit of four thousand dollars.",
+     "scene": "Mark hands a rent check to his landlord while keeping a thick envelope of earnings for himself.",
+     "label": "$4,000 Net Profit"
+    },
+    {
+     "say": "He made thirty-three percent more profit than a normal month while building half as many frames as the discount rush.",
+     "scene": "A bar chart compares two hundred frames at a loss against one hundred frames at four thousand profit.",
+     "label": "+33% Net Take-Home"
+    },
+    {
+     "say": "Instead of feeling exhausted and broke, Mark enjoyed predictable cash flow, satisfied clients, and full control over his business schedule.",
+     "scene": "Mark leans back in his office chair, smiling cheerfully while enjoying a warm cup of coffee.",
+     "label": "Predictable Cash Flow"
+    },
+    {
+     "say": "True business success comes from protecting your profit margins through value, never by discounting your way into operational chaos.",
+     "scene": "Mark stands beside Elena, both admiring a framed wall sign that reads Value Over Volume.",
+     "label": "Value Over Volume"
+    },
+    {
+     "say": "Will you protect your business margins today, or will you keep chasing low-profit volume until your cash flow breaks?",
+     "scene": "Mark points toward the viewer with a thoughtful expression, standing beside a balanced financial scale.",
+     "label": "Protect Your Margins"
+    },
+    {
+     "say": "Subscribe to Cashflow Tales right now for simple, actionable financial stories to grow your business every single day.",
+     "scene": "Mark and Elena wave goodbye together next to a prominent red subscribe icon.",
+     "label": "Subscribe for Daily Stories"
+    }
+   ]
+  }
+ ]
+}
