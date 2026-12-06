@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-07",
+ "topic": "Rental asset economics: utilization, wear-and-tear reserves, and true cashflow",
+ "title": "How a $3,000 Bounce House Really Paid Itself Off",
+ "premise": "Augusto buys a $3,000 commercial bounce house believing 20 weekend bookings will cover his initial investment and yield pure profit. As demand increases, hidden wear-and-tear, emergency repair costs, and improper storage eat into his expected earnings. To build a sustainable side business, Augusto must learn how to price in asset depreciation and manage utilization effectively.",
+ "characters": [
+  {
+   "name": "Augusto",
+   "look": "curly stick hair, wearing a green baseball cap"
+  },
+  {
+   "name": "Maya",
+   "look": "round glasses and a ponytail"
+  }
+ ],
+ "numbers": "Initial Asset Cost: $3,000. Expected model: $200 rental price - $50 direct cost = $150 profit per rental (20 rentals = $3,000 payoff target).\n\nMonth 1:\n- 8 rentals executed.\n- Gross revenue: 8 * $200 = $1,600.\n- Direct costs (fuel & sanitizer): 8 * $50 = $400.\n- Net profit Month 1: $1,200.\n- Unrecovered initial capital remaining: $3,000 - $1,200 = $1,800.\n\nMonth 2:\n- 12 rentals executed (Total rentals so far: 20).\n- Gross revenue: 12 * $200 = $2,400.\n- Direct costs: 12 * $50 = $600.\n- Unplanned expenses: $200 trailer hitch + $250 spare blower + $150 commercial patch repair = $600.\n- Net profit Month 2: $2,400 - $600 - $600 = $1,200.\n- Total capital recovered: $1,200 + $1,200 = $2,400.\n- Unrecovered initial capital remaining: $600 (Despite hitting the original 20-rental goal!).\n\nMonth 3 (Peak Reversal):\n- 10 rentals booked; 4 cancelled due to damp mold issue and seam tear.\n- Executed rentals: 6 * $200 = $1,200 gross revenue.\n- Cancellation refunds / goodwill credits: $100.\n- Direct costs: 6 * $50 = $300.\n- Fixed storage unit rent: $150.\n- Specialized chemical cleanup and seam stitching: $250.\n- Total expenses Month 3: $100 + $300 + $150 + $250 = $800.\n- Net profit Month 3: $1,200 - $800 = $400.\n- Total capital recovered: $2,400 + $400 = $2,800.\n- Unrecovered initial capital remaining: $200 (Total completed rentals: 26).\n\nMonth 4 (Restructured Operations):\n- Price adjusted to $270 ($250 base + $20 cleaning fee).\n- Dedicated wear reserve allowance set aside: $30 per rental.\n- Executed rentals: 10 * $270 = $2,700 gross revenue.\n- Direct costs: 10 * $50 = $500.\n- Maintenance reserve fund allocation: 10 * $30 = $300.\n- Storage unit rent: $150.\n- Net operational cash flow Month 4: $2,700 - $500 - $300 - $150 = $1,750.\n- Final capital balance: $200 unrecovered capital fully paid off, leaving $1,550 net profit in cash plus $300 in the equipment maintenance fund.",
+ "words": 1598,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Augusto stood soaked in a muddy backyard, staring at a sad deflated bounce house while three upset parents demanded instant refunds.",
+     "scene": "Augusto standing in heavy rain next to a collapsed inflatable castle, arms spread wide as parents glare at him.",
+     "label": "Week 12"
+    },
+    {
+     "say": "His smartphone spreadsheet showed twenty-six completed weekend rentals, yet his bank account was still two hundred dollars in the red.",
+     "scene": "Augusto holding a smartphone showing a spreadsheet with a negative balance, scratching his green baseball cap in total confusion.",
+     "label": "-$200 remaining"
+    },
+    {
+     "say": "That three thousand dollar investment looked foolproof on paper, but real-world equipment rentals rarely follow simple classroom napkin math.",
+     "scene": "Augusto sitting at his kitchen table, pointing at a paper napkin covered in scribbled numbers next to a coffee cup.",
+     "label": "$3,000 asset cost"
+    }
+   ]
+  },
+  {
+   "title": "Napkin Math and Fast Cash",
+   "beats": [
+    {
+     "say": "Six weeks earlier, Augusto purchased a commercial-grade inflatable bounce house online for exactly three thousand dollars cash from his savings.",
+     "scene": "Augusto proudly smiling next to a large cardboard box on his driveway, wearing his green baseball cap.",
+     "label": "$3,000 investment"
+    },
+    {
+     "say": "He planned to charge two hundred dollars per weekend rental, keeping direct operational costs like fuel and cleaning supplies low.",
+     "scene": "Augusto writing prices on a whiteboard in his garage beside a shiny inflated yellow castle.",
+     "label": "$200 per rental"
+    },
+    {
+     "say": "With fifty dollars budgeted for gas and disinfectant spray per job, each booking would yield one hundred fifty dollars clear profit.",
+     "scene": "Augusto filling a gas tank at a gas station while holding bottles of spray cleaner and sponges.",
+     "label": "$50 direct costs"
+    },
+    {
+     "say": "His initial napkin math showed that exactly twenty successful rentals would fully return his three thousand dollar initial equipment investment.",
+     "scene": "Augusto sitting at his desk, tapping a pencil on a sheet of paper showing calculations.",
+     "label": "20 rentals target"
+    },
+    {
+     "say": "He created simple social media flyers and instantly started booking birthday parties around his local neighborhood for upcoming summer weekends.",
+     "scene": "Augusto tapping on his laptop screen showing a colorful flyer posted to a neighborhood social network.",
+     "label": "Local marketing"
+    },
+    {
+     "say": "During his very first month in business, eager local parents booked the colorful inflatable castle for eight separate weekend events.",
+     "scene": "Augusto guiding excited stick figure children toward the towering inflated castle in a sunny green backyard.",
+     "label": "8 rentals booked"
+    },
+    {
+     "say": "Gross revenue hit sixteen hundred dollars right away, while fuel and sanitizer expenses totaled four hundred dollars for the month.",
+     "scene": "Augusto holding cash bills in one hand and receipts in the other while standing in his driveway.",
+     "label": "$1,600 revenue"
+    },
+    {
+     "say": "That left Augusto with twelve hundred dollars in clean operating profit to pay down his initial three thousand dollar cost.",
+     "scene": "Augusto writing numbers into a ledger book at his kitchen counter with a satisfied, cheerful expression.",
+     "label": "$1,200 net profit"
+    },
+    {
+     "say": "His unrecovered capital balance dropped quickly to eighteen hundred dollars, placing him right on track for his target timeline.",
+     "scene": "Augusto sticking a progress bar graphic onto his refrigerator showing eighteen hundred dollars left to recover.",
+     "label": "$1,800 unrecovered"
+    },
+    {
+     "say": "Seeing such quick cash flow encouraged Augusto to post free online ads to attract even more neighborhood party bookings.",
+     "scene": "Augusto high-fiving his friend Maya in the garage next to the neatly folded bounce house canvas.",
+     "label": "Month 1 success"
+    },
+    {
+     "say": "But as word spread through town, local demand suddenly doubled, pushing Augusto's weekend schedules and equipment to maximum capacity.",
+     "scene": "Augusto looking at a phone ringing with multiple incoming call notifications while looking slightly overwhelmed.",
+     "label": "Demand doubles"
+    }
+   ]
+  },
+  {
+   "title": "The Volume Trap",
+   "beats": [
+    {
+     "say": "Month two arrived with intense demand, allowing Augusto to successfully book twelve full rentals across four busy summer weekends.",
+     "scene": "Augusto loading rolled-up heavy vinyl into his car trunk under the bright hot morning sun.",
+     "label": "12 rentals booked"
+    },
+    {
+     "say": "His gross revenue reached twenty-four hundred dollars, bringing his cumulative completed rentals to his original target of twenty events.",
+     "scene": "Augusto holding a stack of cash outside a house while handing a receipt to a parent.",
+     "label": "20 total rentals"
+    },
+    {
+     "say": "Direct operational costs for fuel and cleaning supplies totaled six hundred dollars across those twelve packed delivery trips across town.",
+     "scene": "Augusto pumping gas at night into his car, looking tired beside a pile of empty cleaner bottles.",
+     "label": "$600 direct costs"
+    },
+    {
+     "say": "However, hauling the heavy inflatable extra miles forced Augusto to purchase a proper towing hitch for two hundred dollars.",
+     "scene": "Augusto kneeling behind his vehicle, bolting a metal trailer hitch onto his car bumper with a wrench.",
+     "label": "$200 trailer hitch"
+    },
+    {
+     "say": "Midday during a Saturday party, the electric air blower overheated and burned out, forcing an emergency replacement for two hundred fifty dollars.",
+     "scene": "Augusto looking dismayed as smoke billows gently from a yellow motor blower unit on a lawn.",
+     "label": "$250 spare blower"
+    },
+    {
+     "say": "To make matters worse, a hidden twig in a yard caused a seam puncture that required a professional patch for one hundred fifty dollars.",
+     "scene": "Augusto examining a small air leak on the blue vinyl castle wall while holding a patch kit.",
+     "label": "$150 patch repair"
+    },
+    {
+     "say": "These three unplanned equipment expenses added six hundred dollars in surprising overhead that Augusto had never included in his napkin math.",
+     "scene": "Augusto looking stressed at his kitchen table surrounded by receipts for hitch, blower, and canvas repair.",
+     "label": "$600 unexpected costs"
+    },
+    {
+     "say": "Subtracting direct costs and repairs from revenue left Month two net profit at twelve hundred dollars instead of eighteen hundred dollars.",
+     "scene": "Augusto writing subtracting equations on a notepad with a worried expression on his face.",
+     "label": "$1,200 net profit"
+    },
+    {
+     "say": "Adding Month one and Month two net profits together yielded twenty-four hundred dollars in total capital recovered so far.",
+     "scene": "Augusto looking at a piggy bank labeled Capital Recovery filled with stacked dollar coins.",
+     "label": "$2,400 total recovered"
+    },
+    {
+     "say": "Even though he had officially hit his twenty-rental milestone, Augusto still owed six hundred dollars on his original equipment purchase.",
+     "scene": "Augusto pointing at a balance ledger showing negative six hundred dollars while shaking his head in confusion.",
+     "label": "$600 balance left"
+    },
+    {
+     "say": "Staring at his depleted savings account, he realized he needed outside financial advice to figure out where his missing margins went.",
+     "scene": "Augusto sitting on his folded bounce house in the garage, resting his head in his hands thoughtfully.",
+     "label": "Goal reached, debt remains?"
+    }
+   ]
+  },
+  {
+   "title": "The Wear-and-Tear Factor",
+   "beats": [
+    {
+     "say": "Maya visited Augusto's garage and noticed the scuffed vinyl canvas, worn electrical cables, and muddy storage straps piled in the corner.",
+     "scene": "Maya with round glasses pointing at scuffed, muddy inflatable equipment stacked messy in Augusto's garage.",
+     "label": "Maya arrives"
+    },
+    {
+     "say": "She explained that physical rental assets don't just age on calendar months; they wear down with every single use and setup.",
+     "scene": "Maya drawing a downward sloping line on a whiteboard marked with bounce house icons showing wear over time.",
+     "label": "Asset depreciation"
+    },
+    {
+     "say": "He pulled up his ledger to show her how gas and sanitizer were the only direct expenses he had bothered tracking.",
+     "scene": "Augusto looking at Maya while holding a gas receipt in one hand and a frayed cord in the other.",
+     "label": "Hidden friction"
+    },
+    {
+     "say": "Continuous inflating, stepping on vinyl seams, and road vibrations create invisible mechanical stress that inevitably leads to equipment failure.",
+     "scene": "Maya showing Augusto a microscopic close-up diagram of vinyl stitching weakening under heavy tension.",
+     "label": "Mechanical stress"
+    },
+    {
+     "say": "Maya pointed out that without setting aside money for ongoing maintenance, sudden emergency repairs will continuously wipe out expected profits.",
+     "scene": "Maya pointing to the blower repair bill while comparing it to Augusto's thin profit margin numbers.",
+     "label": "Unbudgeted repairs"
+    },
+    {
+     "say": "She grabbed a marker to calculate how much microscopic vinyl wear occurred during each two-day setup across rough backyard lawns.",
+     "scene": "Maya tapping on a calculator while showing Augusto a revised pricing formula template on her tablet.",
+     "label": "Depreciation reserve"
+    },
+    {
+     "say": "Augusto realized his simple pricing model was ignoring the true cost of operating physical hardware in the real world.",
+     "scene": "Augusto rubbing the back of his neck as he looks at his original flawed napkin math sheet.",
+     "label": "Pricing flaw"
+    },
+    {
+     "say": "Comparing his scuffed vinyl seams to his lingering debt balance finally made the hidden math behind his capital deficit clear.",
+     "scene": "Augusto looking at a balance scale with bounce house rentals on one side and hidden wear costs on the other.",
+     "label": "Margin drain"
+    },
+    {
+     "say": "Maya advised him to build a dedicated maintenance fund reserve immediately to cover future breakdowns before they hit his wallet.",
+     "scene": "Maya placing a small jar labeled Maintenance Reserve onto Augusto's workbench beside his tools.",
+     "label": "Reserve fund"
+    },
+    {
+     "say": "Augusto felt ready to fix his business model, but unpredictability was already brewing right around the upcoming weekend horizon.",
+     "scene": "Augusto looking out his garage door as dark storm clouds gather over distant neighborhood roofs.",
+     "label": "Upcoming storm"
+    },
+    {
+     "say": "Outside, dark rain clouds were gathering, threatening to test whether a single bad weather weekend could derail his financial recovery.",
+     "scene": "Raindrops starting to splash onto the driveway while Augusto gazes up at the overcast grey sky worriedly.",
+     "label": "Weather risk"
+    }
+   ]
+  },
+  {
+   "title": "The Mold and Seam Crisis",
+   "beats": [
+    {
+     "say": "That Sunday afternoon, dark clouds opened up just as Augusto finished deflating the giant castle in a muddy suburban backyard.",
+     "scene": "Augusto with curly hair under his green cap rolling up a heavy, wet vinyl bounce house on soaked lawn grass under rain.",
+     "label": "Sunday Rainstorm"
+    },
+    {
+     "say": "Exhausted from the heavy lifting, he threw the wet vinyl directly into his garage without unrolling it to dry off completely.",
+     "scene": "Augusto pushing a damp, dark bundle into a cluttered garage, wiping sweat from his forehead with a stressed look.",
+     "label": "Stored Wet"
+    },
+    {
+     "say": "By Friday morning, unrolling the castle revealed patch after patch of dark mold alongside a visible split along the main seam.",
+     "scene": "Augusto standing open-mouthed, staring down at a splotchy black moldy vinyl castle with a torn seam gap.",
+     "label": "Mold & Seam Rip"
+    },
+    {
+     "say": "Panicking, he called four frantic weekend clients, canceling their parties and handing out one hundred dollars in total goodwill credits.",
+     "scene": "Augusto sitting on a crate holding his phone to his ear with a panicked look while pointing at a schedule ledger.",
+     "label": "$100 Goodwill Credits"
+    },
+    {
+     "say": "With four events canceled, Augusto completed only six rentals that month, bringing in just twelve hundred dollars in gross revenue.",
+     "scene": "Augusto counting six remaining calendar slots marked with green checkmarks while holding a small stack of bills.",
+     "label": "$1,200 Gross Revenue"
+    },
+    {
+     "say": "Direct delivery costs ate three hundred dollars, leaving him far below the weekend profits he had originally expected to see.",
+     "scene": "Augusto handing fuel money to a gas station clerk while standing beside his truck filled with equipment.",
+     "label": "$300 Direct Costs"
+    },
+    {
+     "say": "To prevent future moisture damage, he rented a temperature-controlled storage unit, adding a fixed monthly expense of one hundred fifty dollars.",
+     "scene": "Augusto unloading equipment into a clean, dry commercial storage unit while receiving keycards from a manager.",
+     "label": "$150 Storage Rent"
+    },
+    {
+     "say": "Then came the repair bill: specialized chemical mold treatment and heavy industrial seam stitching cost him another two hundred fifty dollars.",
+     "scene": "A technician stitching heavy vinyl with an industrial tool while Augusto hands over cash with a pained expression.",
+     "label": "$250 Repair Bill"
+    },
+    {
+     "say": "Total monthly expenses spiked to eight hundred dollars, dragging his net profit for the entire month down to just four hundred.",
+     "scene": "Augusto writing down numbers on a clipboard, subtraction lines leading down to a disappointing bottom figure.",
+     "label": "$400 Net Profit"
+    },
+    {
+     "say": "After completing twenty-six rentals across three long months, Augusto was still two hundred dollars away from recovering his initial investment.",
+     "scene": "Augusto standing outside his storage unit looking down at a calculation sheet, looking defeated and puzzled.",
+     "label": "$200 Unrecovered"
+    },
+    {
+     "say": "Determined to stop bleeding cash, he called Maya immediately to completely overhaul his pricing and operations before the next month.",
+     "scene": "Maya with round glasses sitting across from Augusto at a coffee table, holding a pen and pointing to a notepad.",
+     "label": "Fragile Side Hustle"
+    }
+   ]
+  },
+  {
+   "title": "Repricing the Rental Engine",
+   "beats": [
+    {
+     "say": "Maya pulled out a clean sheet of paper, ready to help Augusto rebuild his entire rental business model from scratch.",
+     "scene": "Maya sliding a blank notebook across the table to Augusto, tapping her chin thoughtfully while smiling calmly.",
+     "label": "Rebuilding the Model"
+    },
+    {
+     "say": "She pointed out that underpricing an asset creates artificial demand while guaranteeing that wear and tear outpaces your capital recovery.",
+     "scene": "Maya drawing a balance scale on a whiteboard with high demand on one side and heavy wear on the other.",
+     "label": "Underpricing Friction"
+    },
+    {
+     "say": "To protect the business against future repair surprises, Augusto decided to raise the base rental price to two hundred fifty dollars.",
+     "scene": "Augusto writing two hundred fifty on a whiteboard while Maya nods approvingly in the background.",
+     "label": "$250 Base Rent"
+    },
+    {
+     "say": "He added a separate twenty-dollar cleaning fee to cover specialized sanitizing supplies and compensate for post-event maintenance work.",
+     "scene": "Augusto holding up a spray bottle and cloth beside an itemized fee breakdown drawn on a notepad.",
+     "label": "$20 Cleaning Fee"
+    },
+    {
+     "say": "That brought the total customer quote to two hundred seventy dollars per weekend rental, reflecting true commercial delivery value.",
+     "scene": "Augusto pointing proudly to a total price tag of two hundred seventy dollars pinned to a display board.",
+     "label": "$270 Total Quote"
+    },
+    {
+     "say": "Next, Maya insisted on creating a non-negotiable wear reserve fund, setting aside thirty dollars from every single completed booking.",
+     "scene": "Maya dropping cash into a sturdy locked metal box labeled maintenance fund with a decisive look.",
+     "label": "$30 Wear Reserve"
+    },
+    {
+     "say": "She instructed him to open a dedicated bank sub-account specifically earmarked for emergency patch jobs and inevitable blower replacements.",
+     "scene": "Augusto placing thirty dollars into the maintenance fund box before moving remaining cash into his personal wallet.",
+     "label": "Pre-Funded Maintenance"
+    },
+    {
+     "say": "He updated his digital billing software so every customer invoice automatically routed thirty dollars directly into that new maintenance account.",
+     "scene": "Augusto looking confident as he reviews a structured budget sheet split into distinct operating expense buckets.",
+     "label": "Accounting Depreciation"
+    },
+    {
+     "say": "The new model ensured that every event protected the commercial vinyl while keeping fifty dollars per job for direct fuel expenses.",
+     "scene": "Augusto checking off items on a clipboard next to his delivery truck loaded with neatly rolled equipment.",
+     "label": "$50 Direct Expenses"
+    },
+    {
+     "say": "By factoring in storage and maintenance reserves beforehand, his projected cash flow finally represented real cash he could keep.",
+     "scene": "Augusto and Maya looking over a revised ledger showing positive cash reserves and secure operating margins.",
+     "label": "Real Cash Flow"
+    },
+    {
+     "say": "With his higher prices set to launch next month, Augusto worried whether budget-conscious parents would actually pay two hundred seventy dollars.",
+     "scene": "Augusto hovering his mouse over the publish button on his updated website booking page with an anxious expression.",
+     "label": "Will Parents Pay?"
+    }
+   ]
+  },
+  {
+   "title": "Systematizing the Turnaround",
+   "beats": [
+    {
+     "say": "To prevent wet vinyl from ruining another weekend, Augusto bought a leaf blower and set strict pickup rules with every customer.",
+     "scene": "Augusto using a bright green leaf blower on a deflated blue bounce house in a sunny backyard, looking determined.",
+     "label": "Drying Protocol"
+    },
+    {
+     "say": "Customers now agreed to keep the castle inflated for thirty minutes after party ends so moisture could evaporate fully outside.",
+     "scene": "Maya holding a clipboard in front of a smiling suburban dad next to an inflated castle under a clear sky.",
+     "label": "Mandatory Drying Window"
+    },
+    {
+     "say": "Maya created a laminated checklist for drop-offs, ensuring every anchor stake, blower cord, and seam was inspected before leaving.",
+     "scene": "Maya writing on a laminated checklist attached to a clipboard while pointing at a heavy-duty yellow blower cord.",
+     "label": "Standard Checklists"
+    },
+    {
+     "say": "By standardizing delivery times, Augusto reduced emergency driving trips and saved sixty dollars in extra gas during weekend routes.",
+     "scene": "Augusto driving a small pickup truck loaded neat with rolled vinyl, smiling calmly behind the wheel on a clear highway.",
+     "label": "Gas Savings"
+    },
+    {
+     "say": "The commercial cleaning spray was integrated directly into standard teardown, taking just ten fast minutes between each consecutive weekend rental.",
+     "scene": "Augusto spraying a solution onto the rolled vinyl while wiping it down with a yellow microfiber towel in his driveway.",
+     "label": "10-Min Sanitizing"
+    },
+    {
+     "say": "Instead of dreading sudden equipment breakdowns, he scheduled monthly seam inspections to catch minor wear before vinyl actually tore.",
+     "scene": "Augusto using a magnifying glass to inspect a double-stitched seam on a blue inflatable inside his clean garage.",
+     "label": "Preventative Care"
+    },
+    {
+     "say": "Maya calculated that routine maintenance added just fifteen minutes per job while saving hundreds in emergency commercial repair fees.",
+     "scene": "Maya sitting at a kitchen table typing on a laptop, showing a bar chart with falling repair costs to Augusto.",
+     "label": "Predictable Costs"
+    },
+    {
+     "say": "Parents responded surprisingly well to the professional setup, appreciating the clean vinyl and clear safety rules printed on receipts.",
+     "scene": "A happy mother handing a credit card to Augusto while two stick kids bounce happily inside a colorful bouncy castle.",
+     "label": "Higher Standard"
+    },
+    {
+     "say": "The operational stress evaporated quickly as predictable routines replaced late night emergency patch jobs and frantic last minute customer calls.",
+     "scene": "Augusto reclining in a lawn chair in his backyard, drinking iced tea while looking relaxed and calm.",
+     "label": "Smooth Operations"
+    },
+    {
+     "say": "With his operational checklist complete, Augusto officially launched the updated two hundred seventy dollar weekend rental package across social media.",
+     "scene": "Augusto pointing at a whiteboard showing $270 x 10 = $2,700 with a confident smile on his stick face.",
+     "label": "$2,700 Goal"
+    },
+    {
+     "say": "But as Month 4 kicked off, Augusto wondered if the new math would truly hold up when real bookings landed.",
+     "scene": "Augusto standing near his garage door, looking thoughtfully up at the sky with a calendar in his hand.",
+     "label": "Month 4 Test"
+    }
+   ]
+  },
+  {
+   "title": "True Cashflow Payoff",
+   "beats": [
+    {
+     "say": "Month 4 arrived, bringing in ten completed bookings at the new price of two hundred seventy dollars per weekend rental.",
+     "scene": "Augusto looking at a wall calendar packed with 10 highlighted weekend bookings, grinning broadly.",
+     "label": "10 Rentals = $2,700"
+    },
+    {
+     "say": "Total gross revenue hit two thousand seven hundred dollars, proving that customers were happy to pay extra for reliability.",
+     "scene": "Maya handing Augusto a cash deposit slip inside a modern bank lobby, both smiling.",
+     "label": "$2,700 Gross"
+    },
+    {
+     "say": "Direct expenses for delivery fuel and sanitizing supplies across all ten events totaled five hundred dollars for the month.",
+     "scene": "Augusto paying cash to a gas station clerk next to his loaded truck.",
+     "label": "$500 Direct Costs"
+    },
+    {
+     "say": "Augusto paid his fixed storage unit rent of one hundred fifty dollars, keeping his inflatable clean and secure inside.",
+     "scene": "Augusto locking the rolling metal door of a clean self-storage unit with a sturdy padlock.",
+     "label": "$150 Storage Rent"
+    },
+    {
+     "say": "Next, he transferred thirty dollars per rental into his new maintenance reserve, building a dedicated three hundred dollar fund.",
+     "scene": "Maya pointing at a mobile banking app showing a separate savings account labeled Equipment Reserve.",
+     "label": "$300 Reserve Fund"
+    },
+    {
+     "say": "Subtracting direct costs, storage rent, and maintenance reserves left an operational net cash flow of seventeen hundred fifty dollars.",
+     "scene": "Maya writing $2,700 - $500 - $150 - $300 = $1,750 on a small blackboard.",
+     "label": "$1,750 Net Cash Flow"
+    },
+    {
+     "say": "The remaining two hundred dollars of original equipment debt was instantly wiped clean, officially paying off the bounce house.",
+     "scene": "Augusto tearing up a receipt labeled $3,000 Initial Cost while doing a cheerful fist pump.",
+     "label": "Initial Debt: $0"
+    },
+    {
+     "say": "Augusto was left with fifteen hundred fifty dollars in clear profit, plus three hundred dollars tucked away for future maintenance.",
+     "scene": "Augusto holding two cash envelopes—one labeled Personal Profit ($1,550) and one Reserve ($300).",
+     "label": "$1,550 Clear Profit"
+    },
+    {
+     "say": "Real payback period is never purchase price divided by rental fee; true profit requires subtracting wear, storage, and real maintenance.",
+     "scene": "Maya drawing a balanced financial scale on a whiteboard comparing Utilization with True Reserves.",
+     "label": "True Cashflow Rule"
+    },
+    {
+     "say": "Now that his first asset was completely paid off and self sustaining, Augusto wondered if he should buy bounce house number two.",
+     "scene": "Augusto looking at a flyer for a brand new commercial bounce house while Maya smiles beside him.",
+     "label": "Asset Number Two?"
+    },
+    {
+     "say": "Smart business growth starts with mastering asset utilization, so subscribe to Cashflow Tales for new practical cash flow stories every day!",
+     "scene": "Augusto and Maya standing side-by-side smiling next to the bounce house, waving at the viewer while a Subscribe icon appears.",
+     "label": "Subscribe for Daily Tales"
+    }
+   ]
+  }
+ ],
+ "origem_short": {
+  "id": "n74o9JXBGF0",
+  "title": "Rental Business Math: A $3,000 Bounce House, Paid Off in 10 Weekends",
+  "views": 638,
+  "median": 57.5,
+  "mold": ""
+ }
+}
