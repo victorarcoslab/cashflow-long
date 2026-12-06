@@ -1,6 +1,7 @@
 {
- "chave": "0:painel:aquarela",
- "layout": "ctr4",
- "estilo": "aquarela",
- "quando": "2026-12-04T19:36:44.098985+00:00"
+ "chave": "h1:0:painel:aquarela",
+ "layout": "historia-split",
+ "estilo": "historia",
+ "objeto": "letter>cash",
+ "quando": "2026-12-06T22:39:13.505756+00:00"
 }

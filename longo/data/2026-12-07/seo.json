@@ -54,5 +54,20 @@
    "True Cashflow Payoff"
   ]
  ],
- "pergunta": "Would you have sold the equipment or raised your prices like Augusto did?"
+ "pergunta": "Would you have sold the equipment or raised your prices like Augusto did?",
+ "thumb_split": {
+  "who": "Augusto",
+  "before": {
+   "object": "receipt",
+   "object_text": "REPAIR",
+   "number": "$3,000",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "cash",
+   "object_text": "PROFIT",
+   "number": "$1,550",
+   "emotion": "proud"
+  }
+ }
 }

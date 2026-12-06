@@ -1,6 +1,7 @@
 {
- "chave": "0:painel:aquarela",
- "layout": "ctr1",
- "estilo": "aquarela",
- "quando": "2026-12-06T11:28:26.474673+00:00"
+ "chave": "h1:0:painel:aquarela",
+ "layout": "historia-split",
+ "estilo": "historia",
+ "objeto": "receipt>shop",
+ "quando": "2026-12-06T22:35:40.938504+00:00"
 }

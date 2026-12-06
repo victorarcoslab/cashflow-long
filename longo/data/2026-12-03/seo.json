@@ -52,5 +52,20 @@
    558,
    "Profit Is Not a Guess"
   ]
- ]
+ ],
+ "thumb_split": {
+  "who": "Maya",
+  "before": {
+   "object": "phone",
+   "object_text": "$0.00",
+   "number": "-$50",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "cash",
+   "object_text": "PROFIT",
+   "number": "$500",
+   "emotion": "proud"
+  }
+ }
 }

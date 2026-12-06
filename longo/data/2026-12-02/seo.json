@@ -52,5 +52,20 @@
    566,
    "The Working Capital Lesson"
   ]
- ]
+ ],
+ "thumb_split": {
+  "who": "Chloe",
+  "before": {
+   "object": "letter",
+   "object_text": "INVOICE",
+   "number": "-$6,000",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "cash",
+   "object_text": "",
+   "number": "$15,400",
+   "emotion": "proud"
+  }
+ }
 }

@@ -53,5 +53,20 @@
    "The High-Margin Payoff"
   ]
  ],
- "pergunta": "Have you ever cut your prices to attract customers, and did it actually help your profits?"
+ "pergunta": "Have you ever cut your prices to attract customers, and did it actually help your profits?",
+ "thumb_split": {
+  "who": "Mark",
+  "before": {
+   "object": "receipt",
+   "object_text": "15% OFF",
+   "number": "-$450",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "shop",
+   "object_text": "PREMIUM",
+   "number": "$4,000",
+   "emotion": "proud"
+  }
+ }
 }

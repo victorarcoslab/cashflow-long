@@ -53,5 +53,20 @@
    510,
    "The 50% Rule"
   ]
- ]
+ ],
+ "thumb_split": {
+  "who": "Maya",
+  "before": {
+   "object": "receipt",
+   "object_text": "BILLS",
+   "number": "$800",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "piggy",
+   "object_text": "SAVED",
+   "number": "$1,000",
+   "emotion": "happy"
+  }
+ }
 }

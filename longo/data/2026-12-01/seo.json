@@ -52,5 +52,20 @@
    544,
    "The Profit Reality Check"
   ]
- ]
+ ],
+ "thumb_split": {
+  "who": "Leo",
+  "before": {
+   "object": "card",
+   "object_text": "DECLINED",
+   "number": "$0",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "cash",
+   "object_text": "PROFIT",
+   "number": "+$600",
+   "emotion": "proud"
+  }
+ }
 }

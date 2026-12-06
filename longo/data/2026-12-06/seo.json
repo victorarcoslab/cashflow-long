@@ -53,5 +53,20 @@
    "The $13,500 Home Payoff"
   ]
  ],
- "pergunta": "Would you stay under the home food cap to protect your profits, or risk moving to a commercial kitchen to grow faster?"
+ "pergunta": "Would you stay under the home food cap to protect your profits, or risk moving to a commercial kitchen to grow faster?",
+ "thumb_split": {
+  "who": "Marisol",
+  "before": {
+   "object": "receipt",
+   "object_text": "500 JARS",
+   "number": "$250",
+   "emotion": "shocked"
+  },
+  "after": {
+   "object": "boxes",
+   "object_text": "HOME BIZ",
+   "number": "$13,500",
+   "emotion": "proud"
+  }
+ }
 }
