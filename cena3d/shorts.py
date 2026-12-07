@@ -267,10 +267,19 @@ def publicar(day):
         if os.environ.get("SHORTS_DRY") == "1":
             log(f"DRY: enviaria slot {slot} '{meta['title']}' para {when}"); continue
         vid = longo.yt_upload(mp4, meta["title"], meta["description"], meta["tags"], when)
-        st["videos"].append({"slot": slot, "id": vid, "title": meta["title"], "topic": meta.get("topic"), "publish_at": when.isoformat() if when else None,
-                             "estilo": "cena3d"})
-        jsave(DATA / f"{day}.json", st)
+        rec = {"slot": slot, "id": vid, "title": meta["title"], "topic": meta.get("topic"), "publish_at": when.isoformat() if when else None, "estilo": "cena3d"}
+        st["videos"].append(rec); jsave(DATA / f"{day}.json", st)
         log(f"slot {slot} enviado: https://youtu.be/{vid} estreia {when}")
+        try:                                   # TikTok pelo Zernio (só se o repo tiver o segredo ZERNIO_API_KEY)
+            import zernio
+            if zernio.pronto() and when:
+                cap = f"{meta['title']} #money #personalfinance #moneytok #fyp"
+                r = zernio.schedule(mp4, cap, when + timedelta(minutes=35))
+                rec["tiktok"] = {"zernio_id": r["id"], "publish_at": (when + timedelta(minutes=35)).isoformat()}
+                jsave(DATA / f"{day}.json", st); log(f"slot {slot} agendado no TikTok (Zernio)")
+            else: log("TikTok: sem ZERNIO_API_KEY neste repo, pulado")
+        except Exception as e:
+            log("TikTok falhou:", str(e)[:300])
     return st
 
 

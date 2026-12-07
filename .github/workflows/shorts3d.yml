@@ -50,7 +50,7 @@ jobs:
       - name: roteiro, voz e plano
         id: p
         if: steps.c.outputs.etapa == 'tudo' || steps.c.outputs.etapa == 'produzir'
-        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}"}
+        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
         run: |
           printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
           while IFS='=' read -r k v; do if [ -n "$v" ]; then echo "::add-mask::$v"; fi; done < longo/.env
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true}
       - name: monta e confere
-        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}"}
+        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
         run: |
           printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
           while IFS='=' read -r k v; do if [ -n "$v" ]; then echo "::add-mask::$v"; fi; done < longo/.env
@@ -150,7 +150,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: envia o que foi revisado (ramo cena3d-out)
-        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}"}
+        env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
         run: |
           D=${{ needs.prep.outputs.day }}
           printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
