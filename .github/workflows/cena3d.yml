@@ -53,8 +53,8 @@ jobs:
           sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
       - name: render
         run: |
-          read FRAMES CHUNKS < <(python3 -c "import json;f=json.load(open('cena3d/fila.json'));print(f['frames'],f['chunks'])")
-          a=$(( ${{ matrix.chunk }} * FRAMES / CHUNKS + 1 )); b=$(( (${{ matrix.chunk }} + 1) * FRAMES / CHUNKS ))
+          read FRAMES CHUNKS INI < <(python3 -c "import json;f=json.load(open('cena3d/fila.json'));print(f['frames'],f['chunks'],f.get('inicio',0))")
+          a=$(( INI + ${{ matrix.chunk }} * FRAMES / CHUNKS + 1 )); b=$(( INI + (${{ matrix.chunk }} + 1) * FRAMES / CHUNKS ))
           python cena3d/render.py ${{ matrix.shot }} out/${{ matrix.shot }} $a-$b 2>&1 | grep -vE "^\s*$|Fra:|Saved|Time:"
       - uses: actions/upload-artifact@v4
         with:
