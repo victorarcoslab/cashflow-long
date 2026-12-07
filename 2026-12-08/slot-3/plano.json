@@ -2,319 +2,295 @@
  "day": "2026-12-08",
  "slot": 3,
  "fps": 24,
- "total": 72.706,
+ "total": 60.973,
  "shots": [
   {
    "i": 0,
    "start": 0.0,
-   "end": 7.243,
+   "end": 3.193,
    "spec": {
     "type": "objeto",
     "object": "paycheck",
-    "title": "Annual Raise",
-    "name": "Marcus",
-    "display": "$7,350",
+    "title": "Annual Review",
+    "name": "Miles",
+    "display": "$48,000",
     "fill": 0.6,
     "callouts": [
      {
-      "label": "Initial Offer",
-      "sub": "$2,100 base bump"
+      "label": "Current Salary",
+      "sub": "Flat for 36 months"
      },
      {
-      "label": "Final Outcome",
-      "sub": "$7,350 total boost"
+      "label": "Market Rate",
+      "sub": "Significantly higher"
      }
     ],
-    "frames": 174,
+    "frames": 77,
     "seed": 890
    }
   },
   {
    "i": 1,
-   "start": 7.243,
-   "end": 12.381,
+   "start": 3.193,
+   "end": 7.592,
    "spec": {
-    "type": "quote",
-    "lines": [
-     "as a corporate",
-     "coordinator",
-     "earning $70,000",
-     "a year"
-    ],
-    "highlight": "$70,000",
-    "frames": 123,
+    "type": "news",
+    "paper": {
+     "headline": [
+      "INFLATION",
+      "HITS NEW",
+      "HIGHS"
+     ],
+     "circle": "HIGHS",
+     "sub": "Everyday costs rise while stagnant salaries lose purchasing power."
+    },
+    "frames": 106,
     "seed": 890
    }
   },
   {
    "i": 2,
-   "start": 12.381,
-   "end": 17.374,
+   "start": 7.592,
+   "end": 11.472,
    "spec": {
-    "type": "bars",
-    "title": "STANDARD\n3% COLA BUMP",
-    "subtitle": "Default annual adjustment",
-    "fmt": "${:,}",
-    "items": [
-     {
-      "label": "Base Pay",
-      "value": 70000.0
-     },
-     {
-      "label": "+3% Bump",
-      "value": 2100.0
-     }
+    "type": "quote",
+    "lines": [
+     "So he listed",
+     "three major",
+     "client",
+     "projects he"
     ],
-    "hero": 1,
-    "frames": 120,
+    "highlight": "he",
+    "frames": 93,
     "seed": 890
    }
   },
   {
    "i": 3,
-   "start": 17.374,
-   "end": 21.847,
+   "start": 11.472,
+   "end": 15.436,
    "spec": {
-    "type": "receipt",
-    "store": "Supplier Audit Log",
-    "items": [
+    "type": "phone",
+    "title": "Calendar Sync",
+    "header": "Work Chat",
+    "big_label": "10:00 AM",
+    "big_value": "Tomorrow",
+    "rows": [
      {
-      "label": "Route Overcharge",
-      "value": "$12,400"
+      "label": "Topic",
+      "value": "Compensati"
      },
      {
-      "label": "Freight Penalty",
-      "value": "$14,100"
-     },
-     {
-      "label": "Delay Claims",
-      "value": "$8,500"
+      "label": "Duration",
+      "value": "15 Mins"
      }
     ],
-    "total_label": "SAVINGS",
-    "total_value": "$35,000",
-    "frames": 107,
+    "banner": "Meeting confirmed",
+    "banner_sub": "Prepare your talking points",
+    "frames": 95,
     "seed": 890
    }
   },
   {
    "i": 4,
-   "start": 21.847,
-   "end": 26.708,
-   "spec": {
-    "type": "objeto",
-    "object": "calculator",
-    "title": "Tracked Savings",
-    "name": "Marcus Audit",
-    "display": "$35,000",
-    "fill": 0.6,
-    "callouts": [
-     {
-      "label": "Direct Savings",
-      "sub": "Recovered vendor fees"
-     },
-     {
-      "label": "Error Rate",
-      "sub": "Reduced to 0%"
-     }
-    ],
-    "frames": 117,
-    "seed": 894
-   }
-  },
-  {
-   "i": 5,
-   "start": 26.708,
-   "end": 30.773,
-   "spec": {
-    "type": "news",
-    "paper": {
-     "headline": [
-      "LOGISTICS FIX",
-      "SAVED $35,000",
-      "THIS YEAR"
-     ],
-     "circle": "SAVED $35,000",
-     "sub": "Internal report shows direct revenue recovery from routing audit"
-    },
-    "frames": 98,
-    "seed": 890
-   }
-  },
-  {
-   "i": 6,
-   "start": 30.773,
-   "end": 36.058,
+   "start": 15.436,
+   "end": 19.064,
    "spec": {
     "type": "quote",
     "lines": [
-     "NEGOTIATE ON",
-     "VALUE PROVED",
-     "NOT TIME SERVED"
+     "He asked for a",
+     "modest bump of",
+     "six thousand",
+     "dollars"
     ],
-    "highlight": "VALUE",
-    "frames": 127,
-    "seed": 890
-   }
-  },
-  {
-   "i": 7,
-   "start": 36.058,
-   "end": 40.406,
-   "spec": {
-    "type": "bars",
-    "title": "SALARY ASK\nCOMPARE",
-    "subtitle": "Standard vs value-based ask",
-    "fmt": "${:,}",
-    "items": [
-     {
-      "label": "Standard",
-      "value": 2100.0
-     },
-     {
-      "label": "His Ask",
-      "value": 7000.0
-     }
-    ],
-    "hero": 1,
-    "frames": 104,
-    "seed": 890
-   }
-  },
-  {
-   "i": 8,
-   "start": 40.406,
-   "end": 46.248,
-   "spec": {
-    "type": "phone",
-    "title": "HR Update",
-    "header": "Payroll Portal",
-    "big_label": "NEW SALARY",
-    "big_value": "$77,000",
-    "rows": [
-     {
-      "label": "Previous Pay",
-      "value": "$70,000"
-     },
-     {
-      "label": "Base Increase",
-      "value": "+$7,000"
-     }
-    ],
-    "banner": "Salary Adjustment Approved",
-    "banner_sub": "Effective next pay period",
-    "frames": 140,
-    "seed": 890
-   }
-  },
-  {
-   "i": 9,
-   "start": 46.248,
-   "end": 49.881,
-   "spec": {
-    "type": "line",
-    "title": "Compounding Effects",
-    "subtitle": "Total benefits growth over time",
-    "fmt": "${:,}",
-    "points": [
-     70000.0,
-     72100.0,
-     77000.0,
-     80850.0
-    ],
-    "x_labels": [
-     "Base",
-     "New Base"
-    ],
+    "highlight": "dollars",
     "frames": 87,
     "seed": 890
    }
   },
   {
-   "i": 10,
-   "start": 49.881,
-   "end": 55.892,
+   "i": 5,
+   "start": 19.064,
+   "end": 25.141,
    "spec": {
-    "type": "stacks",
-    "title": "401k Match Boost",
-    "subtitle": "5% company match on increase",
-    "unit": 100,
-    "items": [
-     {
-      "label": "Base Bump",
-      "amount": 7000.0
-     },
-     {
-      "label": "5% Match",
-      "amount": 350.0
-     }
+    "type": "quote",
+    "lines": [
+     "Instead of",
+     "saying no, his",
+     "boss countered",
+     "with a fair"
     ],
-    "frames": 144,
+    "highlight": "fair",
+    "frames": 146,
     "seed": 890
    }
   },
   {
-   "i": 11,
-   "start": 55.892,
-   "end": 61.285,
+   "i": 6,
+   "start": 25.141,
+   "end": 29.257,
    "spec": {
-    "type": "objeto",
-    "object": "price_tag",
-    "title": "Annual Gain",
-    "name": "Net Advantage",
-    "display": "$5,250",
-    "fill": 0.6,
-    "callouts": [
+    "type": "quote",
+    "lines": [
+     "What does",
+     "a raise",
+     "really change?"
+    ],
+    "highlight": "really",
+    "frames": 99,
+    "seed": 890
+   }
+  },
+  {
+   "i": 7,
+   "start": 29.257,
+   "end": 34.614,
+   "spec": {
+    "type": "stacks",
+    "title": "5-Year Gain",
+    "subtitle": "Compounding value of a single ",
+    "unit": 500,
+    "items": [
      {
-      "label": "Extra Base Pay",
-      "sub": "$4,900 net increase"
+      "label": "Year 1",
+      "amount": 7200.0
      },
      {
-      "label": "Extra 401k Match",
-      "sub": "$350 company match"
+      "label": "Year 3",
+      "amount": 21600.0
+     },
+     {
+      "label": "Year 5",
+      "amount": 36000.0
      }
     ],
     "frames": 129,
-    "seed": 901
+    "seed": 890
+   }
+  },
+  {
+   "i": 8,
+   "start": 34.614,
+   "end": 39.515,
+   "spec": {
+    "type": "bars",
+    "title": "BASE SALARY GRO",
+    "subtitle": "Impact of initial negotiation",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Old Base",
+      "value": 48000.0
+     },
+     {
+      "label": "New Base",
+      "value": 55200.0
+     },
+     {
+      "label": "Year 2",
+      "value": 57960.0
+     }
+    ],
+    "hero": 1,
+    "frames": 118,
+    "seed": 890
+   }
+  },
+  {
+   "i": 9,
+   "start": 39.515,
+   "end": 44.012,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Waiting three",
+     "years cost him",
+     "thousands in",
+     "silent"
+    ],
+    "highlight": "silent",
+    "frames": 108,
+    "seed": 890
+   }
+  },
+  {
+   "i": 10,
+   "start": 44.012,
+   "end": 47.934,
+   "spec": {
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "Company Policy",
+    "name": "Review",
+    "display": "$0",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Initiative",
+      "sub": "Always up to employee"
+     },
+     {
+      "label": "Action",
+      "sub": "Speak up early"
+     }
+    ],
+    "frames": 94,
+    "seed": 900
+   }
+  },
+  {
+   "i": 11,
+   "start": 47.934,
+   "end": 51.977,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Preparation",
+     "beats hoping",
+     "for the best",
+     "when review"
+    ],
+    "highlight": "Preparation",
+    "frames": 97,
+    "seed": 890
    }
   },
   {
    "i": 12,
-   "start": 61.285,
-   "end": 67.001,
+   "start": 51.977,
+   "end": 56.459,
    "spec": {
     "type": "line",
-    "title": "5-Year Cumulative",
-    "subtitle": "Extra wealth generated from one",
+    "title": "Career Trajectory",
+    "subtitle": "Income growth after asking",
     "fmt": "${:,}",
     "points": [
-     5250.0,
-     10500.0,
-     15750.0,
-     21000.0,
-     26250.0
+     48000.0,
+     55200.0,
+     57960.0,
+     60850.0
     ],
     "x_labels": [
-     "Year 1",
-     "Year 5"
+     "Start",
+     "Year 1"
     ],
-    "frames": 137,
+    "frames": 108,
     "seed": 890
    }
   },
   {
    "i": 13,
-   "start": 67.001,
-   "end": 72.706,
+   "start": 56.459,
+   "end": 60.973,
    "spec": {
     "type": "quote",
     "lines": [
-     "DOCUMENT YOUR",
-     "SAVINGS AND GET",
-     "PAID FOR IMPACT"
+     "Silence is",
+     "just a",
+     "discount."
     ],
-    "highlight": "IMPACT",
-    "frames": 137,
+    "highlight": "discount",
+    "frames": 108,
     "seed": 890
    }
   }
