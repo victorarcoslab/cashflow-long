@@ -86,12 +86,13 @@ jobs:
         run: |
           pip install -q -r cena3d/requirements.txt
           sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
-          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
         with: {name: work, path: cena3d/work}
       - name: tomada
         run: |
-          python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }}
+          python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }} || python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }}
           mkdir -p up && cp --parents cena3d/work/*/slot-*/clips/* up/
       - uses: actions/upload-artifact@v4
         with:
@@ -111,7 +112,8 @@ jobs:
         run: |
           pip install -q requests numpy pillow opencv-python-headless skia-python
           sudo apt-get install -y -q fonts-inter libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter libegl1 >/dev/null)
-          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
         with: {name: work, path: cena3d/work}
       - uses: actions/download-artifact@v4
