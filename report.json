@@ -1,0 +1,29 @@
+[
+ {
+  "job": {
+   "shot": "stacks",
+   "frames": "100-111"
+  },
+  "frames": 12,
+  "seconds": 256.5,
+  "per_frame": 21.37
+ },
+ {
+  "job": {
+   "shot": "bars",
+   "frames": "140-145"
+  },
+  "frames": 6,
+  "seconds": 122.6,
+  "per_frame": 20.44
+ },
+ {
+  "job": {
+   "shot": "news",
+   "frames": "140-145"
+  },
+  "frames": 6,
+  "seconds": 117.7,
+  "per_frame": 19.62
+ }
+]

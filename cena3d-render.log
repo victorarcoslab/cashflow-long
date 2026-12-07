@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":0.767733871,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.767774182,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD))).extractall(SRC)\n"}
+,{"stream_name":"stdout","time":0.783168383,"data":"+ nvidia-smi -L\n"}
+,{"stream_name":"stdout","time":0.818468715,"data":"GPU 0: Tesla T4 (UUID: GPU-4aeb1542-d9ef-b564-1ed1-c64326919c42)\n"}
+,{"stream_name":"stdout","time":0.818511819,"data":"GPU 1: Tesla T4 (UUID: GPU-e6f84386-0947-93c2-1013-c5adb8961d0c)\n"}
+,{"stream_name":"stdout","time":0.824765707,"data":"+ pip install -q uv\n"}
+,{"stream_name":"stdout","time":5.971528251,"data":"+ uv venv -q --python 3.13 /tmp/v \u0026\u0026 uv pip install -q --python /tmp/v/bin/python bpy==5.3.0 numpy pillow\n"}
+,{"stream_name":"stdout","time":24.595218757,"data":"+ apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 \u003e/dev/null 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":32.097533852,"data":"+ /tmp/v/bin/python /tmp/cena3d/render.py stacks /kaggle/working/out/stacks 100-111 2\u003e\u00261 | grep -vE '^\\s*$|Fra:|Saved|Time:' | tail -40\n"}
+,{"stream_name":"stdout","time":288.494375198,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":288.494421062,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":288.494428629,"data":"00:02.038  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":288.494434473,"data":"cena3d GPU: OPTIX ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":288.494440115,"data":"frame 100 done, 25s total\n"}
+,{"stream_name":"stdout","time":288.49444596,"data":"frame 101 done, 46s total\n"}
+,{"stream_name":"stdout","time":288.494450743,"data":"frame 102 done, 67s total\n"}
+,{"stream_name":"stdout","time":288.494455899,"data":"frame 103 done, 88s total\n"}
+,{"stream_name":"stdout","time":288.494461052,"data":"frame 104 done, 108s total\n"}
+,{"stream_name":"stdout","time":288.494465962,"data":"frame 105 done, 128s total\n"}
+,{"stream_name":"stdout","time":288.494470726,"data":"frame 106 done, 149s total\n"}
+,{"stream_name":"stdout","time":288.494475284,"data":"frame 107 done, 169s total\n"}
+,{"stream_name":"stdout","time":288.49447979,"data":"frame 108 done, 189s total\n"}
+,{"stream_name":"stdout","time":288.494484172,"data":"frame 109 done, 210s total\n"}
+,{"stream_name":"stdout","time":288.494490605,"data":"frame 110 done, 230s total\n"}
+,{"stream_name":"stdout","time":288.494506732,"data":"frame 111 done, 251s total\n"}
+,{"stream_name":"stdout","time":288.555904499,"data":"{'job': {'shot': 'stacks', 'frames': '100-111'}, 'frames': 12, 'seconds': 256.5, 'per_frame': 21.37}\n"}
+,{"stream_name":"stdout","time":288.55596782,"data":"+ /tmp/v/bin/python /tmp/cena3d/render.py bars /kaggle/working/out/bars 140-145 2\u003e\u00261 | grep -vE '^\\s*$|Fra:|Saved|Time:' | tail -40\n"}
+,{"stream_name":"stdout","time":411.136023868,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":411.136078883,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":411.136085088,"data":"00:00.634  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":411.136090034,"data":"cena3d GPU: OPTIX ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":411.13609439,"data":"frame 140 done, 23s total\n"}
+,{"stream_name":"stdout","time":411.136111006,"data":"frame 141 done, 42s total\n"}
+,{"stream_name":"stdout","time":411.136114394,"data":"frame 142 done, 62s total\n"}
+,{"stream_name":"stdout","time":411.13611752,"data":"frame 143 done, 82s total\n"}
+,{"stream_name":"stdout","time":411.136120748,"data":"frame 144 done, 101s total\n"}
+,{"stream_name":"stdout","time":411.136123953,"data":"frame 145 done, 121s total\n"}
+,{"stream_name":"stdout","time":411.201706548,"data":"{'job': {'shot': 'bars', 'frames': '140-145'}, 'frames': 6, 'seconds': 122.6, 'per_frame': 20.44}\n"}
+,{"stream_name":"stdout","time":411.202069044,"data":"+ /tmp/v/bin/python /tmp/cena3d/render.py news /kaggle/working/out/news 140-145 2\u003e\u00261 | grep -vE '^\\s*$|Fra:|Saved|Time:' | tail -40\n"}
+,{"stream_name":"stdout","time":528.858191565,"data":"Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stdout","time":528.858245711,"data":"ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stdout","time":528.858255955,"data":"00:00.583  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library\n"}
+,{"stream_name":"stdout","time":528.858259601,"data":"cena3d GPU: OPTIX ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":528.858262825,"data":"frame 140 done, 21s total\n"}
+,{"stream_name":"stdout","time":528.858265675,"data":"frame 141 done, 40s total\n"}
+,{"stream_name":"stdout","time":528.858268392,"data":"frame 142 done, 58s total\n"}
+,{"stream_name":"stdout","time":528.858271197,"data":"frame 143 done, 77s total\n"}
+,{"stream_name":"stdout","time":528.858274167,"data":"frame 144 done, 95s total\n"}
+,{"stream_name":"stdout","time":528.85827689,"data":"frame 145 done, 114s total\n"}
+,{"stream_name":"stdout","time":528.918618066,"data":"{'job': {'shot': 'news', 'frames': '140-145'}, 'frames': 6, 'seconds': 117.7, 'per_frame': 19.62}\n"}
+,{"stream_name":"stderr","time":530.987444022,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":530.987471719,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":531.211440541,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":531.211468401,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":532.070461436,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":532.969761102,"data":"[NbConvertApp] Writing 308310 bytes to __results__.html\n"}
+]
