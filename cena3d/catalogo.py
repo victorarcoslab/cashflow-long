@@ -35,7 +35,10 @@ TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone", "receipt"
 
 
 def _s(v, n):
-    return re.sub(r"\s+", " ", str(v if v is not None else "")).strip()[:n]
+    t = re.sub(r"\s+", " ", str(v if v is not None else "")).strip()
+    if len(t) <= n: return t
+    c = t[:n + 1].rsplit(" ", 1)[0].rstrip(" ,;:-")          # corta em palavra inteira, nunca no meio
+    return c if len(c) >= n * 0.4 else t[:n]
 
 
 def _num(v):
@@ -44,17 +47,31 @@ def _num(v):
     return float(m) if m not in ("", "-", ".") else None
 
 
-def quote_from_text(text, highlight=""):
-    """always-valid fallback: break a sentence into 2-4 short lines"""
-    words = re.sub(r"[^\w$%,.'’\- ]", "", text).split()
+def _linhas(words):
     lines, cur = [], ""
     for w in words:
-        if len(cur) + len(w) + 1 > 14 and cur:
+        if len(cur) + len(w) + 1 > 15 and cur:
             lines.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
-        if len(lines) == 4: break
-    if cur and len(lines) < 4: lines.append(cur)
-    lines = [l[:16] for l in lines[:4]] or ["..."]
+    if cur: lines.append(cur)
+    return lines
+
+
+def quote_from_text(text, highlight=""):
+    """always-valid fallback: a complete short phrase from the sentence in 2-4 lines (never cut mid-thought)"""
+    clean = re.sub(r"[^\w$%,.;:'’\- ]", "", text).strip()
+    cands = [clean.rstrip(".")] + [c.strip().rstrip(".") for c in re.split(r"[,;:]\s+|\s+-\s+|\s+but\s+|\s+because\s+|\s+so\s+", clean) if c.strip()]
+    def ok(c):
+        l = _linhas(c.split()); return 1 <= len(l) <= 4 and all(len(x) <= 16 for x in l) and len(c.split()) >= 2
+    fit = [c for c in cands if ok(c)]
+    if fit:
+        best = fit[0] if fit[0] == cands[0] else max(fit, key=lambda c: (bool(re.search(r"\d", c)), len(c)))
+    else:                                              # nothing fits: the closing words of the sentence
+        ws = [w[:16] for w in clean.rstrip(".").split()]; best = ""
+        for n in range(len(ws), 0, -1):
+            if len(_linhas(ws[-n:])) <= 4: best = " ".join(ws[-n:]); break
+    words = best.split() or ["..."]
+    lines = _linhas(words)[:4]
     nums = [w for w in words if re.search(r"\d", w)]
     hi = highlight or (nums[0] if nums else max(words, key=len, default=""))
     if not any(hi.upper() in l.upper() for l in lines): hi = lines[-1].split()[-1]

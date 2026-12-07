@@ -50,8 +50,8 @@ def gerar_roteiro(day, slot, evitar):
     ang = angles[(int(day[-2:]) * 3 + slot) % len(angles)] if angles else ""
     user = (f"Date {day}, Short number {slot} of the day.\nStory angle for this one: {ang}\n\n"
             "Topics ALREADY USED on the channel (do not repeat any of them or anything similar):\n- " + "\n- ".join(evitar[-220:]))
-    last = None
-    for attempt in range(4):
+    last = None; melhor = None
+    for attempt in range(6):
         try:
             r = llm.ask_json(prompt_sistema(), user, temperature=0.95)
             beats = [b for b in r.get("beats", []) if isinstance(b, dict) and str(b.get("say", "")).strip()]
@@ -73,20 +73,20 @@ def gerar_roteiro(day, slot, evitar):
                                     "display": (re.findall(r"\$[\d,]+", b["say"]) or ["$0"])[0],
                                     "callouts": [{"label": " ".join(b["say"].split()[:3]), "sub": " ".join(b["say"].split()[3:8])},
                                                  {"label": " ".join(b["say"].split()[-3:]), "sub": ""}]}, b["say"])
-                if prev == sp["type"] and sp["type"] != "quote":
-                    sp = C.quote_from_text(b["say"])
                 b["shot"] = sp; prev = sp["type"]
             beats[-1]["shot"] = beats[-1]["shot"] if beats[-1]["shot"]["type"] == "quote" else C.quote_from_text(beats[-1]["say"])
             nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"]["type"] for b in beats})
-            if (nq > 4 or nt < 5) and attempt < 3:
+            r["beats"] = beats; r["words"] = words; r["angulo"] = ang
+            if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))
+            if nq > 3 or nt < 5:
                 last = f"{nq} quote beats and {nt} shot types"
                 user += (f"\n\nYour previous answer was rejected: it ended with {nq} 'quote' beats and only {nt} shot types. Invalid shots were replaced by quotes: "
                          f"{C.ERROS[:6]}. Never repeat a shot type twice in a row, follow each shot's JSON shape exactly, and use more objeto/phone/stacks/bars/line/news.")
                 log("roteiro rejeitado:", last, C.ERROS[:6]); continue
-            r["beats"] = beats; r["words"] = words; r["angulo"] = ang
             return r
         except Exception as e:
             last = f"{type(e).__name__}: {e}"; log("roteiro falhou:", last)
+    if melhor and melhor[0] <= 5: return melhor[1]
     raise RuntimeError(f"sem roteiro para {day} slot {slot}: {last}")
 
 

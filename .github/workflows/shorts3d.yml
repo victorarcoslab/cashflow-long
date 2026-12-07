@@ -14,7 +14,7 @@ on:
     paths: ["cena3d/rodar.json"]
 
 permissions: {contents: write, actions: read}
-concurrency: {group: shorts3d, cancel-in-progress: false}
+concurrency: {group: "shorts3d-${{ github.event_name == 'push' && github.run_id || 'diario' }}", cancel-in-progress: false}
 
 jobs:
   prep:
@@ -105,7 +105,7 @@ jobs:
 
   final:
     needs: [prep, render]
-    if: ${{ always() && needs.prep.outputs.matrix != '' && needs.prep.outputs.matrix != '[]' }}
+    if: ${{ always() && needs.prep.outputs.matrix != '' && (needs.prep.outputs.matrix != '[]' || needs.prep.outputs.reusar != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", PYTHONUNBUFFERED: "1"}
@@ -140,9 +140,12 @@ jobs:
           if [ -d cena3d/entrega/$D ]; then
             rm -rf /tmp/ent && mkdir -p /tmp/ent/$D && cp -r cena3d/entrega/$D/* /tmp/ent/$D/
             for s in cena3d/work/$D/slot-*; do mkdir -p /tmp/ent/$D/$(basename $s) && cp $s/roteiro.json $s/plano.json /tmp/ent/$D/$(basename $s)/ 2>/dev/null || true; done
-            cd /tmp/ent && git init -q -b cena3d-out && git config user.name cena3d && git config user.email cena3d@users.noreply.github.com
-            git add -A && git commit -q -m "shorts3d $D ${{ github.run_id }}"
-            git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cena3d-out
+            U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            rm -rf /tmp/acc; git clone -q --depth 1 -b cena3d-out "$U" /tmp/acc 2>/dev/null || (mkdir -p /tmp/acc && cd /tmp/acc && git init -q -b cena3d-out)
+            cd /tmp/acc && git config user.name cena3d && git config user.email cena3d@users.noreply.github.com
+            mkdir -p $D && cp -r /tmp/ent/$D/* $D/                    # soma ao que já está lá (outra rodada do mesmo dia não se perde)
+            find . -maxdepth 1 -type d -name "20*" | sort | head -n -3 | xargs -r rm -rf   # guarda só os 3 últimos dias
+            git add -A && git commit -q -m "shorts3d $D ${{ github.run_id }}" && (git push -q "$U" cena3d-out || (git pull -q --rebase "$U" cena3d-out && git push -q "$U" cena3d-out))
             cd $GITHUB_WORKSPACE
           fi
           git config user.name "estudio-bot"; git config user.email "estudio-bot@users.noreply.github.com"
