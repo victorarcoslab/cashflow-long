@@ -125,7 +125,7 @@ def build(spec, tex_path=None):
                 drop = max(0.0, 1 - d / 2.5)        # falls the last 2 cm
                 ob.location.z = ob["z"] + 0.03 * drop * drop
             val = items[i]["amount"] if shown >= n else int(shown * unit)
-            nums[i].data.body = "${:,}".format(val)
+            nums[i].data.body = "${:,}".format(int(round(val)))
             nums[i].location.z = NT * shown + 0.046
             sc = 1.0
             if shown >= n:

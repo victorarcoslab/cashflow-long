@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["cena3d/**", ".github/workflows/cena3d.yml"]
+    paths: ["cena3d/fila.json"]
 
 permissions: {contents: read}
 
