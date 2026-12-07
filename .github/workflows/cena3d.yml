@@ -16,6 +16,7 @@ jobs:
       shots: ${{ steps.p.outputs.shots }}
       chunks: ${{ steps.p.outputs.chunks }}
       voz: ${{ steps.p.outputs.voz }}
+      montar: ${{ steps.p.outputs.montar }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -26,6 +27,7 @@ jobs:
           print("shots=" + json.dumps(f["shots"]))
           print("chunks=" + json.dumps(list(range(f["chunks"]))))
           print("voz=" + ("1" if f.get("voz") else "0"))
+          print("montar=" + ("1" if f.get("montar") else "0"))
           PY
 
   render:
@@ -85,3 +87,66 @@ jobs:
           /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
       - uses: actions/upload-artifact@v4
         with: {name: voz, path: out, retention-days: 3}
+
+  montar:
+    needs: [plan, render]
+    if: ${{ always() && needs.plan.outputs.montar == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: {contents: write, actions: read}
+    env: {HF_HUB_DISABLE_XET: "1", GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - name: dependências
+        run: |
+          pip install -q numpy opencv-python-headless
+          sudo apt-get install -y -q fonts-inter espeak-ng >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter espeak-ng >/dev/null)
+          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: espera as rodadas de render e baixa os quadros
+        run: |
+          RUNS=$(python3 -c "import json;print(' '.join(str(r) for r in json.load(open('cena3d/fila.json'))['montar'].get('runs',[])))")
+          mkdir -p dl out
+          for r in $RUNS ${{ github.run_id }}; do
+            if [ "$r" != "${{ github.run_id }}" ]; then
+              for i in $(seq 1 90); do
+                st=$(gh api repos/${{ github.repository }}/actions/runs/$r --jq .status)
+                [ "$st" = "completed" ] && break; sleep 20
+              done
+            fi
+            gh run download $r -R ${{ github.repository }} -p "frames-*" -D dl/$r || true
+          done
+          for d in dl/*/frames-*/*/; do s=$(basename "$d"); mkdir -p out/$s; cp -n "$d"*.png out/$s/; done
+          for s in out/*/; do echo "$s $(ls $s | wc -l) quadros"; done
+      - name: narração
+        run: |
+          mkdir -p out/voz
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+      - name: monta
+        run: |
+          read SHOTS NOME < <(python3 -c "import json;m=json.load(open('cena3d/fila.json'))['montar'];print(m['shots'],m['nome'])")
+          mkdir -p entrega
+          python cena3d/montar.py out out/voz "$SHOTS" entrega/$NOME.mp4
+          for s in ${SHOTS//,/ }; do
+            n=$(ls out/$s | wc -l); f=$(ls out/$s | sed -n "$(( n * 3 / 4 ))p")
+            ffmpeg -y -v error -i out/$s/$f -q:v 2 entrega/$NOME-$s.jpg
+          done
+          ls -la entrega
+      - name: entrega no ramo cena3d-out
+        run: |
+          cd entrega
+          git init -q -b cena3d-out
+          git config user.name "cena3d"; git config user.email "cena3d@users.noreply.github.com"
+          git add -A && git commit -q -m "amostra ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cena3d-out
