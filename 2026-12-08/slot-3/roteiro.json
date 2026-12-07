@@ -1,258 +1,282 @@
 {
- "topic": "How one conversation changed yearly salary through a single raise negotiation",
- "title": "Why One 15-Minute Conversation Added $7,200 to Miles's Year",
- "character": "Miles, graphic designer",
- "retention_devices": "Peak is at beat 8 showing the annual compounding gap; re-hooks at beats 4, 8, and 11 shift from fear to math to long-term impact.",
+ "topic": "Salary Negotiation Math",
+ "title": "How One Conversation Turned a $2,100 Raise into $7,350",
+ "character": "Marcus, logistics coordinator",
+ "retention_devices": "Peak is beat 13 ($26,250 cumulative 5-year gain). Re-hooks open at beat 4 (the shipping glitch reveal) and beat 10 (401k match leverage).",
  "beats": [
   {
-   "say": "Miles hadn't asked for a raise in three full years.",
-   "emotion": "curiosity",
+   "say": "Marcus was offered a $2,100 raise, but left with $7,350.",
+   "emotion": "surprised",
    "shot": {
     "type": "objeto",
     "object": "paycheck",
-    "title": "Annual Review",
-    "name": "Miles",
-    "display": "$48,000",
+    "title": "Annual Raise",
+    "name": "Marcus",
+    "display": "$7,350",
     "fill": 0.6,
     "callouts": [
      {
-      "label": "Current Salary",
-      "sub": "Flat for 36 months"
+      "label": "Initial Offer",
+      "sub": "$2,100 base bump"
      },
      {
-      "label": "Market Rate",
-      "sub": "Significantly higher"
+      "label": "Final Outcome",
+      "sub": "$7,350 total boost"
      }
     ]
    }
   },
   {
-   "say": "He assumed good work spoke for itself, but inflation kept climbing.",
-   "emotion": "tension",
-   "shot": {
-    "type": "news",
-    "paper": {
-     "headline": [
-      "INFLATION",
-      "HITS NEW",
-      "HIGHS"
-     ],
-     "circle": "HIGHS",
-     "sub": "Everyday costs rise while stagnant salaries lose purchasing power."
-    }
-   }
-  },
-  {
-   "say": "So he listed three major client projects he successfully led.",
+   "say": "Marcus worked as a corporate coordinator earning $70,000 a year.",
    "emotion": "neutral",
    "shot": {
     "type": "quote",
     "lines": [
-     "So he listed",
-     "three major",
-     "client",
-     "projects he"
+     "as a corporate",
+     "coordinator",
+     "earning $70,000",
+     "a year"
     ],
-    "highlight": "he"
+    "highlight": "$70,000"
    }
   },
   {
-   "say": "Armed with data, he scheduled a direct chat with his manager.",
-   "emotion": "anticipation",
-   "shot": {
-    "type": "phone",
-    "title": "Calendar Sync",
-    "header": "Work Chat",
-    "big_label": "10:00 AM",
-    "big_value": "Tomorrow",
-    "rows": [
-     {
-      "label": "Topic",
-      "value": "Compensati"
-     },
-     {
-      "label": "Duration",
-      "value": "15 Mins"
-     }
-    ],
-    "banner": "Meeting confirmed",
-    "banner_sub": "Prepare your talking points"
-   }
-  },
-  {
-   "say": "He asked for a modest bump of six thousand dollars annually.",
-   "emotion": "nervousness",
-   "shot": {
-    "type": "quote",
-    "lines": [
-     "He asked for a",
-     "modest bump of",
-     "six thousand",
-     "dollars"
-    ],
-    "highlight": "dollars"
-   }
-  },
-  {
-   "say": "Instead of saying no, his boss countered with a fair $7,200 increase.",
-   "emotion": "surprise",
-   "shot": {
-    "type": "quote",
-    "lines": [
-     "Instead of",
-     "saying no, his",
-     "boss countered",
-     "with a fair"
-    ],
-    "highlight": "fair"
-   }
-  },
-  {
-   "say": "That extra money sounds great on paper, but what does it change?",
-   "emotion": "curiosity",
-   "shot": {
-    "type": "quote",
-    "lines": [
-     "What does",
-     "a raise",
-     "really change?"
-    ],
-    "highlight": "really"
-   }
-  },
-  {
-   "say": "Over five years, that single conversation adds thirty-six thousand dollars.",
-   "emotion": "relief",
-   "shot": {
-    "type": "stacks",
-    "title": "5-Year Gain",
-    "subtitle": "Compounding value of a single ",
-    "unit": 500,
-    "items": [
-     {
-      "label": "Year 1",
-      "amount": 7200.0
-     },
-     {
-      "label": "Year 3",
-      "amount": 21600.0
-     },
-     {
-      "label": "Year 5",
-      "amount": 36000.0
-     }
-    ]
-   }
-  },
-  {
-   "say": "Even better, future percentage raises now calculate from a higher base.",
-   "emotion": "insight",
+   "say": "His boss offered the standard three percent raise of twenty-one hundred dollars.",
+   "emotion": "disappointed",
    "shot": {
     "type": "bars",
-    "title": "BASE SALARY GRO",
-    "subtitle": "Impact of initial negotiation",
+    "title": "STANDARD\n3% COLA BUMP",
+    "subtitle": "Default annual adjustment",
     "fmt": "${:,}",
     "items": [
      {
-      "label": "Old Base",
-      "value": 48000.0
+      "label": "Base Pay",
+      "value": 70000.0
      },
      {
-      "label": "New Base",
-      "value": 55200.0
-     },
-     {
-      "label": "Year 2",
-      "value": 57960.0
+      "label": "+3% Bump",
+      "value": 2100.0
      }
     ],
     "hero": 1
    }
   },
   {
-   "say": "Waiting three years cost him thousands in silent opportunity loss.",
-   "emotion": "regret",
+   "say": "But Marcus had quietly tracked and fixed a major supplier shipping glitch.",
+   "emotion": "curious",
    "shot": {
-    "type": "quote",
-    "lines": [
-     "Waiting three",
-     "years cost him",
-     "thousands in",
-     "silent"
+    "type": "receipt",
+    "store": "Supplier Audit Log",
+    "items": [
+     {
+      "label": "Route Overcharge",
+      "value": "$12,400"
+     },
+     {
+      "label": "Freight Penalty",
+      "value": "$14,100"
+     },
+     {
+      "label": "Delay Claims",
+      "value": "$8,500"
+     }
     ],
-    "highlight": "silent"
+    "total_label": "SAVINGS",
+    "total_value": "$35,000"
    }
   },
   {
-   "say": "Your employer rarely brings up pay adjustments on their own accord.",
-   "emotion": "warning",
+   "say": "That single fix saved his company thirty-five thousand dollars in direct costs.",
+   "emotion": "confident",
    "shot": {
     "type": "objeto",
-    "object": "credit_card",
-    "title": "Company Policy",
-    "name": "Review",
-    "display": "$0",
+    "object": "calculator",
+    "title": "Tracked Savings",
+    "name": "Marcus Audit",
+    "display": "$35,000",
     "fill": 0.6,
     "callouts": [
      {
-      "label": "Initiative",
-      "sub": "Always up to employee"
+      "label": "Direct Savings",
+      "sub": "Recovered vendor fees"
      },
      {
-      "label": "Action",
-      "sub": "Speak up early"
+      "label": "Error Rate",
+      "sub": "Reduced to 0%"
      }
     ]
    }
   },
   {
-   "say": "Preparation beats hoping for the best when review season arrives.",
-   "emotion": "confidence",
+   "say": "So instead of asking for more money, he presented a savings summary.",
+   "emotion": "focused",
    "shot": {
-    "type": "quote",
-    "lines": [
-     "Preparation",
-     "beats hoping",
-     "for the best",
-     "when review"
-    ],
-    "highlight": "Preparation"
+    "type": "news",
+    "paper": {
+     "headline": [
+      "LOGISTICS FIX",
+      "SAVED $35,000",
+      "THIS YEAR"
+     ],
+     "circle": "SAVED $35,000",
+     "sub": "Internal report shows direct revenue recovery from routing audit"
+    }
    }
   },
   {
-   "say": "One quick talk changed his yearly trajectory without switching jobs.",
-   "emotion": "satisfaction",
+   "say": "He tied his salary negotiation directly to documented financial results.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "NEGOTIATE ON",
+     "VALUE PROVED",
+     "NOT TIME SERVED"
+    ],
+    "highlight": "VALUE"
+   }
+  },
+  {
+   "say": "Marcus asked for a seven thousand dollar raise, backed by receipts.",
+   "emotion": "determined",
+   "shot": {
+    "type": "bars",
+    "title": "SALARY ASK\nCOMPARE",
+    "subtitle": "Standard vs value-based ask",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Standard",
+      "value": 2100.0
+     },
+     {
+      "label": "His Ask",
+      "value": 7000.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "The director agreed, boosting his annual base salary to seventy-seven thousand dollars.",
+   "emotion": "satisfied",
+   "shot": {
+    "type": "phone",
+    "title": "HR Update",
+    "header": "Payroll Portal",
+    "big_label": "NEW SALARY",
+    "big_value": "$77,000",
+    "rows": [
+     {
+      "label": "Previous Pay",
+      "value": "$70,000"
+     },
+     {
+      "label": "Base Increase",
+      "value": "+$7,000"
+     }
+    ],
+    "banner": "Salary Adjustment Approved",
+    "banner_sub": "Effective next pay period"
+   }
+  },
+  {
+   "say": "But the real payoff extended far beyond his base paycheck.",
+   "emotion": "witty",
    "shot": {
     "type": "line",
-    "title": "Career Trajectory",
-    "subtitle": "Income growth after asking",
+    "title": "Compounding Effects",
+    "subtitle": "Total benefits growth over time",
     "fmt": "${:,}",
     "points": [
-     48000.0,
-     55200.0,
-     57960.0,
-     60850.0
+     70000.0,
+     72100.0,
+     77000.0,
+     80850.0
     ],
     "x_labels": [
-     "Start",
-     "Year 1"
+     "Base",
+     "New Base"
     ]
    }
   },
   {
-   "say": "Remember: silence is just a discount you give your boss.",
-   "emotion": "empowerment",
+   "say": "His five percent 401k match added three hundred fifty extra dollars yearly.",
+   "emotion": "happy",
+   "shot": {
+    "type": "stacks",
+    "title": "401k Match Boost",
+    "subtitle": "5% company match on increase",
+    "unit": 100,
+    "items": [
+     {
+      "label": "Base Bump",
+      "amount": 7000.0
+     },
+     {
+      "label": "5% Match",
+      "amount": 350.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "That conversation secured five thousand two hundred fifty extra dollars every year.",
+   "emotion": "excited",
+   "shot": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "Annual Gain",
+    "name": "Net Advantage",
+    "display": "$5,250",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Extra Base Pay",
+      "sub": "$4,900 net increase"
+     },
+     {
+      "label": "Extra 401k Match",
+      "sub": "$350 company match"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Over five years, that single meeting creates twenty-six thousand two hundred fifty dollars.",
+   "emotion": "inspired",
+   "shot": {
+    "type": "line",
+    "title": "5-Year Cumulative",
+    "subtitle": "Extra wealth generated from one",
+    "fmt": "${:,}",
+    "points": [
+     5250.0,
+     10500.0,
+     15750.0,
+     21000.0,
+     26250.0
+    ],
+    "x_labels": [
+     "Year 1",
+     "Year 5"
+    ]
+   }
+  },
+  {
+   "say": "You do not get paid for time served; you get paid for documented impact.",
+   "emotion": "empowered",
    "shot": {
     "type": "quote",
     "lines": [
-     "Silence is",
-     "just a",
-     "discount."
+     "DOCUMENT YOUR",
+     "SAVINGS AND GET",
+     "PAID FOR IMPACT"
     ],
-    "highlight": "discount"
+    "highlight": "IMPACT"
    }
   }
  ],
- "words": 149,
+ "words": 162,
  "angulo": "a negotiation or a raise: what one conversation changed in the yearly numbers"
 }
