@@ -17,6 +17,7 @@ jobs:
       chunks: ${{ steps.p.outputs.chunks }}
       voz: ${{ steps.p.outputs.voz }}
       montar: ${{ steps.p.outputs.montar }}
+      kaggle: ${{ steps.p.outputs.kaggle }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -28,6 +29,7 @@ jobs:
           print("chunks=" + json.dumps(list(range(f["chunks"]))))
           print("voz=" + ("1" if f.get("voz") else "0"))
           print("montar=" + ("1" if f.get("montar") else "0"))
+          print("kaggle=" + (f.get("kaggle") or ""))
           PY
 
   render:
@@ -121,7 +123,8 @@ jobs:
           for r in $RUNS ${{ github.run_id }}; do
             if [ "$r" != "${{ github.run_id }}" ]; then
               for i in $(seq 1 90); do
-                st=$(gh api repos/${{ github.repository }}/actions/runs/$r --jq .status)
+                st=$(gh api repos/${{ github.repository }}/actions/runs/$r --jq .status || echo erro)
+                echo "rodada $r: $st"
                 [ "$st" = "completed" ] && break; sleep 20
               done
             fi
@@ -150,3 +153,27 @@ jobs:
           git config user.name "cena3d"; git config user.email "cena3d@users.noreply.github.com"
           git add -A && git commit -q -m "amostra ${{ github.run_id }}"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cena3d-out
+
+  kaggle:
+    needs: plan
+    if: ${{ needs.plan.outputs.kaggle != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions: {contents: write}
+    env: {KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: render no Kaggle (GPU)
+        run: |
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error::segredo KAGGLE_API_TOKEN não encontrado"; exit 1; }
+          pip install -q "kaggle>=1.8"
+          python cena3d/kaggle_job.py ${{ needs.plan.outputs.kaggle }} kout
+      - name: entrega no ramo cena3d-kaggle
+        if: always()
+        run: |
+          mkdir -p entrega && cp kout/report.json entrega/ 2>/dev/null || true
+          cp kout/*.log entrega/ 2>/dev/null || true
+          for d in kout/out/*/; do [ -d "$d" ] || continue; f=$(ls $d | tail -1); ffmpeg -y -v error -i $d$f -q:v 3 entrega/$(basename $d)-$f.jpg || true; done
+          cd entrega && ls -la && git init -q -b cena3d-kaggle && git config user.name cena3d && git config user.email cena3d@users.noreply.github.com
+          git add -A && git commit -q -m "kaggle ${{ github.run_id }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cena3d-kaggle

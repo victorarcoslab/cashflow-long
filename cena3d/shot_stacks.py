@@ -5,7 +5,9 @@ import bpy, bmesh
 import lib as L
 from mathutils import Vector
 
-def build(spec, tex_path):
+def build(spec, tex_path=None):
+    import prep
+    tex_path = tex_path or prep.nota()
     frames = spec.get("frames", 150)
     s = L.reset(frames=frames, samples=spec.get("samples", int(os.environ.get("SAMPLES", "14"))))
     rnd = random.Random(7)
@@ -106,7 +108,8 @@ def build(spec, tex_path):
     cam, tgt = L.camera(lens=85, loc=(0.28, -2.25, 0.08), target=(0, 0, 0.16), fstop=3.2, focus=(0, -0.03, 0.1))
     focus = bpy.data.objects[cam["focus"]]
 
-    g0, rate = 8, spec.get("rate", 1.05)   # notes per frame
+    g0 = 8
+    rate = spec.get("rate") or max(it["n"] for it in items) / (frames * 0.6)   # notes per frame
     last = len(items) - 1
     def update(f):
         # stacks

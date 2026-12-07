@@ -27,11 +27,10 @@ def paper_mesh(name, mat_, seed=0, lift=0.006):
     return ob
 
 def build(spec):
-    import jornal
+    import prep
     frames = spec.get("frames", 150)
     s = L.reset(frames=frames, samples=int(os.environ.get("SAMPLES", "16")))
-    tex = "/tmp/jornal.png"
-    u0, v0, u1, v1 = jornal.make(tex, **spec.get("paper", {}))
+    tex, (u0, v0, u1, v1) = prep.jornal(spec.get("paper", {}))
     rnd = random.Random(11)
     counter = L.wood("counter", (0.03, 0.017, 0.01), (0.13, 0.065, 0.032))
     L.box("counter", (3, 3, 0.06), (0, 0, -0.03), counter)

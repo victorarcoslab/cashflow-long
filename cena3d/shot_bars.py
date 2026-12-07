@@ -14,7 +14,7 @@ def build(spec):
     s = L.reset(frames=frames, samples=int(os.environ.get("SAMPLES", "16")))
     s.world.node_tree.nodes["Background"].inputs[0].default_value = (0.006, 0.008, 0.014, 1)
     items = spec["items"]; n = len(items)
-    vmax = max(i["value"] for i in items); HMAX = 1.15
+    vmax = max(i["value"] for i in items); HMAX = 0.80
     bw, gap = 0.105, 0.165
     xs = [(i - (n - 1) / 2) * gap for i in range(n)]
 
@@ -25,7 +25,7 @@ def build(spec):
     # faint grid on the back wall
     gm = L.emit_mat("grid", (0.45, 0.6, 0.9), 0.12)
     for k in range(0, 9):
-        z = k * HMAX / 4
+        z = k * 0.2875
         L.box(f"gl{k}", (4.4, 0.002, 0.0025), (0, 2.39, z), gm)
     for k in range(-7, 8):
         L.box(f"gv{k}", (0.0025, 0.002, 2.4), (k * gap * 1.6, 2.39, 1.2), gm)
@@ -48,13 +48,13 @@ def build(spec):
         t = L.text(f"num{i}", "0", 0.04 if i != hero else 0.07, (xs[i], -0.02, 0.1), (math.radians(86), 0, 0),
                    gnum_m if i == hero else num_m, "Inter-Bold.otf")
         nums.append(t)
-        L.text(f"lab{i}", it["label"], 0.038, (xs[i], -0.16, 0.022), (math.radians(35), 0, 0), lab_m, "Inter-SemiBold.otf")
+        L.text(f"lab{i}", it["label"], 0.038, (xs[i], -0.27, 0.022), (math.radians(35), 0, 0), lab_m, "Inter-SemiBold.otf")
     glow = L.light("glow", 'POINT', (xs[hero], -0.12, 0.25), 0, (1.0, 0.6, 0.2), 0.08)
     glow.visible_camera = False; glow.visible_glossy = False; glow.visible_transmission = False
 
     tm = L.emit_mat("title", (1, 1, 1), 1.8)
-    title = L.text("title", spec["title"], 0.082, (-0.4, 0.3, 1.56), (math.radians(88), 0, 0), tm, "Inter-ExtraBold.otf", align='LEFT')
-    sub = L.text("sub", spec.get("subtitle", ""), 0.045, (-0.4, 0.3, 1.415), (math.radians(88), 0, 0),
+    title = L.text("title", spec["title"], 0.07, (-0.4, 0.3, 1.17), (math.radians(88), 0, 0), tm, "Inter-ExtraBold.otf", align='LEFT')
+    sub = L.text("sub", spec.get("subtitle", ""), 0.04, (-0.4, 0.3, 1.0), (math.radians(88), 0, 0),
                  L.emit_mat("subm", (0.62, 0.7, 0.85), 1.1), "Inter-Medium.otf", align='LEFT')
 
     L.light("top", 'AREA', (0, -0.6, 2.6), 90, (0.85, 0.92, 1.0), 1.6, target=(0, 0, 0.4))
@@ -65,13 +65,14 @@ def build(spec):
     cam, tgt = L.camera(lens=100, loc=(-0.25, -5.6, 0.75), target=(0, 0, 0.82), fstop=4.0, focus=(0, 0, 0.5))
     focus = bpy.data.objects[cam["focus"]]
 
-    start, dur, stag = 10, 20, 16
+    q = frames / 150.0
+    start, dur, stag = 10 * q, 20 * q, 16 * q
     def fmt(v):
         return spec.get("fmt", "${:,}").format(int(round(v)))
     def update(f):
         for i, it in enumerate(items):
-            f0 = start + i * stag + (8 if i == hero else 0)
-            d = dur + (14 if i == hero else 0)
+            f0 = start + i * stag + (8 * q if i == hero else 0)
+            d = dur + (14 * q if i == hero else 0)
             t = (f - f0) / d
             k = L.overshoot(t, 0.05) if t > 0 else 0.0
             h = max(1e-4, it["h"] * k)
@@ -89,8 +90,8 @@ def build(spec):
         t = L.smooth((f - 1) / (frames - 1))
         a = math.radians(-4 + 9 * t)                    # drift a few degrees to the right
         dist = 5.6 - 0.7 * t
-        cam.location = Vector((math.sin(a) * dist, -math.cos(a) * dist, 1.55 - 0.1 * t))
-        tgt.location = Vector((0.02 * t, 0, 0.90))
+        cam.location = Vector((math.sin(a) * dist, -math.cos(a) * dist, 1.08 - 0.1 * t))
+        tgt.location = Vector((0.02 * t, 0, 0.42))
         focus.location = Vector((xs[hero] * t, 0, 0.5))
         title.hide_render = f < 6 or f in (8, 9, 12); sub.hide_render = f < 18
     return s, update, {}

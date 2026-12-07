@@ -23,6 +23,18 @@ def reset(w=1080, h=1920, fps=30, frames=150, samples=48):
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     s.cycles.device = 'CPU'
+    if os.environ.get("CENA3D_GPU") == "1":
+        try:
+            prefs = bpy.context.preferences.addons["cycles"].preferences
+            for kind in ("OPTIX", "CUDA"):
+                try:
+                    prefs.compute_device_type = kind; prefs.get_devices()
+                    devs = [d for d in prefs.devices if d.type == kind]
+                    if devs:
+                        for d in prefs.devices: d.use = d.type == kind
+                        s.cycles.device = 'GPU'; print("cena3d GPU:", kind, [d.name for d in devs], flush=True); break
+                except Exception as e: print("gpu", kind, e)
+        except Exception as e: print("gpu prefs", e)
     s.cycles.samples = samples
     s.cycles.use_adaptive_sampling = True
     s.cycles.adaptive_threshold = 0.05
