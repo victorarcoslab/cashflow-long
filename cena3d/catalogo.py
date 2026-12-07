@@ -27,6 +27,7 @@ characters on screen: the story is told with objects, money, charts, paper and w
 """
 
 OBJECTS = ["credit_card", "coin_jar", "envelope", "calculator", "price_tag", "paycheck"]
+ERROS = []      # motivos das tomadas inválidas da última validação (o roteirista recebe de volta)
 TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone"]
 
 
@@ -105,8 +106,10 @@ def validar(shot, say=""):
             hi = _s(shot.get("highlight"), 16)
             if not any(hi and hi.upper() in l.upper() for l in lines): hi = lines[-1].split()[-1]
             return {"type": t, "lines": lines, "highlight": hi}
-    except Exception:
-        pass
+    except Exception as e:
+        ERROS.append(f"{shot.get('type') if isinstance(shot, dict) else shot}: {type(e).__name__} {e}"[:160])
+        return quote_from_text(say)
+    ERROS.append(f"unknown shot type {shot.get('type')!r}")
     return quote_from_text(say)
 
 

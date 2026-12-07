@@ -28,7 +28,7 @@ def prompt_sistema():
     return (CFG["estilo"] + "\n\nYou write ONE vertical Short of 62 to 74 seconds as a list of beats. Each beat has the narration "
             "(`say`) and the 3D shot that is on screen while it is spoken (`shot`).\n" + C.GUIA + """
 RULES
-- 13 to 15 beats. 168 to 186 words of narration in total. Each beat: 9 to 16 words, one idea.
+- 13 to 15 beats. 150 to 170 words of narration in total (amounts like $15,000 take long to say). Each beat: 8 to 14 words, one idea.
 - Beat 1 is the hook: 9 words or fewer, a concrete surprising fact or question about the character's money, and its
   shot is "objeto", "phone", "stacks" or "news" (never "quote").
 - One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).
@@ -59,12 +59,12 @@ def gerar_roteiro(day, slot, evitar):
             txt = " ".join(str(b["say"]) for b in beats).lower()
             bad = [w for w in longo.BANNED if w.lower() in txt]
             sim = longo.too_similar(r.get("title", ""), evitar)
-            prob = (f"{len(beats)} beats" if not 11 <= len(beats) <= 16 else "") or (f"{words} words" if not 150 <= words <= 200 else "") \
+            prob = (f"{len(beats)} beats" if not 11 <= len(beats) <= 16 else "") or (f"{words} words (need 150-170)" if not 140 <= words <= 182 else "") \
                 or (f"banned phrase {bad}" if bad else "") or (f"too similar to '{sim}'" if sim else "")
             if prob:
                 last = prob; user += f"\n\nYour previous answer was rejected: {prob}. Write a different one that follows every rule."
                 log("roteiro rejeitado:", prob); continue
-            prev = None
+            prev = None; C.ERROS.clear()
             for k, b in enumerate(beats):
                 b["say"] = re.sub(r"\s+", " ", str(b["say"])).strip()
                 sp = C.validar(b.get("shot") or {}, b["say"])
@@ -77,6 +77,12 @@ def gerar_roteiro(day, slot, evitar):
                     sp = C.quote_from_text(b["say"])
                 b["shot"] = sp; prev = sp["type"]
             beats[-1]["shot"] = beats[-1]["shot"] if beats[-1]["shot"]["type"] == "quote" else C.quote_from_text(beats[-1]["say"])
+            nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"]["type"] for b in beats})
+            if (nq > 4 or nt < 5) and attempt < 3:
+                last = f"{nq} quote beats and {nt} shot types"
+                user += (f"\n\nYour previous answer was rejected: it ended with {nq} 'quote' beats and only {nt} shot types. Invalid shots were replaced by quotes: "
+                         f"{C.ERROS[:6]}. Never repeat a shot type twice in a row, follow each shot's JSON shape exactly, and use more objeto/phone/stacks/bars/line/news.")
+                log("roteiro rejeitado:", last, C.ERROS[:6]); continue
             r["beats"] = beats; r["words"] = words; r["angulo"] = ang
             return r
         except Exception as e:
@@ -119,6 +125,10 @@ def preparar(day, slots):
         jsave(d / "roteiro.json", rot); evitar.append(rot.get("title", "")); evitar.append(rot.get("topic", ""))
         voz = narrar(rot, d)
         plano = planejar(day, slot, rot, voz, d)
+        if plano["total"] > 74.5:                 # narração comprida (números longos): acelera a voz para caber em ~72 s
+            CFG["velocidade"] = round(min(1.22, CFG.get("velocidade", 1.0) * plano["total"] / 71.0), 3)
+            log(f"slot {slot}: {plano['total']} s, regravando com velocidade {CFG['velocidade']}")
+            voz = narrar(rot, d); plano = planejar(day, slot, rot, voz, d); CFG["velocidade"] = jload(HERE / "shorts.json")["velocidade"]
         log(f"slot {slot}: '{rot.get('title')}' {rot['words']} palavras, {plano['total']} s, {len(plano['shots'])} tomadas:",
             " ".join(s["spec"]["type"] for s in plano["shots"]))
         matrix += [{"slot": slot, "i": s["i"]} for s in plano["shots"]]
