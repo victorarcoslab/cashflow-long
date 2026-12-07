@@ -1,0 +1,460 @@
+{
+ "date": "2026-12-10",
+ "topic": "Step-fixed costs and the capacity gap in business expansion",
+ "title": "Why Doubling His Revenue Cut His Profit in Half",
+ "premise": "Leo runs a profitable solo pressure-washing business with one van, clearing $6,000 in monthly net profit. When he buys a second van and hires an employee to double his capacity, his jump in fixed overhead creates a step-cost gap that slashes his earnings despite higher sales. To survive, Leo must restructure his route density and contract pricing to safely cross the expansion valley.",
+ "characters": [
+  {
+   "name": "Leo",
+   "look": "bright yellow baseball cap worn backwards"
+  },
+  {
+   "name": "Maya",
+   "look": "round green eyeglasses and a clipboard"
+  }
+ ],
+ "numbers": "Month 1 (Solo Baseline): 30 jobs @ $300 = $9,000 revenue. Variable costs (supplies/gas) = $1,800 ($60/job). Fixed overhead (Van 1 payment, insurance, software) = $1,200. Net Profit = $6,000. Cash Balance = $12,000.\nMonth 2 (Expansion Step-Cost Added): Added Van 2 payment + insurance ($1,500) + Employee salary ($3,500). New total fixed overhead = $6,200/mo. Completed 40 jobs @ $300 = $12,000 revenue. Variable costs = $2,400 ($60/job). Net Profit = $12,000 - $2,400 - $6,200 = $3,400. Cash Balance = $15,400.\nMonth 3 (The Valley): Completed 45 jobs @ $300 = $13,500 revenue. Variable costs = $2,700. Fixed overhead = $6,200. Net Profit = $4,600. Cash Balance = $20,000.\nMonth 4 (The Dip Crisis): Schedule drops to 35 jobs @ $300 = $10,500 revenue. Variable costs = $2,100. Fixed overhead = $6,200. Net Profit = $2,200. Cash Balance = $22,200.\nMonth 5 (Peak Reversal/Restructuring): Shifted Van 2 to commercial contracts @ $450/job (lower travel cost of $50/job). Secured 20 commercial jobs ($9,000) + Van 1 does 28 residential jobs ($8,400). Total Revenue = $17,400. Variable costs = (20 * $50) + (28 * $60) = $2,680. Fixed overhead = $6,200. Net Profit = $8,520. Cash Balance = $30,720.\nMonth 6 (Payoff): Van 1 does 30 residential jobs ($9,000) + Van 2 does 25 commercial jobs ($11,250). Total Revenue = $20,250. Variable costs = $3,050. Fixed overhead = $6,200. Net Profit = $11,000. Cash Balance = $41,720.",
+ "words": 1667,
+ "chapters": [
+  {
+   "title": "Intro",
+   "beats": [
+    {
+     "say": "Leo stared at his bank account in disbelief. His pressure-washing business just booked a record $12,000 in monthly revenue, but something was terribly wrong.",
+     "scene": "Leo in his yellow baseball cap, staring at a laptop screen with a confused expression while scratching his head.",
+     "label": "$12,000 Revenue"
+    },
+    {
+     "say": "He was taking home $2,600 less than when he worked solo with one truck. How could 33% more work result in nearly half the profit?",
+     "scene": "Leo standing between two shiny pressure-washing vans, holding a small, disappointing stack of cash in his hands.",
+     "label": "-$2,600 Profit"
+    },
+    {
+     "say": "To solve this mystery, we have to find the hidden trap of scaling. Let’s go back to when things were simple and profitable.",
+     "scene": "Leo looking at a calendar filled with appointments, a thoughtful look on his face as he leans against his original van.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The Sweet Spot",
+   "beats": [
+    {
+     "say": "Leo loved his simple life. As a solo operator, he spent his days washing driveways and his evenings relaxing without any employee drama.",
+     "scene": "Leo spraying a dirty suburban driveway with a high-pressure wand, wearing his signature backwards yellow baseball cap.",
+     "label": "Solo Operator"
+    },
+    {
+     "say": "Every month, he completed exactly 30 jobs at $300 each. That brought in $9,000 in total revenue, which felt like a small fortune.",
+     "scene": "Leo looking at a spreadsheet on a tablet held in one hand, showing a clean list of completed appointments.",
+     "label": "$9,000 Revenue"
+    },
+    {
+     "say": "His variable costs were predictable. Between fuel, soap, and supplies, he spent $60 per job, totaling $1,800 a month in running expenses.",
+     "scene": "Leo pouring concentrated soap into a large plastic tank on the back of his van at a supply warehouse.",
+     "label": "$1,800 Variable Costs"
+    },
+    {
+     "say": "Then there was the fixed overhead. His van payment, insurance, and booking software cost him a steady $1,200 every single month.",
+     "scene": "Leo sitting at a small kitchen table, clicking a 'Pay Now' button on a laptop for his monthly insurance bill.",
+     "label": "$1,200 Fixed Overhead"
+    },
+    {
+     "say": "After paying all the bills, Leo cleared $6,000 in monthly net profit. For one guy and one truck, he was absolutely crushing it.",
+     "scene": "Leo smiling broadly, holding a bag with a large dollar sign on it while standing next to his clean van.",
+     "label": "$6,000 Net Profit"
+    },
+    {
+     "say": "But success brought a new problem. His phone would not stop ringing, and his calendar was booked solid for the next three weeks.",
+     "scene": "Leo’s phone sitting on a workbench, vibrating and glowing with a long list of missed call notifications from new customers.",
+     "label": "3-Week Wait"
+    },
+    {
+     "say": "He was turning down thousands of dollars in potential work every month because he simply did not have enough hours in the day.",
+     "scene": "Leo talking on his phone while looking at a crowded paper planner, shaking his head 'no' to a prospective client.",
+     "label": "Lost Revenue"
+    },
+    {
+     "say": "His friend Maya looked at his numbers and pointed out that he was leaving massive growth on the table by staying small.",
+     "scene": "Maya, wearing round green eyeglasses, pointing at a line graph on her clipboard while talking to a curious Leo.",
+     "label": "Expansion Opportunity"
+    },
+    {
+     "say": "If one van made $6,000 in profit, surely two vans would make $12,000. It was simple math, or so he thought back then.",
+     "scene": "Leo standing in his driveway, visualizing a second identical van parked right next to his current one in a thought bubble.",
+     "label": "2x Everything?"
+    },
+    {
+     "say": "So, Leo used his $12,000 cash reserve to put a down payment on a second van and bought a whole new setup.",
+     "scene": "Leo shaking hands with a salesman at a vehicle dealership, with a shiny white van parked behind them in the lot.",
+     "label": "$12,000 Cash Used"
+    },
+    {
+     "say": "With a three-week waiting list of eager customers, what could possibly go wrong if Leo buys a second truck to capture demand?",
+     "scene": "Leo taping a 'Help Wanted' sign to the window of the new van while looking optimistic about the future.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The Step-Cost Leap",
+   "beats": [
+    {
+     "say": "Expansion felt great on day one. Leo hired an assistant to drive the second van, thinking he had finally conquered the market.",
+     "scene": "Leo handing a set of car keys to a new employee who is wearing a matching company t-shirt and smiling.",
+     "label": "New Hire"
+    },
+    {
+     "say": "But the bills arrived faster than the new customers. Adding a second van meant a second loan payment and a higher insurance premium.",
+     "scene": "Leo looking at two different envelopes from a bank, both labeled 'Payment Due,' with a slightly worried facial expression.",
+     "label": "+$1,500 Van Costs"
+    },
+    {
+     "say": "The biggest shock was the payroll. Between salary and taxes, his new employee added $3,500 in fixed costs to his monthly budget.",
+     "scene": "Leo writing a physical paycheck on a clipboard, looking at the large number he has to pay out every month.",
+     "label": "$3,500 Payroll"
+    },
+    {
+     "say": "His fixed overhead did not just grow; it exploded from $1,200 to $6,200 a month. He had to pay this before earning anything.",
+     "scene": "A large red bar chart showing fixed costs shooting up vertically, while Leo looks up at it with wide eyes.",
+     "label": "$6,200 Total Fixed"
+    },
+    {
+     "say": "In month two, the team completed 40 jobs. At $300 per house, the business generated a record-breaking $12,000 in gross revenue.",
+     "scene": "Two vans parked at different houses on the same street, with Leo and his employee both working their pressure wands.",
+     "label": "$12,000 Revenue"
+    },
+    {
+     "say": "Variable costs climbed too. With two trucks on the road, Leo spent $2,400 on gas and supplies, which was still $60 per job.",
+     "scene": "The employee filling up the second van at a gas station while Leo fills up the first van nearby.",
+     "label": "$2,400 Variable"
+    },
+    {
+     "say": "Leo did the math: $12,000 in revenue minus $2,400 in supplies left him with $9,600 to cover the rest of his bills.",
+     "scene": "Leo using a calculator at his desk, subtracting the variable costs from the big revenue number on a notepad.",
+     "label": "$9,600 Remaining"
+    },
+    {
+     "say": "After paying the $6,200 in fixed overhead, Leo looked at what was left for himself. The results were physically painful to see.",
+     "scene": "Leo handing a large stack of money to the bank and his employee, leaving only a tiny pile on the table.",
+     "label": "The Profit Split"
+    },
+    {
+     "say": "His net profit was only $3,400. He was working harder as a manager, yet he was making $2,600 less than when solo.",
+     "scene": "Leo sitting on the bumper of his van, looking exhausted and holding a small envelope labeled with his personal earnings.",
+     "label": "$3,400 Net Profit"
+    },
+    {
+     "say": "He had effectively traded his high-margin solo life for a high-stress, low-margin management role. The second van was eating his income.",
+     "scene": "Leo looking at his two vans parked in his driveway at sunset, feeling the weight of the new financial responsibility.",
+     "label": "Lower Margins"
+    },
+    {
+     "say": "Leo pulled in $12,000 in month two, so why did his personal paycheck drop from $6,000 down to only $3,400?",
+     "scene": "Maya standing next to Leo, looking at his ledger with a concerned frown while Leo gestures toward the two vans.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "Running Faster to Stand Still",
+   "beats": [
+    {
+     "say": "Leo figured he just needed more volume. If he could keep both trucks busier, the high fixed costs would be spread thin.",
+     "scene": "Leo pointing at a digital map on a laptop, showing his employee a dense schedule of upcoming cleaning jobs.",
+     "label": "Push for Volume"
+    },
+    {
+     "say": "In month three, they pushed hard and finished 45 jobs. This brought total revenue up to a healthy $13,500 for the month.",
+     "scene": "A van driving quickly down a residential street, with a clock icon in the corner showing time passing fast.",
+     "label": "$13,500 Revenue"
+    },
+    {
+     "say": "Variable costs scaled perfectly with the work. At $60 per job, he spent $2,700 on the supplies needed to keep spraying.",
+     "scene": "Leo and the employee loading multiple boxes of cleaning chemicals into the back of the two service vans.",
+     "label": "$2,700 Variable"
+    },
+    {
+     "say": "The fixed overhead remained a stubborn $6,200. No matter how many driveways they cleaned, the van payments and payroll stayed the same.",
+     "scene": "Leo staring at a stack of bills that hasn't moved, despite his frantic pace and the messy desk around him.",
+     "label": "$6,200 Fixed"
+    },
+    {
+     "say": "His net profit rose to $4,600. It was better than last month, but still $1,400 short of what he earned working alone.",
+     "scene": "Leo looking at a bank statement showing $4,600, then looking over at an old photo of him smiling alone.",
+     "label": "$4,600 Net Profit"
+    },
+    {
+     "say": "The problem was the Expansion Valley. He was doing 50% more work than his solo days, but his overhead had increased by 400%.",
+     "scene": "A drawing of a stick figure Leo standing at the bottom of a deep valley between two high profit peaks.",
+     "label": "Expansion Valley"
+    },
+    {
+     "say": "Because the jobs were scattered across the city, the two trucks spent hours every day just driving, burning fuel without earning money.",
+     "scene": "A map of the city with jobs shown as dots very far apart, with long red lines representing travel time.",
+     "label": "Travel Friction"
+    },
+    {
+     "say": "His employee was often finishing early or waiting for the next job, meaning Leo was paying for capacity he wasn't fully utilizing.",
+     "scene": "The employee sitting in the driver's seat of the van, looking at his phone while waiting for a customer to arrive.",
+     "label": "Idle Capacity"
+    },
+    {
+     "say": "The business was growing, but the margin for error was shrinking. A few cancellations could now turn a profit into a loss.",
+     "scene": "Leo rubbing his temples in stress as he looks at a weather forecast showing a week of heavy rain ahead.",
+     "label": "High Risk"
+    },
+    {
+     "say": "Maya warned him that he was running faster just to stand still. He was trapped in the most dangerous phase of growth.",
+     "scene": "Maya showing Leo a pie chart where 'Fixed Costs' takes up the majority of the circle, leaving little for him.",
+     "label": "The Efficiency Trap"
+    },
+    {
+     "say": "As fuel prices and drive time between scattered jobs mount, what happens if sales dip even slightly below this high volume?",
+     "scene": "Leo looking out his window at the two vans, with dark clouds gathering in the sky above the neighborhood.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The Capacity Valley",
+   "beats": [
+    {
+     "say": "The rain started on a Tuesday and didn't stop for four days, forcing Leo to reschedule a dozen residential pressure washing appointments.",
+     "scene": "Leo standing by a window in his garage, looking out at a heavy rainstorm with a worried expression.",
+     "label": ""
+    },
+    {
+     "say": "By the end of the month, the schedule showed only thirty-five completed jobs instead of the fifty he had originally projected.",
+     "scene": "Leo holding a paper calendar with many red X marks over the dates, his yellow cap pulled low.",
+     "label": "35 jobs completed"
+    },
+    {
+     "say": "Revenue plummeted to $10,500, but his fixed costs for the two vans and his employee didn't budge by a single penny.",
+     "scene": "Leo looking at two identical white vans parked in the driveway while holding a stack of unpaid invoices.",
+     "label": "$10,500 revenue"
+    },
+    {
+     "say": "After paying $2,100 for fuel and supplies, Leo was left with $8,400 to cover his massive $6,200 monthly business overhead.",
+     "scene": "A close-up of a calculator showing the subtraction of variable costs from the total monthly revenue.",
+     "label": "$8,400 remaining"
+    },
+    {
+     "say": "His net profit cratered to $2,200, which was less than half of what he used to make working completely alone.",
+     "scene": "Leo sitting at a small wooden desk, looking dejectedly at a single small stack of twenty-dollar bills.",
+     "label": "$2,200 profit"
+    },
+    {
+     "say": "Because the schedule was light, his employee spent ten hours that week just sitting in the truck scrolling through his phone.",
+     "scene": "A stick figure employee with a blue shirt sitting in the driver's seat of Van 2, looking bored.",
+     "label": "Paid idle time"
+    },
+    {
+     "say": "The cash balance was $22,200, but with payroll due in two weeks, that cushion felt like it was made of air.",
+     "scene": "Leo looking at a bank app on his smartphone with a bead of sweat on his forehead.",
+     "label": "$22,200 cash"
+    },
+    {
+     "say": "He was working sixty hours a week managing the chaos, yet he was effectively earning less than a minimum-wage worker.",
+     "scene": "Leo under a streetlamp at night, scrubbing a driveway manually while his second van sits empty nearby.",
+     "label": "60 hour week"
+    },
+    {
+     "say": "Maya walked into the garage and found Leo staring blankly at a spreadsheet, his yellow hat pulled low over his eyes.",
+     "scene": "Maya entering the garage holding her clipboard, looking at Leo who is slumped over a laptop computer.",
+     "label": ""
+    },
+    {
+     "say": "She explained that he had fallen into the capacity valley, where expenses grew faster than his ability to find new customers.",
+     "scene": "Maya pointing to a graph on her clipboard that shows a deep V-shaped dip in a profit line.",
+     "label": "The Capacity Valley"
+    },
+    {
+     "say": "If he couldn't fill the second van's schedule immediately, the very asset meant to grow his dream would eventually bankrupt him.",
+     "scene": "Leo looking nervously at the shiny second van, which now looks like a giant weight on his shoulders.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "Diagnosing the Overhead Gap",
+   "beats": [
+    {
+     "say": "Maya drew a staircase on the board, showing how business costs don't always move in a smooth, straight line upward.",
+     "scene": "Maya drawing a large staircase on a white garage wall with a black marker, Leo watching intently.",
+     "label": "Step-Fixed Costs"
+    },
+    {
+     "say": "Most costs are variable, but adding a second van and an employee is a massive step-fixed cost that requires high volume.",
+     "scene": "Maya pointing to a very high step on her drawing labeled with a dollar sign and a van icon.",
+     "label": "$6,200 fixed overhead"
+    },
+    {
+     "say": "To make the same $6,000 profit he earned solo, Leo now needed to complete at least fifty-four jobs every single month.",
+     "scene": "Leo writing the number fifty-four on a piece of paper and looking shocked at the high target.",
+     "label": "54 jobs needed"
+    },
+    {
+     "say": "The problem wasn't just the number of jobs, but the distance between them, which killed their efficiency and wasted expensive fuel.",
+     "scene": "A map of the city showing two vans driving in opposite directions across a very long bridge.",
+     "label": "Efficiency drain"
+    },
+    {
+     "say": "Maya suggested they stop chasing tiny residential jobs across the county and focus on high-density commercial contracts instead.",
+     "scene": "Maya pointing at a cluster of large square buildings on a map while Leo tilts his head.",
+     "label": "Commercial pivot"
+    },
+    {
+     "say": "Commercial jobs like parking lots pay $450 each and keep a van in one spot for an entire afternoon of work.",
+     "scene": "A stick figure in a blue shirt pressure washing a large flat parking lot next to a warehouse.",
+     "label": "$450 per job"
+    },
+    {
+     "say": "If Van 2 handled commercial work, the variable costs would drop to $50 per job because of the reduced travel time.",
+     "scene": "Leo using a calculator to compare the lower fuel costs of staying at one large commercial site.",
+     "label": "$50 variable cost"
+    },
+    {
+     "say": "Meanwhile, Van 1 could stay in one neighborhood per day, squeezing in more residential jobs without the cross-town commute.",
+     "scene": "Van 1 parked in a suburban cul-de-sac with three houses highlighted in green for service.",
+     "label": "Route density"
+    },
+    {
+     "say": "This strategy would bridge the gap, turning the underutilized second van from a heavy anchor into a high-speed profit engine.",
+     "scene": "Maya showing a new chart where the profit line finally starts to climb above the previous solo peak.",
+     "label": "Crossing the gap"
+    },
+    {
+     "say": "It meant turning down some old customers who lived too far away, a painful choice for any growing small business owner.",
+     "scene": "Leo looking sadly at a phone while shaking his head 'no' to an imaginary caller.",
+     "label": "Firing bad routes"
+    },
+    {
+     "say": "With his margins on the line, Leo had to decide if he was brave enough to change his entire business model.",
+     "scene": "Leo looking at his two vans, then at Maya, with a determined look on his face.",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "title": "The Route Pivot",
+   "beats": [
+    {
+     "say": "Leo picked up his red marker and drew a tight five-mile circle around the center of town on his wall map.",
+     "scene": "Leo with backward yellow cap drawing a red circle on a wall map while looking focused and determined.",
+     "label": "5-mile radius"
+    },
+    {
+     "say": "Every residential customer outside that perimeter received a polite message explaining that Leo was condensing his daily route for better reliability.",
+     "scene": "Leo sitting at a wooden desk sending messages on his smartphone with a slightly apologetic expression.",
+     "label": "Route condensed"
+    },
+    {
+     "say": "Turning away twenty past inquiries hurt, but it instantly freed up two full hours of windshield driving time each working day.",
+     "scene": "Stick figure customer on a porch looking at their phone while a van drives away into the background.",
+     "label": "2 hours saved"
+    },
+    {
+     "say": "Maya grabbed her clipboard and walked into three local strip malls, pitching business owners directly on scheduled storefront cleanings.",
+     "scene": "Maya wearing round green eyeglasses talking to a retail store manager outside a row of glass shopfronts.",
+     "label": ""
+    },
+    {
+     "say": "Commercial accounts gladly agreed to pay $450 per wash because clean sidewalks directly brought them more weekend foot traffic.",
+     "scene": "Shop owner happily shaking hands with Maya while holding a freshly signed paper contract outside the store.",
+     "label": "$450 per job"
+    },
+    {
+     "say": "Even better, washing parking stalls at night meant zero traffic jams, reducing fuel and supplies to just $50 per job.",
+     "scene": "An employee pressure washing an empty commercial parking lot under bright street lamps beside Van 2.",
+     "label": "$50 variable cost"
+    },
+    {
+     "say": "By month five, Van 2 completed twenty commercial wash jobs, generating a solid $9,000 in new contract revenue.",
+     "scene": "Leo and Maya standing in front of Van 2 reviewing twenty neat rows of checkmarks on a clipboard.",
+     "label": "$9,000 commercial"
+    },
+    {
+     "say": "Meanwhile, Leo easily knocked out twenty-eight residential driveways in his dense neighborhood zone, adding another $8,400 to the register.",
+     "scene": "Leo spraying a clean residential driveway with Van 1 parked neatly along the tight suburban curb.",
+     "label": "$8,400 residential"
+    },
+    {
+     "say": "Total monthly revenue leaped to $17,400, while combined variable expenses across both vehicles only totaled $2,680.",
+     "scene": "Maya pointing to a calculator displaying figures while Leo smiles with genuine relief in their garage office.",
+     "label": "$17,400 revenue"
+    },
+    {
+     "say": "After paying their steady $6,200 fixed overhead, net monthly profit bounced back impressively to a remarkable $8,520.",
+     "scene": "A rising green bar chart drawn on a whiteboard showing monthly profit shooting past previous baseline levels.",
+     "label": "$8,520 net profit"
+    },
+    {
+     "say": "Their bank balance climbed past $30,000, but corporate clients often took thirty days to pay, creating a nerve-racking collection delay.",
+     "scene": "Leo staring at an envelope with an unpaid invoice stamp, tapping his chin with nervous anticipation.",
+     "label": "Net-30 invoices"
+    }
+   ]
+  },
+  {
+   "title": "Crossing the Profit Bridge",
+   "beats": [
+    {
+     "say": "Leo insisted on automatic credit card billing on file before starting any commercial wash, completely eliminating late payment headaches.",
+     "scene": "Leo handing a small digital payment terminal to a smiling commercial client across an office desk.",
+     "label": "Auto-pay setup"
+    },
+    {
+     "say": "With steady cash arriving every single morning, Month 6 unlocked the true full capacity of their revised business model.",
+     "scene": "Maya looking at an open laptop displaying green checkmarks and incoming daily payments with a grin.",
+     "label": "Daily cash flow"
+    },
+    {
+     "say": "Van 1 hit peak neighborhood density, completing thirty residential homes for an effortless $9,000 in top-line sales.",
+     "scene": "Van 1 parked between two neighboring houses as Leo waves to an appreciative suburban homeowner.",
+     "label": "30 home jobs"
+    },
+    {
+     "say": "Across town, Van 2 cleaned twenty-five commercial retail lots, producing a massive $11,250 in dependable monthly billings.",
+     "scene": "Employee smoothly operating the high-powered pressure washer across a gleaming supermarket parking plaza.",
+     "label": "25 retail jobs"
+    },
+    {
+     "say": "Total revenue topped an astonishing $20,250, more than doubling where Leo had started just five short months ago.",
+     "scene": "Leo and Maya high-fiving in front of both vans parked side-by-side in their clean garage yard.",
+     "label": "$20,250 revenue"
+    },
+    {
+     "say": "Because routes remained tightly grouped, total variable expenses for water, fuel, and detergent stayed low at $3,050.",
+     "scene": "Neat stacks of soap jugs and coiled hoses organized efficiently on shelves inside the supply room.",
+     "label": "$3,050 variable"
+    },
+    {
+     "say": "Subtracting their unchanged $6,200 fixed overhead left Leo with an incredible record net profit of $11,000.",
+     "scene": "Maya writing the final net profit figure in large green numbers on a dry-erase board.",
+     "label": "$11,000 profit"
+    },
+    {
+     "say": "Their operating cash reserve surged to $41,720, completely validating the terrifying initial risk of buying that second van.",
+     "scene": "Leo holding a bank statement showing the growing reserve fund, his yellow cap tipped back in pride.",
+     "label": "$41,720 reserve"
+    },
+    {
+     "say": "Leo realized growth only destroys your margins when you buy extra fixed capacity before securing the pricing density to fill it.",
+     "scene": "Leo thoughtfully tracing a bridge diagram connecting overhead costs to profitable customer density on paper.",
+     "label": "Step-cost lesson"
+    },
+    {
+     "say": "True business scale happens when your fixed overhead stops acting like dead weight and becomes an engine of leverage.",
+     "scene": "Both branded vans driving together down a sunny road toward a horizon of busy commercial plazas.",
+     "label": "Profitable scale"
+    },
+    {
+     "say": "Expansion only multiplies profit if your pricing and route density cover the overhead jump. Subscribe for a new story every day.",
+     "scene": "Leo and Maya waving warmly beside a red subscribe button with Cashflow Tales logo on screen.",
+     "label": "Subscribe daily"
+    }
+   ]
+  }
+ ]
+}
