@@ -61,3 +61,40 @@ def tela(spec):
     d.rounded_rectangle([W / 2 - 170, H - 60, W / 2 + 170, H - 46], 7, fill=(200, 204, 214))
     im.save(p)
     return p
+
+
+def recibo(spec):
+    """generic till receipt as PNG; returns (path, bbox uv of the total value)"""
+    key = hashlib.md5(json.dumps({k: spec.get(k) for k in ("store", "items", "total_label", "total_value")}, sort_keys=True).encode()).hexdigest()[:10]
+    p = os.path.join(CACHE, f"recibo_{key}.png"); j = p + ".json"
+    if os.path.exists(p) and os.path.exists(j): return p, tuple(json.load(open(j)))
+    os.makedirs(CACHE, exist_ok=True)
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    import glob, random
+    def F(name, size):
+        hits = glob.glob("/usr/share/fonts/**/" + name, recursive=True) or glob.glob("/usr/share/fonts/**/DejaVuSansMono-Bold.ttf", recursive=True)
+        return ImageFont.truetype(hits[0], size)
+    W, H = 800, 2000; ink = (38, 38, 42)
+    im = Image.new("RGB", (W, H), (232, 230, 222)); d = ImageDraw.Draw(im)
+    mono, monob = F("DejaVuSansMono.ttf", 44), F("DejaVuSansMono-Bold.ttf", 50)
+    d.text((W / 2, 110), str(spec.get("store", "CORNER MARKET")).upper()[:18], font=F("DejaVuSansMono-Bold.ttf", 64), fill=ink, anchor="mm")
+    d.text((W / 2, 190), "THANK YOU FOR SHOPPING", font=F("DejaVuSansMono.ttf", 32), fill=ink, anchor="mm")
+    y = 270; d.text((W / 2, y), "- " * 22, font=mono, fill=ink, anchor="mm"); y += 80
+    items = (spec.get("items") or [])[:9]
+    step = min(120, int(1050 / max(len(items), 1)))
+    for it in items:
+        d.text((60, y), str(it.get("label", ""))[:16].upper(), font=mono, fill=ink)
+        d.text((W - 60, y), str(it.get("value", ""))[:9], font=mono, fill=ink, anchor="ra"); y += step
+    y += 20; d.text((W / 2, y), "- " * 22, font=mono, fill=ink, anchor="mm"); y += 90
+    big = F("DejaVuSansMono-Bold.ttf", 84)
+    d.text((60, y), str(spec.get("total_label", "TOTAL")).upper()[:10], font=big, fill=ink)
+    tv = str(spec.get("total_value", "$0"))[:9]; tw = d.textlength(tv, font=big)
+    d.text((W - 60, y), tv, font=big, fill=ink, anchor="ra")
+    box = ((W - 60 - tw) / W, 1 - (y + 96) / H, (W - 60) / W, 1 - (y - 6) / H)
+    y += 190
+    rnd = random.Random(4); x = 90
+    while x < W - 90:                                           # barcode
+        w = rnd.choice((4, 4, 8, 12)); d.rectangle([x, y, x + w, y + 130], fill=ink); x += w + rnd.choice((4, 6, 10))
+    im = im.filter(ImageFilter.GaussianBlur(0.8)); im.save(p)
+    json.dump(list(box), open(j, "w"))
+    return p, box

@@ -22,13 +22,16 @@ characters on screen: the story is told with objects, money, charts, paper and w
 - "phone": a phone standing on a desk showing a banking app, with a notification card popping in above it.
   {"type":"phone","title":"max 20 chars","header":"account name, max 14 chars","big_label":"max 16 chars","big_value":"max 8 chars, e.g. $312",
    "rows":[{"label":"max 14 chars","value":"-$1,400 or +$3,200"}, ... 2 to 4 rows],"banner":"notification, max 24 chars","banner_sub":"max 30 chars"}
+- "receipt": a long till receipt on a desk; the camera travels down the items to the total, which gets circled in red.
+  {"type":"receipt","store":"generic shop name, max 16 chars","items":[{"label":"max 14 chars","value":"$6.50"}, ... 3 to 7 items],
+   "total_label":"max 8 chars","total_value":"max 8 chars"}
 - "quote": big 3D words popping in line by line (use for the hook question, a turning point, and the final lesson).
   {"type":"quote","lines":["2 to 4 lines","max 14 chars each"],"highlight":"one word that appears in the lines"}
 """
 
 OBJECTS = ["credit_card", "coin_jar", "envelope", "calculator", "price_tag", "paycheck"]
 ERROS = []      # motivos das tomadas inválidas da última validação (o roteirista recebe de volta)
-TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone"]
+TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone", "receipt"]
 
 
 def _s(v, n):
@@ -100,6 +103,11 @@ def validar(shot, say=""):
             assert rows and _s(shot.get("big_value"), 10)
             return {"type": t, "title": _s(shot.get("title"), 22), "header": _s(shot.get("header"), 16) or "Checking", "big_label": _s(shot.get("big_label"), 18) or "Available",
                     "big_value": _s(shot.get("big_value"), 10), "rows": rows, "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
+        if t == "receipt":
+            items = [{"label": _s(r.get("label"), 16), "value": _s(r.get("value"), 9)} for r in (shot.get("items") or []) if _s(r.get("label"), 16)][:7]
+            assert len(items) >= 2 and _s(shot.get("total_value"), 9)
+            return {"type": t, "store": _s(shot.get("store"), 18) or "Corner Market", "items": items, "total_label": _s(shot.get("total_label"), 10) or "Total",
+                    "total_value": _s(shot.get("total_value"), 9)}
         if t == "quote":
             lines = [_s(x, 16) for x in (shot.get("lines") or []) if _s(x, 16)][:4]
             assert len(lines) >= 1
