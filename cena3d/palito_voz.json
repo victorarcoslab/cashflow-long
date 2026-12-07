@@ -4,18 +4,18 @@
  "out_json": "out/voz/voz.json",
  "segments": [
   {
-   "text": "Leo thought he was broke.",
-   "speed": 1.0,
-   "pause_after": 0.45
+   "text": "Leo thought he was broke. Completely, hopelessly broke.",
+   "speed": 0.95,
+   "pause_after": 0.55
   },
   {
-   "text": "Then one coin rolled in.",
-   "speed": 1.0,
-   "pause_after": 0.5
+   "text": "Then one small coin rolled in.",
+   "speed": 0.95,
+   "pause_after": 0.75
   },
   {
    "text": "He picked it up, put it to work, and never sat down again.",
-   "speed": 1.0,
+   "speed": 0.93,
    "pause_after": 0.3
   }
  ]
