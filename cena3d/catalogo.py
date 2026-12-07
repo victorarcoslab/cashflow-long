@@ -19,12 +19,15 @@ characters on screen: the story is told with objects, money, charts, paper and w
   {"type":"line","title":"max 20 chars","subtitle":"max 30 chars","fmt":"${:,}","points":[4 to 8 numbers],"x_labels":["start","end"]}
 - "news": a newspaper landing on a stack, camera pushes into the headline, a red pencil circle draws around key words.
   {"type":"news","headline":["3 lines","max 13 chars","each"],"circle":"exact word(s) from ONE headline line","sub":"max 70 chars"}
+- "phone": a phone standing on a desk showing a banking app, with a notification card popping in above it.
+  {"type":"phone","title":"max 20 chars","header":"account name, max 14 chars","big_label":"max 16 chars","big_value":"max 8 chars, e.g. $312",
+   "rows":[{"label":"max 14 chars","value":"-$1,400 or +$3,200"}, ... 2 to 4 rows],"banner":"notification, max 24 chars","banner_sub":"max 30 chars"}
 - "quote": big 3D words popping in line by line (use for the hook question, a turning point, and the final lesson).
   {"type":"quote","lines":["2 to 4 lines","max 14 chars each"],"highlight":"one word that appears in the lines"}
 """
 
 OBJECTS = ["credit_card", "coin_jar", "envelope", "calculator", "price_tag", "paycheck"]
-TYPES = ["objeto", "stacks", "bars", "line", "news", "quote"]
+TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone"]
 
 
 def _s(v, n):
@@ -91,6 +94,11 @@ def validar(shot, say=""):
             circ = _s(shot.get("circle"), 14).upper()
             if not any(circ and circ in l for l in hl): circ = hl[-1]
             return {"type": t, "paper": {"headline": hl, "circle": circ, "sub": _s(shot.get("sub"), 72)}}
+        if t == "phone":
+            rows = [{"label": _s(r.get("label"), 16), "value": _s(r.get("value"), 10)} for r in (shot.get("rows") or []) if _s(r.get("label"), 16)][:4]
+            assert rows and _s(shot.get("big_value"), 10)
+            return {"type": t, "title": _s(shot.get("title"), 22), "header": _s(shot.get("header"), 16) or "Checking", "big_label": _s(shot.get("big_label"), 18) or "Available",
+                    "big_value": _s(shot.get("big_value"), 10), "rows": rows, "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
         if t == "quote":
             lines = [_s(x, 16) for x in (shot.get("lines") or []) if _s(x, 16)][:4]
             assert len(lines) >= 1

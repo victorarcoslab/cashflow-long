@@ -30,7 +30,7 @@ def prompt_sistema():
 RULES
 - 13 to 15 beats. 168 to 186 words of narration in total. Each beat: 9 to 16 words, one idea.
 - Beat 1 is the hook: 9 words or fewer, a concrete surprising fact or question about the character's money, and its
-  shot is "objeto", "stacks" or "news" (never "quote").
+  shot is "objeto", "phone", "stacks" or "news" (never "quote").
 - One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).
 - Every number shown in a shot must be a number spoken in that beat or an earlier beat, and all the math must be right.
   Chart heights are drawn to scale, so only compare numbers of the same unit.
