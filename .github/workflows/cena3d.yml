@@ -1,0 +1,179 @@
+name: cena3d
+# Fazenda de render 3D (Blender sem tela, Cycles em CPU). Cada tomada é dividida em pedaços que rodam em paralelo.
+# O que renderizar vem de cena3d/fila.json. Só amostras por enquanto: não publica nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["cena3d/fila.json"]
+
+permissions: {contents: read}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shots: ${{ steps.p.outputs.shots }}
+      chunks: ${{ steps.p.outputs.chunks }}
+      voz: ${{ steps.p.outputs.voz }}
+      montar: ${{ steps.p.outputs.montar }}
+      kaggle: ${{ steps.p.outputs.kaggle }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          f = json.load(open("cena3d/fila.json"))
+          print("shots=" + json.dumps(f["shots"]))
+          print("chunks=" + json.dumps(list(range(f["chunks"]))))
+          print("voz=" + ("1" if f.get("voz") else "0"))
+          print("montar=" + ("1" if f.get("montar") else "0"))
+          print("kaggle=" + (f.get("kaggle") or ""))
+          PY
+
+  render:
+    needs: plan
+    if: ${{ needs.plan.outputs.shots != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.plan.outputs.shots) }}
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    env: {PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: cena3d/requirements.txt}
+      - name: dependências
+        run: |
+          pip install -q -r cena3d/requirements.txt
+          sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
+      - name: render
+        run: |
+          read FRAMES CHUNKS < <(python3 -c "import json;f=json.load(open('cena3d/fila.json'));print(f['frames'],f['chunks'])")
+          a=$(( ${{ matrix.chunk }} * FRAMES / CHUNKS + 1 )); b=$(( (${{ matrix.chunk }} + 1) * FRAMES / CHUNKS ))
+          python cena3d/render.py ${{ matrix.shot }} out/${{ matrix.shot }} $a-$b 2>&1 | grep -vE "^\s*$|Fra:|Saved|Time:"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shot }}-${{ matrix.chunk }}
+          path: out
+          retention-days: 3
+
+  voz:
+    needs: plan
+    if: ${{ needs.plan.outputs.voz == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: {HF_HUB_DISABLE_XET: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - name: kokoro
+        run: |
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+          mkdir -p out/voz
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+      - uses: actions/upload-artifact@v4
+        with: {name: voz, path: out, retention-days: 3}
+
+  montar:
+    needs: [plan, render]
+    if: ${{ always() && needs.plan.outputs.montar == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: {contents: write, actions: read}
+    env: {HF_HUB_DISABLE_XET: "1", GH_TOKEN: "${{ github.token }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - name: dependências
+        run: |
+          pip install -q numpy opencv-python-headless
+          sudo apt-get install -y -q fonts-inter espeak-ng >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter espeak-ng >/dev/null)
+          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: espera as rodadas de render e baixa os quadros
+        run: |
+          RUNS=$(python3 -c "import json;print(' '.join(str(r) for r in json.load(open('cena3d/fila.json'))['montar'].get('runs',[])))")
+          mkdir -p dl out
+          for r in $RUNS ${{ github.run_id }}; do
+            if [ "$r" != "${{ github.run_id }}" ]; then
+              for i in $(seq 1 90); do
+                st=$(gh api repos/${{ github.repository }}/actions/runs/$r --jq .status || echo erro)
+                echo "rodada $r: $st"
+                [ "$st" = "completed" ] && break; sleep 20
+              done
+            fi
+            gh run download $r -R ${{ github.repository }} -p "frames-*" -D dl/$r || true
+          done
+          for d in dl/*/frames-*/*/; do s=$(basename "$d"); mkdir -p out/$s; cp -n "$d"*.png out/$s/; done
+          for s in out/*/; do echo "$s $(ls $s | wc -l) quadros"; done
+      - name: narração
+        run: |
+          mkdir -p out/voz
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+      - name: monta
+        run: |
+          read SHOTS NOME < <(python3 -c "import json;m=json.load(open('cena3d/fila.json'))['montar'];print(m['shots'],m['nome'])")
+          mkdir -p entrega
+          python cena3d/montar.py out out/voz "$SHOTS" entrega/$NOME.mp4
+          for s in ${SHOTS//,/ }; do
+            n=$(ls out/$s | wc -l); f=$(ls out/$s | sed -n "$(( n * 3 / 4 ))p")
+            ffmpeg -y -v error -i out/$s/$f -q:v 2 entrega/$NOME-$s.jpg
+          done
+          ls -la entrega
+      - name: entrega no ramo cena3d-out
+        run: |
+          cd entrega
+          git init -q -b cena3d-out
+          git config user.name "cena3d"; git config user.email "cena3d@users.noreply.github.com"
+          git add -A && git commit -q -m "amostra ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cena3d-out
+
+  kaggle:
+    needs: plan
+    if: ${{ needs.plan.outputs.kaggle != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions: {contents: write}
+    env: {KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}", PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: render no Kaggle (GPU)
+        run: |
+          [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error::segredo KAGGLE_API_TOKEN não encontrado"; exit 1; }
+          pip install -q "kaggle>=1.8"
+          python cena3d/kaggle_job.py ${{ needs.plan.outputs.kaggle }} kout
+      - name: entrega no ramo cena3d-kaggle
+        if: always()
+        run: |
+          mkdir -p entrega && cp kout/report.json entrega/ 2>/dev/null || true
+          cp kout/*.log entrega/ 2>/dev/null || true
+          for d in kout/out/*/; do [ -d "$d" ] || continue; f=$(ls $d | tail -1); ffmpeg -y -v error -i $d$f -q:v 3 entrega/$(basename $d)-$f.jpg || true; done
+          cd entrega && ls -la && git init -q -b cena3d-kaggle && git config user.name cena3d && git config user.email cena3d@users.noreply.github.com
+          git add -A && git commit -q -m "kaggle ${{ github.run_id }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cena3d-kaggle

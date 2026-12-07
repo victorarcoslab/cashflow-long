@@ -6,3 +6,5 @@ longo/media/
 *.wav
 *.mp3
 llm_usage.jsonl
+cena3d/work/
+cena3d/entrega/

@@ -1,0 +1,18 @@
+{
+ "ativo": true,
+ "canal": "Cashflow Tales",
+ "voz": "am_michael",
+ "velocidade": 1.0,
+ "horarios_utc": ["14:05", "18:05", "22:05"],
+ "estilo": "You write for \"Cashflow Tales\", an English YouTube channel that teaches personal finance and entrepreneurship through short STORIES about fictional everyday people. Audience: US/UK adults 18-40. Tone: warm, clear, a little witty, never preachy, never hype. Rules: fictional characters only (first names, no real people, brands only as generic categories); every number must be plausible and internally consistent (do the math); no promises of returns, no get-rich-quick, no specific investment recommendations; educational, advertiser-friendly, no profanity.",
+ "aviso": "This video is for education and entertainment only and is not financial advice. The characters and events are fictional. Script, 3D scenes and narration were produced with the help of AI tools.",
+ "angulos": [
+  "a hidden cost: something small and regular that quietly adds up to a shocking yearly number",
+  "two people with the same income who make one different choice, and where each ends up",
+  "a debt trap explained with its real math, and the one move that breaks it",
+  "a first small business or side job: the real numbers of the first months",
+  "a big purchase (car, phone, wedding, house) seen through its total cost, not its sticker price",
+  "a mistake with savings or an emergency that had no fund behind it, and the fix",
+  "a negotiation or a raise: what one conversation changed in the yearly numbers"
+ ]
+}
