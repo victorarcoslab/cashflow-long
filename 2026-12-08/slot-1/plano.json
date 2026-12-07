@@ -1,0 +1,303 @@
+{
+ "day": "2026-12-08",
+ "slot": 1,
+ "fps": 24,
+ "total": 74.491,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 6.355,
+   "spec": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Clara, Graphic Designe",
+    "name": "Clara",
+    "display": "$16,000",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Why did Clara’s",
+      "sub": "$16,000 wedding quote end up"
+     },
+     {
+      "label": "her $30,000 total?",
+      "sub": ""
+     }
+    ],
+    "frames": 153,
+    "seed": 455
+   }
+  },
+  {
+   "i": 1,
+   "start": 6.355,
+   "end": 12.363,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "DREAM VENUE",
+     "BASE: $16,000"
+    ],
+    "highlight": "BASE",
+    "frames": 144,
+    "seed": 455
+   }
+  },
+  {
+   "i": 2,
+   "start": 12.363,
+   "end": 17.056,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "VENUE CLAUSE",
+      "TERMS SIGNED",
+      "HIDDEN COSTS"
+     ],
+     "circle": "HIDDEN COSTS",
+     "sub": "Mandatory fees and service charges apply to base booking"
+    },
+    "frames": 113,
+    "seed": 455
+   }
+  },
+  {
+   "i": 3,
+   "start": 17.056,
+   "end": 24.395,
+   "spec": {
+    "type": "stacks",
+    "title": "SERVICE FEE",
+    "subtitle": "Mandatory 22% charge",
+    "unit": 200,
+    "items": [
+     {
+      "label": "Base",
+      "amount": 16000.0
+     },
+     {
+      "label": "+Fee",
+      "amount": 3520.0
+     }
+    ],
+    "frames": 176,
+    "seed": 455
+   }
+  },
+  {
+   "i": 4,
+   "start": 24.395,
+   "end": 30.837,
+   "spec": {
+    "type": "bars",
+    "title": "TAX & PERMITS\nADDED COST",
+    "subtitle": "Running total grows",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Base",
+      "value": 16000.0
+     },
+     {
+      "label": "Fee",
+      "value": 19520.0
+     },
+     {
+      "label": "Tax",
+      "value": 22000.0
+     }
+    ],
+    "hero": 2,
+    "frames": 155,
+    "seed": 455
+   }
+  },
+  {
+   "i": 5,
+   "start": 30.837,
+   "end": 36.48,
+   "spec": {
+    "type": "phone",
+    "title": "VENUE INVOICE",
+    "header": "Clara Account",
+    "big_label": "RUNNING TOTAL",
+    "big_value": "$22,000",
+    "rows": [
+     {
+      "label": "Base Venue",
+      "value": "$16,000"
+     },
+     {
+      "label": "Service Fee",
+      "value": "$3,520"
+     },
+     {
+      "label": "Tax & Permits",
+      "value": "$2,480"
+     }
+    ],
+    "banner": "CONTRACT NOTICE",
+    "banner_sub": "Vendor minimum required",
+    "frames": 135,
+    "seed": 455
+   }
+  },
+  {
+   "i": 6,
+   "start": 36.48,
+   "end": 42.09,
+   "spec": {
+    "type": "stacks",
+    "title": "VENDOR MINIMUM",
+    "subtitle": "Required caterers",
+    "unit": 500,
+    "items": [
+     {
+      "label": "Previous",
+      "amount": 22000.0
+     },
+     {
+      "label": "Vendors",
+      "amount": 6000.0
+     }
+    ],
+    "frames": 135,
+    "seed": 455
+   }
+  },
+  {
+   "i": 7,
+   "start": 42.09,
+   "end": 46.798,
+   "spec": {
+    "type": "line",
+    "title": "TOTAL EXPENSES",
+    "subtitle": "Budget growth over time",
+    "fmt": "${:,}",
+    "points": [
+     16000.0,
+     19520.0,
+     22000.0,
+     28000.0
+    ],
+    "x_labels": [
+     "Start",
+     "Current"
+    ],
+    "frames": 113,
+    "seed": 455
+   }
+  },
+  {
+   "i": 8,
+   "start": 46.798,
+   "end": 52.84,
+   "spec": {
+    "type": "objeto",
+    "object": "envelope",
+    "title": "EXTRA CHARGES",
+    "name": "Clara",
+    "display": "$2,000",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Staffing Tips",
+      "sub": "Compulsory gratuities"
+     },
+     {
+      "label": "Cleanup Fee",
+      "sub": "Mandatory post-event fee"
+     }
+    ],
+    "frames": 145,
+    "seed": 463
+   }
+  },
+  {
+   "i": 9,
+   "start": 52.84,
+   "end": 59.347,
+   "spec": {
+    "type": "bars",
+    "title": "STICKER VS\nREALITY",
+    "subtitle": "Base quote vs actual cost",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Sticker",
+      "value": 16000.0
+     },
+     {
+      "label": "Actual",
+      "value": 30000.0
+     }
+    ],
+    "hero": 1,
+    "frames": 156,
+    "seed": 455
+   }
+  },
+  {
+   "i": 10,
+   "start": 59.347,
+   "end": 64.497,
+   "spec": {
+    "type": "phone",
+    "title": "FINAL AUDIT",
+    "header": "Clara Budget",
+    "big_label": "OUT THE DOOR",
+    "big_value": "$30,000",
+    "rows": [
+     {
+      "label": "Base Quote",
+      "value": "$16,000"
+     },
+     {
+      "label": "Added Extras",
+      "value": "$14,000"
+     }
+    ],
+    "banner": "AUDIT COMPLETE",
+    "banner_sub": "Always check total cost",
+    "frames": 124,
+    "seed": 455
+   }
+  },
+  {
+   "i": 11,
+   "start": 64.497,
+   "end": 69.474,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Now she always",
+     "demands the",
+     "complete",
+     "out-the-door"
+    ],
+    "highlight": "out-the-door",
+    "frames": 119,
+    "seed": 455
+   }
+  },
+  {
+   "i": 12,
+   "start": 69.474,
+   "end": 74.491,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "STICKER PRICES",
+     "SELL THE DREAM",
+     "TOTAL COSTS",
+     "PAY THE BILL"
+    ],
+    "highlight": "TOTAL",
+    "frames": 120,
+    "seed": 455
+   }
+  }
+ ]
+}

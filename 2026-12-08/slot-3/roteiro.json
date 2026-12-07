@@ -1,0 +1,258 @@
+{
+ "topic": "How one conversation changed yearly salary through a single raise negotiation",
+ "title": "Why One 15-Minute Conversation Added $7,200 to Miles's Year",
+ "character": "Miles, graphic designer",
+ "retention_devices": "Peak is at beat 8 showing the annual compounding gap; re-hooks at beats 4, 8, and 11 shift from fear to math to long-term impact.",
+ "beats": [
+  {
+   "say": "Miles hadn't asked for a raise in three full years.",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Annual Review",
+    "name": "Miles",
+    "display": "$48,000",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Current Salary",
+      "sub": "Flat for 36 months"
+     },
+     {
+      "label": "Market Rate",
+      "sub": "Significantly higher"
+     }
+    ]
+   }
+  },
+  {
+   "say": "He assumed good work spoke for itself, but inflation kept climbing.",
+   "emotion": "tension",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "INFLATION",
+      "HITS NEW",
+      "HIGHS"
+     ],
+     "circle": "HIGHS",
+     "sub": "Everyday costs rise while stagnant salaries lose purchasing power."
+    }
+   }
+  },
+  {
+   "say": "So he listed three major client projects he successfully led.",
+   "emotion": "neutral",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "So he listed",
+     "three major",
+     "client",
+     "projects he"
+    ],
+    "highlight": "he"
+   }
+  },
+  {
+   "say": "Armed with data, he scheduled a direct chat with his manager.",
+   "emotion": "anticipation",
+   "shot": {
+    "type": "phone",
+    "title": "Calendar Sync",
+    "header": "Work Chat",
+    "big_label": "10:00 AM",
+    "big_value": "Tomorrow",
+    "rows": [
+     {
+      "label": "Topic",
+      "value": "Compensati"
+     },
+     {
+      "label": "Duration",
+      "value": "15 Mins"
+     }
+    ],
+    "banner": "Meeting confirmed",
+    "banner_sub": "Prepare your talking points"
+   }
+  },
+  {
+   "say": "He asked for a modest bump of six thousand dollars annually.",
+   "emotion": "nervousness",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "He asked for a",
+     "modest bump of",
+     "six thousand",
+     "dollars"
+    ],
+    "highlight": "dollars"
+   }
+  },
+  {
+   "say": "Instead of saying no, his boss countered with a fair $7,200 increase.",
+   "emotion": "surprise",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Instead of",
+     "saying no, his",
+     "boss countered",
+     "with a fair"
+    ],
+    "highlight": "fair"
+   }
+  },
+  {
+   "say": "That extra money sounds great on paper, but what does it change?",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "What does",
+     "a raise",
+     "really change?"
+    ],
+    "highlight": "really"
+   }
+  },
+  {
+   "say": "Over five years, that single conversation adds thirty-six thousand dollars.",
+   "emotion": "relief",
+   "shot": {
+    "type": "stacks",
+    "title": "5-Year Gain",
+    "subtitle": "Compounding value of a single ",
+    "unit": 500,
+    "items": [
+     {
+      "label": "Year 1",
+      "amount": 7200.0
+     },
+     {
+      "label": "Year 3",
+      "amount": 21600.0
+     },
+     {
+      "label": "Year 5",
+      "amount": 36000.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Even better, future percentage raises now calculate from a higher base.",
+   "emotion": "insight",
+   "shot": {
+    "type": "bars",
+    "title": "BASE SALARY GRO",
+    "subtitle": "Impact of initial negotiation",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Old Base",
+      "value": 48000.0
+     },
+     {
+      "label": "New Base",
+      "value": 55200.0
+     },
+     {
+      "label": "Year 2",
+      "value": 57960.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Waiting three years cost him thousands in silent opportunity loss.",
+   "emotion": "regret",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Waiting three",
+     "years cost him",
+     "thousands in",
+     "silent"
+    ],
+    "highlight": "silent"
+   }
+  },
+  {
+   "say": "Your employer rarely brings up pay adjustments on their own accord.",
+   "emotion": "warning",
+   "shot": {
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "Company Policy",
+    "name": "Review",
+    "display": "$0",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Initiative",
+      "sub": "Always up to employee"
+     },
+     {
+      "label": "Action",
+      "sub": "Speak up early"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Preparation beats hoping for the best when review season arrives.",
+   "emotion": "confidence",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Preparation",
+     "beats hoping",
+     "for the best",
+     "when review"
+    ],
+    "highlight": "Preparation"
+   }
+  },
+  {
+   "say": "One quick talk changed his yearly trajectory without switching jobs.",
+   "emotion": "satisfaction",
+   "shot": {
+    "type": "line",
+    "title": "Career Trajectory",
+    "subtitle": "Income growth after asking",
+    "fmt": "${:,}",
+    "points": [
+     48000.0,
+     55200.0,
+     57960.0,
+     60850.0
+    ],
+    "x_labels": [
+     "Start",
+     "Year 1"
+    ]
+   }
+  },
+  {
+   "say": "Remember: silence is just a discount you give your boss.",
+   "emotion": "empowerment",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Silence is",
+     "just a",
+     "discount."
+    ],
+    "highlight": "discount"
+   }
+  }
+ ],
+ "words": 149,
+ "angulo": "a negotiation or a raise: what one conversation changed in the yearly numbers"
+}

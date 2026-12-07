@@ -1,0 +1,266 @@
+{
+ "topic": "True cost of big purchases (wedding venue hidden fees)",
+ "title": "Why Clara's $16,000 Wedding Quote Cost $30,000",
+ "character": "Clara, Graphic Designer",
+ "retention_devices": "The peak is beat 10 where the total cost nearly doubles to $30,000; re-hooks open at beat 4 (service fee add-on), beat 7 (vendor minimum requirement), and beat 11 (the shift to out-the-door pricing).",
+ "beats": [
+  {
+   "say": "Why did Clara’s $16,000 wedding quote end up costing her $30,000 total?",
+   "emotion": "curious",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Clara, Graphic Designe",
+    "name": "Clara",
+    "display": "$16,000",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Why did Clara’s",
+      "sub": "$16,000 wedding quote end up"
+     },
+     {
+      "label": "her $30,000 total?",
+      "sub": ""
+     }
+    ]
+   }
+  },
+  {
+   "say": "Clara, a designer, found her dream wedding venue for a clear $16,000 sticker price.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "DREAM VENUE",
+     "BASE: $16,000"
+    ],
+    "highlight": "BASE"
+   }
+  },
+  {
+   "say": "So she signed the venue contract without reading the fine print hidden underneath.",
+   "emotion": "tense",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "VENUE CLAUSE",
+      "TERMS SIGNED",
+      "HIDDEN COSTS"
+     ],
+     "circle": "HIDDEN COSTS",
+     "sub": "Mandatory fees and service charges apply to base booking"
+    }
+   }
+  },
+  {
+   "say": "First came a mandatory 22% service fee, adding $3,520 to her starting bill.",
+   "emotion": "surprised",
+   "shot": {
+    "type": "stacks",
+    "title": "SERVICE FEE",
+    "subtitle": "Mandatory 22% charge",
+    "unit": 200,
+    "items": [
+     {
+      "label": "Base",
+      "amount": 16000.0
+     },
+     {
+      "label": "+Fee",
+      "amount": 3520.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "But mandatory local taxes and permits quickly tacked on another $2,480.",
+   "emotion": "stressed",
+   "shot": {
+    "type": "bars",
+    "title": "TAX & PERMITS\nADDED COST",
+    "subtitle": "Running total grows",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Base",
+      "value": 16000.0
+     },
+     {
+      "label": "Fee",
+      "value": 19520.0
+     },
+     {
+      "label": "Tax",
+      "value": 22000.0
+     }
+    ],
+    "hero": 2
+   }
+  },
+  {
+   "say": "Clara thought she was done, but her baseline cost had already hit $22,000.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "phone",
+    "title": "VENUE INVOICE",
+    "header": "Clara Account",
+    "big_label": "RUNNING TOTAL",
+    "big_value": "$22,000",
+    "rows": [
+     {
+      "label": "Base Venue",
+      "value": "$16,000"
+     },
+     {
+      "label": "Service Fee",
+      "value": "$3,520"
+     },
+     {
+      "label": "Tax & Permits",
+      "value": "$2,480"
+     }
+    ],
+    "banner": "CONTRACT NOTICE",
+    "banner_sub": "Vendor minimum required"
+   }
+  },
+  {
+   "say": "Then came a strict venue rule requiring $6,000 in approved vendor minimums.",
+   "emotion": "frustrated",
+   "shot": {
+    "type": "stacks",
+    "title": "VENDOR MINIMUM",
+    "subtitle": "Required caterers",
+    "unit": 500,
+    "items": [
+     {
+      "label": "Previous",
+      "amount": 22000.0
+     },
+     {
+      "label": "Vendors",
+      "amount": 6000.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "So her planned budget stretched further as expensive forced caterers took over.",
+   "emotion": "overwhelmed",
+   "shot": {
+    "type": "line",
+    "title": "TOTAL EXPENSES",
+    "subtitle": "Budget growth over time",
+    "fmt": "${:,}",
+    "points": [
+     16000.0,
+     19520.0,
+     22000.0,
+     28000.0
+    ],
+    "x_labels": [
+     "Start",
+     "Current"
+    ]
+   }
+  },
+  {
+   "say": "Finally, compulsory staffing tips and mandatory cleanup fees added $2,000 more.",
+   "emotion": "shocked",
+   "shot": {
+    "type": "objeto",
+    "object": "envelope",
+    "title": "EXTRA CHARGES",
+    "name": "Clara",
+    "display": "$2,000",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Staffing Tips",
+      "sub": "Compulsory gratuities"
+     },
+     {
+      "label": "Cleanup Fee",
+      "sub": "Mandatory post-event fee"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Her simple $16,000 sticker price had quietly nearly doubled to $30,000.",
+   "emotion": "dismayed",
+   "shot": {
+    "type": "bars",
+    "title": "STICKER VS\nREALITY",
+    "subtitle": "Base quote vs actual cost",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Sticker",
+      "value": 16000.0
+     },
+     {
+      "label": "Actual",
+      "value": 30000.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "So Clara learned that upfront venue quotes hide massive compulsory extra fees.",
+   "emotion": "analytical",
+   "shot": {
+    "type": "phone",
+    "title": "FINAL AUDIT",
+    "header": "Clara Budget",
+    "big_label": "OUT THE DOOR",
+    "big_value": "$30,000",
+    "rows": [
+     {
+      "label": "Base Quote",
+      "value": "$16,000"
+     },
+     {
+      "label": "Added Extras",
+      "value": "$14,000"
+     }
+    ],
+    "banner": "AUDIT COMPLETE",
+    "banner_sub": "Always check total cost"
+   }
+  },
+  {
+   "say": "Now she always demands the complete out-the-door total cost before signing anything.",
+   "emotion": "confident",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Now she always",
+     "demands the",
+     "complete",
+     "out-the-door"
+    ],
+    "highlight": "out-the-door"
+   }
+  },
+  {
+   "say": "Because sticker prices sell the dream, but total costs pay the bill.",
+   "emotion": "wise",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "STICKER PRICES",
+     "SELL THE DREAM",
+     "TOTAL COSTS",
+     "PAY THE BILL"
+    ],
+    "highlight": "TOTAL"
+   }
+  }
+ ],
+ "words": 158,
+ "angulo": "a big purchase (car, phone, wedding, house) seen through its total cost, not its sticker price"
+}

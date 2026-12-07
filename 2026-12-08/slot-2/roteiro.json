@@ -1,0 +1,270 @@
+{
+ "topic": "Emergency Buffer vs Aggressive Debt Payoff",
+ "title": "Why Paying Off Debt Early Left Liam Broke",
+ "character": "Liam, electrician",
+ "retention_devices": "Peak is Beat 10-11 when a second $900 van repair hits, but his new $2,000 cash buffer absorbs it completely with zero debt.",
+ "beats": [
+  {
+   "say": "Why did paying off debt leave Liam broke?",
+   "emotion": "curious",
+   "shot": {
+    "type": "phone",
+    "title": "Debt Repayment",
+    "header": "Bank Account",
+    "big_label": "Checking Cash",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Mortgage Pay",
+      "value": "-$5,000"
+     }
+    ],
+    "banner": "Balance $0",
+    "banner_sub": "No liquid cash remaining"
+   }
+  },
+  {
+   "say": "Liam, an electrician, dumped his entire $5,000 savings into his low-interest mortgage.",
+   "emotion": "confident",
+   "shot": {
+    "type": "stacks",
+    "title": "Savings Dumped",
+    "subtitle": "All cash sent to mortgage",
+    "unit": 100,
+    "items": [
+     {
+      "label": "Savings",
+      "amount": 5000.0
+     },
+     {
+      "label": "Mortgage",
+      "amount": 5000.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "He felt debt-free and proud, until his work van transmission suddenly died.",
+   "emotion": "shocked",
+   "shot": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "Van Transmission",
+    "name": "Liam Repair",
+    "display": "$2,400",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Van Breakdown",
+      "sub": "Requires urgent repair"
+     },
+     {
+      "label": "Checking Cash",
+      "sub": "$0 available"
+     }
+    ]
+   }
+  },
+  {
+   "say": "With zero liquid cash, Liam had to swipe his 24% credit card.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "With zero",
+     "liquid cash,",
+     "Liam had to",
+     "swipe his 24%"
+    ],
+    "highlight": "24%"
+   }
+  },
+  {
+   "say": "The repair cost $2,400, but minimum payments added $576 in interest that year.",
+   "emotion": "stressed",
+   "shot": {
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "Emergency Swipe",
+    "name": "Liam",
+    "display": "$2,400",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Interest Rate",
+      "sub": "24% APR"
+     },
+     {
+      "label": "Added Interest",
+      "sub": "$576 extra cost"
+     }
+    ]
+   }
+  },
+  {
+   "say": "His mortgage interest was only 3%, while his card charged 24%.",
+   "emotion": "realization",
+   "shot": {
+    "type": "line",
+    "title": "Interest Rate Gap",
+    "subtitle": "Mortgage vs Credit Card",
+    "fmt": "{}%",
+    "points": [
+     3.0,
+     8.0,
+     14.0,
+     20.0,
+     24.0
+    ],
+    "x_labels": [
+     "Mortgage",
+     "Card APR"
+    ]
+   }
+  },
+  {
+   "say": "By rushing low-interest debt payoff, he exposed himself to expensive emergency debt.",
+   "emotion": "frustrated",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "LIQUIDITY",
+      "TRAP COSTS",
+      "THOUSANDS"
+     ],
+     "circle": "TRAP COSTS",
+     "sub": "Zero cash reserves lead to high-interest debt traps"
+    }
+   }
+  },
+  {
+   "say": "Liam paused extra mortgage payments to rebuild a basic cash buffer first.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Liam paused",
+     "extra mortgage",
+     "payments to",
+     "rebuild a"
+    ],
+    "highlight": "mortgage"
+   }
+  },
+  {
+   "say": "He saved a $2,000 cash reserve in a high-yield account.",
+   "emotion": "relieved",
+   "shot": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "Cash Buffer",
+    "name": "Liam",
+    "display": "$2,000",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Liquid Buffer",
+      "sub": "$2,000 in cash"
+     },
+     {
+      "label": "Yield Earned",
+      "sub": "4.5% APY liquid"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Three months later, a $900 alternator failure struck his van again.",
+   "emotion": "tense",
+   "shot": {
+    "type": "bars",
+    "title": "NEW REPAIR\nVS BUFFER",
+    "subtitle": "Second breakdown hits",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Repair",
+      "value": 900.0
+     },
+     {
+      "label": "Buffer",
+      "value": 2000.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "This time, Liam paid cash directly without paying a dime in interest.",
+   "emotion": "triumphant",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Cash Paid",
+    "name": "Liam",
+    "display": "$900",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Paid in Cash",
+      "sub": "$900 balance"
+     },
+     {
+      "label": "Debt Added",
+      "sub": "$0 interest paid"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Only after securing one month of expenses did he resume extra mortgage payments.",
+   "emotion": "focused",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Buffer Cash",
+     "Before Paying",
+     "Low Rate Debt"
+    ],
+    "highlight": "Buffer"
+   }
+  },
+  {
+   "say": "Cash liquidity is your shield against expensive emergency debt.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "line",
+    "title": "Net Wealth Growth",
+    "subtitle": "Protected cash trajectory",
+    "fmt": "${:,}",
+    "points": [
+     0.0,
+     2000.0,
+     1100.0,
+     2500.0,
+     4000.0
+    ],
+    "x_labels": [
+     "Start",
+     "Current"
+    ]
+   }
+  },
+  {
+   "say": "Liquidity is not lost return; it is insurance for your freedom.",
+   "emotion": "inspired",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Cash Buffer Is",
+     "Insurance For",
+     "Your Freedom"
+    ],
+    "highlight": "Insurance"
+   }
+  }
+ ],
+ "words": 158,
+ "angulo": "a mistake with savings or an emergency that had no fund behind it, and the fix"
+}
