@@ -154,6 +154,11 @@ def tomada(day, slot, i):
             log("render falhou:", (r.stdout + r.stderr)[-1500:]); return False
         return True
     spec = sh["spec"]
+    if spec["type"] == "quote":                          # frase que é só o começo da narração cortado: troca por um trecho inteiro
+        say = jload(d / "roteiro.json")["beats"][i]["say"]; nz = lambda t: re.sub(r"[^A-Z0-9]", "", t.upper())
+        a, b = nz(" ".join(spec.get("lines", []))), nz(say)
+        if a and b.startswith(a) and len(a) < len(b):
+            spec = dict(C.quote_from_text(say), frames=spec["frames"], seed=spec.get("seed", 0)); log("frase cortada refeita:", spec["lines"])
     if not render(spec):
         rot = jload(d / "roteiro.json")
         spec = dict(C.quote_from_text(rot["beats"][i]["say"]), frames=spec["frames"], seed=spec.get("seed", 0))

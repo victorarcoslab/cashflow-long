@@ -26,6 +26,7 @@ jobs:
       etapa: ${{ steps.c.outputs.etapa }}
       matrix: ${{ steps.c.outputs.matrix || steps.p.outputs.matrix }}
       reusar: ${{ steps.c.outputs.reusar }}
+      reusar2: ${{ steps.c.outputs.reusar2 }}
     env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", KOKORO_PYTHON: /opt/kokoro/bin/python, HF_HUB_DISABLE_XET: "1", PYTHONUNBUFFERED: "1"}
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +42,7 @@ jobs:
           if ev == "schedule" and not cfg.get("ativo"): etapa = "nada"
           print(f"day={day}\nslots={r.get('slots', '1,2,3')}\netapa={etapa}")
           if ev == "push" and r.get("reusar") and etapa in ("tudo", "produzir"):   # refaz só algumas tomadas de uma rodada anterior
+              print(f"reusar2={r.get('reusar2', '')}")
               print(f"reusar={r['reusar']}\nmatrix=" + json.dumps([{"slot": a, "i": b} for a, b in r.get("tomadas", [])]))
           PY
       - uses: actions/cache@v4
@@ -121,6 +123,9 @@ jobs:
         with: {name: work, path: cena3d/work, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.prep.outputs.reusar2 != '' }}
+        with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true, run-id: "${{ needs.prep.outputs.reusar2 }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         if: ${{ needs.prep.outputs.reusar != '' }}
         with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true}
