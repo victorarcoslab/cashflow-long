@@ -13,7 +13,7 @@ on:
     branches: ["claude/**"]
     paths: ["cena3d/rodar.json"]
 
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 concurrency: {group: shorts3d, cancel-in-progress: false}
 
 jobs:
@@ -24,7 +24,8 @@ jobs:
       day: ${{ steps.c.outputs.day }}
       slots: ${{ steps.c.outputs.slots }}
       etapa: ${{ steps.c.outputs.etapa }}
-      matrix: ${{ steps.p.outputs.matrix }}
+      matrix: ${{ steps.c.outputs.matrix || steps.p.outputs.matrix }}
+      reusar: ${{ steps.c.outputs.reusar }}
     env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", KOKORO_PYTHON: /opt/kokoro/bin/python, HF_HUB_DISABLE_XET: "1", PYTHONUNBUFFERED: "1"}
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +40,8 @@ jobs:
           etapa = r.get("etapa", "tudo")
           if ev == "schedule" and not cfg.get("ativo"): etapa = "nada"
           print(f"day={day}\nslots={r.get('slots', '1,2,3')}\netapa={etapa}")
+          if ev == "push" and r.get("reusar") and etapa in ("tudo", "produzir"):   # refaz só algumas tomadas de uma rodada anterior
+              print(f"reusar={r['reusar']}\nmatrix=" + json.dumps([{"slot": a, "i": b} for a, b in r.get("tomadas", [])]))
           PY
       - uses: actions/cache@v4
         if: steps.c.outputs.etapa == 'tudo' || steps.c.outputs.etapa == 'produzir'
@@ -49,7 +52,7 @@ jobs:
           key: kokoro-cpu-longo-v1
       - name: roteiro, voz e plano
         id: p
-        if: steps.c.outputs.etapa == 'tudo' || steps.c.outputs.etapa == 'produzir'
+        if: (steps.c.outputs.etapa == 'tudo' || steps.c.outputs.etapa == 'produzir') && steps.c.outputs.reusar == ''
         env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
         run: |
           printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env
@@ -89,7 +92,7 @@ jobs:
           which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
           ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
-        with: {name: work, path: cena3d/work}
+        with: {name: work, path: cena3d/work, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
       - name: tomada
         run: |
           python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }} || python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }}
@@ -115,8 +118,11 @@ jobs:
           which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
           ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
-        with: {name: work, path: cena3d/work}
+        with: {name: work, path: cena3d/work, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
+        with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.prep.outputs.reusar != '' }}
         with: {pattern: "clip-*", path: cena3d/work, merge-multiple: true}
       - name: monta e confere
         env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
