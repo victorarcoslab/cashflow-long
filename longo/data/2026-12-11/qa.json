@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "problems": [],
+ "duration": 736.8,
+ "verdict": {
+  "approve": true,
+  "confidence": 1.0,
+  "defects": [],
+  "defeitos_validos": []
+ },
+ "motor": "traco"
+}
