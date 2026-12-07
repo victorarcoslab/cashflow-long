@@ -86,7 +86,7 @@ jobs:
               "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
           fi
           mkdir -p out/voz
-          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/palito_voz.json
       - uses: actions/upload-artifact@v4
         with: {name: voz, path: out, retention-days: 3}
 
@@ -135,7 +135,7 @@ jobs:
       - name: narração
         run: |
           mkdir -p out/voz
-          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/palito_voz.json
       - name: monta
         run: |
           read SHOTS NOME < <(python3 -c "import json;m=json.load(open('cena3d/fila.json'))['montar'];print(m['shots'],m['nome'])")
@@ -146,13 +146,13 @@ jobs:
             ffmpeg -y -v error -i out/$s/$f -q:v 2 entrega/$NOME-$s.jpg
           done
           ls -la entrega
-      - name: entrega no ramo cena3d-out
+      - name: entrega no ramo palito3d-out
         run: |
           cd entrega
-          git init -q -b cena3d-out
+          git init -q -b palito3d-out
           git config user.name "cena3d"; git config user.email "cena3d@users.noreply.github.com"
           git add -A && git commit -q -m "amostra ${{ github.run_id }}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cena3d-out
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" palito3d-out
 
   kaggle:
     needs: plan
