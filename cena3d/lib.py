@@ -279,3 +279,44 @@ def render_frames(outdir, frames=None, update=None, scale=100):
         s.render.filepath = p
         bpy.ops.render.render(write_still=True)
         print(f"frame {f} done, {time.time()-t0:.0f}s total", flush=True)
+
+
+# ------------------------------------------------------------------ paletas e estúdio (variação dentro do estilo)
+PALETAS = [
+    dict(nome="ouro",   accent=(1.0, 0.62, 0.16), cool=(0.45, 0.65, 1.0), wall=(0.016, 0.02, 0.03),  key=(0.85, 0.92, 1.0)),
+    dict(nome="menta",  accent=(0.25, 0.95, 0.62), cool=(0.55, 0.6, 1.0),  wall=(0.014, 0.022, 0.024), key=(0.9, 0.95, 1.0)),
+    dict(nome="coral",  accent=(1.0, 0.36, 0.26), cool=(0.4, 0.7, 0.95),  wall=(0.024, 0.017, 0.02),  key=(1.0, 0.92, 0.86)),
+    dict(nome="ciano",  accent=(0.2, 0.8, 1.0),   cool=(0.75, 0.6, 1.0),  wall=(0.012, 0.018, 0.03),  key=(0.9, 0.93, 1.0)),
+    dict(nome="ambar",  accent=(1.0, 0.78, 0.3),  cool=(0.5, 0.75, 0.9),  wall=(0.026, 0.02, 0.014),  key=(1.0, 0.9, 0.78)),
+]
+
+def paleta(spec):
+    return PALETAS[int(spec.get("seed", 0)) % len(PALETAS)]
+
+def studio(pal, wall_y=2.4, grid=True, gap=0.26, floor_rough=0.12):
+    """dark glossy floor + lit back wall with a faint grid + key/rim lights. Never pure black."""
+    s = bpy.context.scene
+    s.world.node_tree.nodes["Background"].inputs[0].default_value = (0.006, 0.008, 0.014, 1)
+    fm = mat("floor", (0.012, 0.013, 0.016), rough=floor_rough); add_noise_rough(fm, 9, floor_rough * 0.6, floor_rough * 1.8)
+    plane("floor", 10, 10, (0, 1, 0), material=fm)
+    plane("wall", 10, 5, (0, wall_y, 2.5), (math.pi / 2, 0, 0), mat("wall", pal["wall"], rough=0.95))
+    if grid:
+        gm = emit_mat("grid", pal["cool"], 0.10)
+        for k in range(0, 12): box(f"gl{k}", (6.0, 0.002, 0.0025), (0, wall_y - 0.01, k * gap), gm)
+        for k in range(-11, 12): box(f"gv{k}", (0.0025, 0.002, 3.2), (k * gap, wall_y - 0.01, 1.6), gm)
+    light("top", 'AREA', (0, -0.6, 2.6), 90, pal["key"], 1.6, target=(0, 0, 0.4))
+    light("rim", 'AREA', (-1.3, 1.0, 1.2), 120, pal["cool"], 0.7, target=(0, 0, 0.5))
+    light("rim2", 'AREA', (1.4, 0.9, 0.5), 60, pal["cool"], 0.5, target=(0, 0, 0.4))
+    light("wash", 'SPOT', (0, 0.4, 0.05), 5, tuple(c * 0.8 for c in pal["cool"]), 0.3, target=(0, wall_y, 1.2), spot=math.radians(110), blend=1.0)
+
+def fit_width(ob, maxw):
+    """scale a text object down so it is at most maxw wide"""
+    bpy.context.view_layer.update()
+    w = ob.dimensions.x
+    if w > maxw and w > 0:
+        k = maxw / w; ob.scale = (ob.scale.x * k, ob.scale.y * k, ob.scale.z * k)
+    return ob
+
+def money(v, fmt="${:,}"):
+    try: return fmt.format(int(round(v)))
+    except Exception: return str(v)
