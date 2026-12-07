@@ -1,27 +1,44 @@
 name: cena3d
 # Fazenda de render 3D (Blender sem tela, Cycles em CPU). Cada tomada é dividida em pedaços que rodam em paralelo.
-# Só amostras por enquanto: não publica nada.
+# O que renderizar vem de cena3d/fila.json. Só amostras por enquanto: não publica nada.
 on:
   workflow_dispatch:
-    inputs:
-      shots: {description: "tomadas separadas por espaço", default: "stacks bars"}
   push:
     branches: ["claude/**"]
     paths: ["cena3d/**", ".github/workflows/cena3d.yml"]
 
 permissions: {contents: read}
-concurrency: {group: "cena3d-${{ github.ref }}", cancel-in-progress: true}
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shots: ${{ steps.p.outputs.shots }}
+      chunks: ${{ steps.p.outputs.chunks }}
+      voz: ${{ steps.p.outputs.voz }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          f = json.load(open("cena3d/fila.json"))
+          print("shots=" + json.dumps(f["shots"]))
+          print("chunks=" + json.dumps(list(range(f["chunks"]))))
+          print("voz=" + ("1" if f.get("voz") else "0"))
+          PY
+
   render:
+    needs: plan
+    if: ${{ needs.plan.outputs.shots != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shot: [stacks, bars, news]
-        chunk: [0, 1, 2, 3, 4, 5]
-    env: {PYTHONUNBUFFERED: "1", CHUNKS: "6", FRAMES: "150"}
+        shot: ${{ fromJSON(needs.plan.outputs.shots) }}
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    env: {PYTHONUNBUFFERED: "1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,16 +46,42 @@ jobs:
       - name: dependências
         run: |
           pip install -q -r cena3d/requirements.txt
-          sudo apt-get install -y -q fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
+          sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
       - name: render
         run: |
-          [ -f cena3d/shot_${{ matrix.shot }}.py ] || { echo "tomada ainda não existe"; exit 0; }
-          per=$(( FRAMES / CHUNKS ))
-          a=$(( ${{ matrix.chunk }} * per + 1 )); b=$(( a + per - 1 ))
+          read FRAMES CHUNKS < <(python3 -c "import json;f=json.load(open('cena3d/fila.json'));print(f['frames'],f['chunks'])")
+          a=$(( ${{ matrix.chunk }} * FRAMES / CHUNKS + 1 )); b=$(( (${{ matrix.chunk }} + 1) * FRAMES / CHUNKS ))
           python cena3d/render.py ${{ matrix.shot }} out/${{ matrix.shot }} $a-$b 2>&1 | grep -vE "^\s*$|Fra:|Saved|Time:"
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.shot }}-${{ matrix.chunk }}
           path: out
-          if-no-files-found: ignore
           retention-days: 3
+
+  voz:
+    needs: plan
+    if: ${{ needs.plan.outputs.voz == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: {HF_HUB_DISABLE_XET: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-longo-v1
+      - name: kokoro
+        run: |
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+          mkdir -p out/voz
+          /opt/kokoro/bin/python longo/kokoro_tts.py cena3d/amostra_voz.json
+      - uses: actions/upload-artifact@v4
+        with: {name: voz, path: out, retention-days: 3}

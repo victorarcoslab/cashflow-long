@@ -1,0 +1,6 @@
+{"voice": "am_michael", "out_wav": "out/voz/voz.wav", "out_json": "out/voz/voz.json",
+ "segments": [
+  {"text": "Maya earns forty-two hundred dollars a month. After rent and the car, she saves sixty.", "speed": 1.0, "pause_after": 0.3},
+  {"text": "But sixty a month, invested for thirty years, grows to seventy-three thousand dollars.", "speed": 1.0, "pause_after": 0.3},
+  {"text": "The amount was never the secret. Starting was.", "speed": 1.0, "pause_after": 0.3}
+ ]}
