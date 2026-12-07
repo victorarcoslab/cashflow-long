@@ -146,7 +146,7 @@ def tomada(day, slot, i):
     def render(spec):
         shutil.rmtree(fr, ignore_errors=True)
         jsave("/tmp/spec.json", spec)
-        env = dict(os.environ, SCALE=os.environ.get("SCALE", "75"), SAMPLES=os.environ.get("SAMPLES", "12"))
+        env = dict(os.environ, SCALE=os.environ.get("SCALE", "75"), SAMPLES=os.environ.get("SAMPLES", "6"))
         r = subprocess.run([sys.executable, str(HERE / "render.py"), spec["type"], str(fr), f"1-{spec['frames']}", "/tmp/spec.json"],
                            env=env, capture_output=True, text=True)
         n = len(list(fr.glob("*.png")))
