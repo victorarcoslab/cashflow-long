@@ -40,6 +40,11 @@ jobs:
           day = r.get("day") or (datetime.datetime.utcnow() + datetime.timedelta(days=1)).strftime("%Y-%m-%d")
           etapa = r.get("etapa", "tudo")
           if ev == "schedule" and not cfg.get("ativo"): etapa = "nada"
+          if ev == "schedule":                               # cron atrasado: se o dia já foi feito (rodada manual), não refaz
+              import subprocess
+              subprocess.run(["git", "fetch", "-q", "origin", "main"])
+              o = subprocess.run(["git", "show", f"origin/main:cena3d/data/shorts/{day}.json"], capture_output=True, text=True)
+              if o.returncode == 0 and len(json.loads(o.stdout).get("videos", [])) >= 3: etapa = "nada"
           print(f"day={day}\nslots={r.get('slots', '1,2,3')}\netapa={etapa}")
           if ev == "push" and r.get("reusar") and etapa in ("tudo", "produzir"):   # refaz só algumas tomadas de uma rodada anterior
               print(f"reusar2={r.get('reusar2', '')}")
