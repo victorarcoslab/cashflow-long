@@ -75,6 +75,7 @@ def gerar_roteiro(day, slot, evitar):
                                     "display": (re.findall(r"\$[\d,]+", b["say"]) or [CFG.get("gancho_display", "$0")])[0],
                                     "callouts": [{"label": " ".join(b["say"].split()[:3]), "sub": " ".join(b["say"].split()[3:8])},
                                                  {"label": " ".join(b["say"].split()[-3:]), "sub": ""}]}, b["say"])
+                if CFG.get("sem_dinheiro") and sp.get("fmt") == "${:,}": sp["fmt"] = "{:,}"     # canal que não fala de dinheiro: número puro
                 b["shot"] = sp; prev = sp["type"]
             beats[-1]["shot"] = beats[-1]["shot"] if beats[-1]["shot"]["type"] == "quote" else C.quote_from_text(beats[-1]["say"])
             nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"]["type"] for b in beats})
