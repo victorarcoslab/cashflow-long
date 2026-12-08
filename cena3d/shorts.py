@@ -53,7 +53,7 @@ def gerar_roteiro(day, slot, evitar):
     user = (f"Date {day}, Short number {slot} of the day.\nStory angle for this one: {ang}\n\n"
             "Topics ALREADY USED on the channel (do not repeat any of them or anything similar):\n- " + "\n- ".join(evitar[-220:]))
     last = None; melhor = None
-    for attempt in range(6):
+    for attempt in range(10 if CFG.get("auditor") else 6):
         try:
             r = llm.ask_json(prompt_sistema(), user, temperature=0.95)
             beats = [b for b in r.get("beats", []) if isinstance(b, dict) and str(b.get("say", "")).strip()]
@@ -84,7 +84,8 @@ def gerar_roteiro(day, slot, evitar):
             if err:
                 last = f"math errors {err[:3]}"
                 user += (f"\n\nYour previous answer was rejected by the auditor: {err[:4]}. Write a different one that the auditor cannot fault" +
-                         ("." if CFG.get("auditor") else ": numbers that are simple sums, multiplications and differences, all exactly right."))
+                         (": either the same subject with exactly these points corrected and every doubtful detail left out, or a simpler, better documented subject. "
+                          "Fewer facts, all certain, is better than many." if CFG.get("auditor") else ": numbers that are simple sums, multiplications and differences, all exactly right."))
                 log("roteiro rejeitado:", last); continue
             if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))   # o melhor até aqui, se nenhum passar em tudo
             said = set(); nd = []
@@ -192,7 +193,9 @@ def preparar(day, slots):
     matrix = []
     for slot in slots:
         d = WORK / day / f"slot-{slot}"; d.mkdir(parents=True, exist_ok=True)
-        rot = jload(d / "roteiro.json") or gerar_roteiro(day, slot, evitar)
+        try: rot = jload(d / "roteiro.json") or gerar_roteiro(day, slot, evitar)
+        except RuntimeError as e:                          # sem roteiro aprovado: este slot fica de fora, os outros seguem
+            log(f"slot {slot} sem roteiro aprovado, fica de fora:", str(e)[:300]); shutil.rmtree(d, ignore_errors=True); continue
         jsave(d / "roteiro.json", rot); evitar.append(rot.get("title", "")); evitar.append(rot.get("topic", ""))
         voz = narrar(rot, d)
         plano = planejar(day, slot, rot, voz, d)
