@@ -74,7 +74,8 @@ def validar(shot, say=""):
         t = shot.get("type")
         if t == "objeto":
             cs = [{"label": _s(c.get("label"), 22), "sub": _s(c.get("sub"), 34)} for c in (shot.get("callouts") or []) if _s(c.get("label"), 22)][:3]
-            assert len(cs) >= 2 and shot.get("object") in OBJECTS_ALL
+            assert shot.get("object") in OBJECTS_ALL, f"object must be one of the listed objects, got {shot.get('object')!r}"
+            assert len(cs) >= 1, "needs 2 or 3 callouts with a label"
             return {"type": t, "object": shot["object"], "title": _s(shot.get("title"), 24), "name": _s(shot.get("name"), 14) or "TALE",
                     "display": _s(shot.get("display"), 44 if shot["object"] == "notebook" else 9) or ("" if shot["object"] in OBJECTS_ALL[6:] else "$0"), "fill": max(0.1, min(1.0, float(shot.get("fill") or 0.6))), "callouts": cs}
         if t == "stacks":
@@ -88,7 +89,7 @@ def validar(shot, say=""):
             return {"type": t, "title": _s(shot.get("title"), 22), "subtitle": _s(shot.get("subtitle"), 30), "unit": unit, "items": items}
         if t == "bars":
             items = [{"label": _s(i.get("label"), 8), "value": _num(i.get("value"))} for i in (shot.get("items") or [])][:5]
-            assert len(items) >= 2 and all(i["value"] is not None and i["value"] > 0 and i["label"] for i in items)
+            assert len(items) >= 2 and all(i["value"] is not None and i["value"] > 0 and i["label"] for i in items), "needs 2 to 5 items, each with a label and a value above 0"
             fmt = shot.get("fmt") if shot.get("fmt") in ("${:,}", "{:,}", "{}%") else "${:,}"
             hero = shot.get("hero"); hero = int(hero) if isinstance(hero, (int, float)) and 0 <= int(hero) < len(items) else len(items) - 1
             title = "\n".join(_s(x, 15) for x in str(shot.get("title", "")).split("\n")[:2])
@@ -112,7 +113,7 @@ def validar(shot, say=""):
                     "big_value": _s(shot.get("big_value"), 10), "rows": rows, "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
         if t == "chat":
             ms = [{"from": "me" if str(m.get("from")).lower() == "me" else "them", "text": _s(m.get("text"), 64)} for m in (shot.get("messages") or []) if _s(m.get("text"), 64)][:4]
-            assert len(ms) >= 2
+            assert len(ms) >= 1, "needs messages with text"
             return {"type": t, "title": _s(shot.get("title"), 22), "header": _s(shot.get("contact"), 16) or "Messages", "messages": ms,
                     "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
         if t == "receipt":

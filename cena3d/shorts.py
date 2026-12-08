@@ -125,8 +125,8 @@ def preparar(day, slots):
         jsave(d / "roteiro.json", rot); evitar.append(rot.get("title", "")); evitar.append(rot.get("topic", ""))
         voz = narrar(rot, d)
         plano = planejar(day, slot, rot, voz, d)
-        if plano["total"] > 74.5:                 # narração comprida (números longos): acelera a voz para caber em ~72 s
-            CFG["velocidade"] = round(min(1.22, CFG.get("velocidade", 1.0) * plano["total"] / 71.0), 3)
+        if plano["total"] > 74.5 or plano["total"] < 62:   # comprida (números longos) ou curta (voz rápida): regrava para caber em ~70 s
+            CFG["velocidade"] = round(max(0.8, min(1.22, CFG.get("velocidade", 1.0) * plano["total"] / (71.0 if plano["total"] > 74.5 else 67.0))), 3)
             log(f"slot {slot}: {plano['total']} s, regravando com velocidade {CFG['velocidade']}")
             voz = narrar(rot, d); plano = planejar(day, slot, rot, voz, d); CFG["velocidade"] = jload(HERE / "shorts.json")["velocidade"]
         log(f"slot {slot}: '{rot.get('title')}' {rot['words']} palavras, {plano['total']} s, {len(plano['shots'])} tomadas:",
