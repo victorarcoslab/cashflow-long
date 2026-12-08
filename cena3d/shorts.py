@@ -83,8 +83,8 @@ def gerar_roteiro(day, slot, evitar):
             err = auditar(beats)
             if err:
                 last = f"math errors {err[:3]}"
-                user += (f"\n\nYour previous answer was rejected by the arithmetic auditor: {err[:4]}. Write a different story whose numbers are simple "
-                         "sums, multiplications and differences that are all exactly right.")
+                user += (f"\n\nYour previous answer was rejected by the auditor: {err[:4]}. Write a different one that the auditor cannot fault" +
+                         ("." if CFG.get("auditor") else ": numbers that are simple sums, multiplications and differences, all exactly right."))
                 log("roteiro rejeitado:", last); continue
             if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))
             if nq > 3 or nt < 5:
@@ -101,16 +101,16 @@ def gerar_roteiro(day, slot, evitar):
 
 def auditar(beats):
     """segunda leitura só das contas (Gemini, temperatura 0): devolve a lista de erros, ou [] se está tudo certo ou se o auditor falhou"""
-    if not any(re.search(r"\d", b["say"]) for b in beats): return []
+    if not CFG.get("auditor") and not any(re.search(r"\d", b["say"]) for b in beats): return []
     import llm
     try:
-        r = llm.ask_json("You are a strict arithmetic auditor for a short educational video script. Recompute every number the narration states or implies: "
+        r = llm.ask_json(CFG.get("auditor") or "You are a strict arithmetic auditor for a short educational video script. Recompute every number the narration states or implies: "
                          "sums, differences, products, percentages, yearly and multi-year totals. For any loan or card payoff with interest, simulate it month by "
                          "month (balance = balance * (1 + rate/12) - payment) and compare the months and total paid with what the script says. A claim is wrong if it "
                          "is off by more than 3 percent. Rounded figures introduced with about, nearly, over or almost are fine when the rounding is fair.",
                          "Narration, one beat per line:\n" + "\n".join(b["say"] for b in beats) +
                          "\n\nAnswer with ONLY this JSON: {\"checks\":[\"claim = your result\", ...],\"ok\":true or false,\"errors\":[\"what is wrong and the right value\", ...]}", temperature=0)
-        return [] if r.get("ok") else [str(e)[:200] for e in (r.get("errors") or ["unspecified math error"])]
+        return [] if r.get("ok") else [str(e)[:200] for e in (r.get("errors") or ["unspecified error"])]
     except Exception as e:
         log("auditor falhou:", e); return []
 
