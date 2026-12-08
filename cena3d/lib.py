@@ -318,5 +318,12 @@ def fit_width(ob, maxw):
     return ob
 
 def money(v, fmt="${:,}"):
-    try: return fmt.format(int(round(v)))
+    """number as text; from a million up it is shortened ($6.05B, 4.2M) so it never runs off the frame"""
+    try:
+        a = abs(float(v))
+        for lim, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+            if a >= lim:
+                t = f"{float(v) / lim:.2f}".rstrip("0").rstrip(".") + suf
+                return ("$" + t) if fmt.startswith("$") else (t + "%" if fmt.endswith("%") else t)
+        return fmt.format(int(round(v)))
     except Exception: return str(v)

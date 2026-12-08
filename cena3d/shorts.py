@@ -28,7 +28,7 @@ def prompt_sistema():
     return (CFG["estilo"] + "\n\nYou write ONE vertical Short of 62 to 74 seconds as a list of beats. Each beat has the narration "
             "(`say`) and the 3D shot that is on screen while it is spoken (`shot`).\n" + C.guia(CFG) + """
 RULES
-- 13 to 15 beats. 150 to 170 words of narration in total (amounts like $15,000 take long to say). Each beat: 8 to 14 words, one idea.
+- 13 to 15 beats. 150 to 170 words of narration in total (amounts like $15,000 take long to say). Write every number as digits (4,200 or $4.2 million), never in words. Each beat: 8 to 14 words, one idea.
 """ + CFG.get("regra_gancho", """- Beat 1 is the hook: 9 words or fewer, a concrete surprising fact or question about the character's money, and its
   shot is "objeto", "phone", "stacks" or "news" (never "quote").
 - One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).""") + """
@@ -86,7 +86,15 @@ def gerar_roteiro(day, slot, evitar):
                 user += (f"\n\nYour previous answer was rejected by the auditor: {err[:4]}. Write a different one that the auditor cannot fault" +
                          ("." if CFG.get("auditor") else ": numbers that are simple sums, multiplications and differences, all exactly right."))
                 log("roteiro rejeitado:", last); continue
-            if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))
+            if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))   # o melhor até aqui, se nenhum passar em tudo
+            said = set(); nd = []
+            for b in beats:
+                said |= C.falados(b["say"]); nd += [f"{b['shot'].get('title', '')}: {v:g}" for v in C.nao_ditos(b["shot"], said)]
+            if nd and nq <= 3 and nt >= 5:
+                last = f"chart numbers not in the narration {nd[:5]}"
+                user += (f"\n\nYour previous answer was rejected: these chart values are never said in the narration up to that beat: {nd[:6]}. A chart may only show numbers "
+                         "the narration says (as digits) in that beat or earlier; never invent data points to fill a chart. Use fewer bars or another shot type.")
+                log("roteiro rejeitado:", last); continue
             if nq > 3 or nt < 5:
                 last = f"{nq} quote beats and {nt} shot types"
                 user += (f"\n\nYour previous answer was rejected: it ended with {nq} 'quote' beats and only {nt} shot types. Invalid shots were replaced by quotes: "
@@ -275,10 +283,7 @@ def conferir(mp4, plano, rot, d):
         m = cv2.imread(str(j)).mean()
         if m < 9: prob.append(f"tomada {s['i']} escura demais ({m:.0f})")
     said = set()
-    for b in rot["beats"]:
-        for m in re.findall(r"\d[\d,]*\.?\d*", b["say"]):
-            try: said.add(float(m.replace(",", "")))
-            except ValueError: pass
+    for b in rot["beats"]: said |= C.falados(b["say"])
     fora = sorted({n for s in plano["shots"] if s["spec"]["type"] in ("stacks", "bars") for n in C.numeros({k: v for k, v in s["spec"].items() if k == "items"}) if n not in said})
     aviso = [f"números na tela que a narração não diz: {fora}"] if fora else []
     txt = " ".join(b["say"] for b in rot["beats"]).lower()

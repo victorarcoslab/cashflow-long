@@ -68,7 +68,7 @@ def build(spec):
     q = frames / 150.0
     start, dur, stag = 10 * q, 20 * q, 16 * q
     def fmt(v):
-        return spec.get("fmt", "${:,}").format(int(round(v)))
+        return L.money(v, spec.get("fmt", "${:,}"))
     def update(f):
         for i, it in enumerate(items):
             f0 = start + i * stag + (8 * q if i == hero else 0)
