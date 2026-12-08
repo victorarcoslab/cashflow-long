@@ -103,7 +103,7 @@ def validar(shot, say=""):
             assert len(items) >= 2 and all(i["value"] is not None and i["value"] > 0 and i["label"] for i in items), "needs 2 to 5 items, each with a label and a value above 0"
             fmt = shot.get("fmt") if shot.get("fmt") in ("${:,}", "{:,}", "{}%") else "${:,}"
             hero = shot.get("hero"); hero = int(hero) if isinstance(hero, (int, float)) and 0 <= int(hero) < len(items) else len(items) - 1
-            title = "\n".join(_s(x, 15) for x in str(shot.get("title", "")).split("\n")[:2])
+            title = "\n".join(_s(x, 15) for x in str(shot.get("title", "")).replace("\\n", "\n").split("\n")[:2])
             return {"type": t, "title": title.upper(), "subtitle": _s(shot.get("subtitle"), 30), "fmt": fmt, "items": items, "hero": hero}
         if t == "line":
             pts = [_num(v) for v in (shot.get("points") or [])][:8]
@@ -180,3 +180,22 @@ def numeros(spec):
                 except ValueError: pass
     walk(spec)
     return out
+
+
+MULT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9, "trillion": 1e12}
+
+def falados(text):
+    """numbers the narration says, also expanded (4.2 million -> 4200000)"""
+    out = set()
+    for m in re.finditer(r"(\d[\d,]*\.?\d*)\s*(thousand|million|billion|trillion|bn|k|m|b)?\b", str(text), re.I):
+        try: v = float(m.group(1).replace(",", "").rstrip("."))
+        except ValueError: continue
+        out.add(v)
+        if m.group(2): out.add(v * MULT[m.group(2).lower()])
+    return out
+
+def nao_ditos(spec, said):
+    """chart values (bars, stacks; last point of a line) that the narration has not said"""
+    t = spec.get("type")
+    vals = [i.get("value", i.get("amount")) for i in spec.get("items", [])] if t in ("bars", "stacks") else ([spec["points"][-1]] if t == "line" else [])
+    return [v for v in vals if v is not None and not any(abs(v - x) <= 0.011 * max(abs(x), 1e-9) for x in said)]
