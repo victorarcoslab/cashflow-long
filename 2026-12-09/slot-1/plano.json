@@ -1,0 +1,355 @@
+{
+ "day": "2026-12-09",
+ "slot": 1,
+ "fps": 24,
+ "total": 68.716,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 5.692,
+   "spec": {
+    "type": "phone",
+    "title": "Banking Alert",
+    "header": "Leo's Account",
+    "big_label": "Balance",
+    "big_value": "$1,420",
+    "rows": [
+     {
+      "label": "Lunch Order",
+      "value": "-$27.00"
+     }
+    ],
+    "banner": "Spending Alert",
+    "banner_sub": "Food delivery is up 12%",
+    "frames": 137,
+    "seed": 0
+   }
+  },
+  {
+   "i": 1,
+   "start": 5.692,
+   "end": 9.587,
+   "spec": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Leo's Math",
+    "name": "Leo",
+    "display": "5.0",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Work Days",
+      "sub": "Monday to Friday"
+     },
+     {
+      "label": "Role",
+      "sub": "Graphic Designer"
+     }
+    ],
+    "frames": 93,
+    "seed": 1
+   }
+  },
+  {
+   "i": 2,
+   "start": 9.587,
+   "end": 13.858,
+   "spec": {
+    "type": "receipt",
+    "store": "Green Deli",
+    "items": [
+     {
+      "label": "Cobb Salad",
+      "value": "$12.00"
+     },
+     {
+      "label": "Extra Protein",
+      "value": "$3.00"
+     }
+    ],
+    "total_label": "SUBTOTAL",
+    "total_value": "$15.00",
+    "frames": 103,
+    "seed": 0
+   }
+  },
+  {
+   "i": 3,
+   "start": 13.858,
+   "end": 18.734,
+   "spec": {
+    "type": "stacks",
+    "title": "Added Fees",
+    "subtitle": "Before the food arrives",
+    "unit": 1,
+    "items": [
+     {
+      "label": "Delivery",
+      "amount": 3.0
+     },
+     {
+      "label": "Service",
+      "amount": 4.0
+     }
+    ],
+    "frames": 117,
+    "seed": 0
+   }
+  },
+  {
+   "i": 4,
+   "start": 18.734,
+   "end": 22.413,
+   "spec": {
+    "type": "bars",
+    "title": "THE TIP",
+    "subtitle": "Standard 20% driver tip",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Salad",
+      "value": 15.0
+     },
+     {
+      "label": "Fees",
+      "value": 7.0
+     },
+     {
+      "label": "Tip",
+      "value": 5.0
+     }
+    ],
+    "hero": 2,
+    "frames": 88,
+    "seed": 0
+   }
+  },
+  {
+   "i": 5,
+   "start": 22.413,
+   "end": 28.537,
+   "spec": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "Actual Daily Cost",
+    "name": "LEO",
+    "display": "$27",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Total Cost",
+      "sub": "Includes all fees"
+     },
+     {
+      "label": "Food Only",
+      "sub": "$15.00"
+     }
+    ],
+    "frames": 147,
+    "seed": 5
+   }
+  },
+  {
+   "i": 6,
+   "start": 28.537,
+   "end": 33.101,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE PRICE OF",
+      "FAST DELIVERY",
+      "IS RISING"
+     ],
+     "circle": "FAST DELIVERY",
+     "sub": "Why we pay for time we do not actually save."
+    },
+    "frames": 110,
+    "seed": 0
+   }
+  },
+  {
+   "i": 7,
+   "start": 33.101,
+   "end": 36.964,
+   "spec": {
+    "type": "line",
+    "title": "Weekly Spend",
+    "subtitle": "Accumulated daily costs",
+    "fmt": "${:,}",
+    "points": [
+     27.0,
+     54.0,
+     81.0,
+     108.0,
+     135.0
+    ],
+    "x_labels": [
+     "Mon",
+     "Fri"
+    ],
+    "frames": 93,
+    "seed": 0
+   }
+  },
+  {
+   "i": 8,
+   "start": 36.964,
+   "end": 41.262,
+   "spec": {
+    "type": "phone",
+    "title": "Order History",
+    "header": "FoodApp",
+    "big_label": "This Week",
+    "big_value": "$135",
+    "rows": [
+     {
+      "label": "Food Cost",
+      "value": "$75"
+     },
+     {
+      "label": "Total Fees",
+      "value": "$60"
+     }
+    ],
+    "banner": "Weekly Summary",
+    "banner_sub": "You spent $60 on fees.",
+    "frames": 103,
+    "seed": 0
+   }
+  },
+  {
+   "i": 9,
+   "start": 41.262,
+   "end": 45.957,
+   "spec": {
+    "type": "stacks",
+    "title": "Monthly Fees",
+    "subtitle": "Non-food spending",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Week 1",
+      "amount": 60.0
+     },
+     {
+      "label": "Full",
+      "amount": 240.0
+     }
+    ],
+    "frames": 113,
+    "seed": 0
+   }
+  },
+  {
+   "i": 10,
+   "start": 45.957,
+   "end": 49.511,
+   "spec": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "The Fee Jar",
+    "name": "Leo",
+    "display": "$0",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Monthly Fees",
+      "sub": "$240.00"
+     },
+     {
+      "label": "Comparison",
+      "sub": "Car Insurance: $180"
+     }
+    ],
+    "frames": 85,
+    "seed": 10
+   }
+  },
+  {
+   "i": 11,
+   "start": 49.511,
+   "end": 55.333,
+   "spec": {
+    "type": "bars",
+    "title": "ANNUAL FEES",
+    "subtitle": "48 weeks of deliveries",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Week",
+      "value": 60.0
+     },
+     {
+      "label": "Month",
+      "value": 240.0
+     },
+     {
+      "label": "Year",
+      "value": 2880.0
+     }
+    ],
+    "hero": 2,
+    "frames": 140,
+    "seed": 0
+   }
+  },
+  {
+   "i": 12,
+   "start": 55.333,
+   "end": 60.218,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "LEO PAID $3,000",
+     "JUST FOR",
+     "SOMEONE TO WALK"
+    ],
+    "highlight": "WALK",
+    "frames": 117,
+    "seed": 0
+   }
+  },
+  {
+   "i": 13,
+   "start": 60.218,
+   "end": 65.913,
+   "spec": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Yearly Lunch Total",
+    "name": "Leo",
+    "display": "$6,480",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Food Portion",
+      "sub": "$3,600"
+     },
+     {
+      "label": "Convenience",
+      "sub": "$2,880"
+     }
+    ],
+    "frames": 137,
+    "seed": 13
+   }
+  },
+  {
+   "i": 14,
+   "start": 65.913,
+   "end": 68.716,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "SMALL LEAKS",
+     "SINK BIG SHIPS"
+    ],
+    "highlight": "SHIPS",
+    "frames": 67,
+    "seed": 0
+   }
+  }
+ ]
+}

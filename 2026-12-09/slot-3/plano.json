@@ -1,0 +1,322 @@
+{
+ "day": "2026-12-09",
+ "slot": 3,
+ "fps": 24,
+ "total": 65.954,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 3.985,
+   "spec": {
+    "type": "phone",
+    "title": "Account Status",
+    "header": "Credit Card",
+    "big_label": "Current Balance",
+    "big_value": "$4,000",
+    "rows": [
+     {
+      "label": "Last Payment",
+      "value": "-$100"
+     },
+     {
+      "label": "Status",
+      "value": "Past Due"
+     }
+    ],
+    "banner": "Payment Alert",
+    "banner_sub": "No balance progress made.",
+    "frames": 96,
+    "seed": 167
+   }
+  },
+  {
+   "i": 1,
+   "start": 3.985,
+   "end": 9.299,
+   "spec": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Monthly Budget",
+    "name": "Mark",
+    "display": "$100",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Minimum Payment",
+      "sub": "Fixed monthly amount"
+     },
+     {
+      "label": "Frequency",
+      "sub": "Monthly schedule"
+     }
+    ],
+    "frames": 128,
+    "seed": 168
+   }
+  },
+  {
+   "i": 2,
+   "start": 9.299,
+   "end": 14.143,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "But his credit",
+     "card carries a",
+     "very heavy 24%",
+     "interest rate"
+    ],
+    "highlight": "24%",
+    "frames": 116,
+    "seed": 167
+   }
+  },
+  {
+   "i": 3,
+   "start": 14.143,
+   "end": 18.797,
+   "spec": {
+    "type": "bars",
+    "title": "MONTHLY FEE\nBREAKDOWN",
+    "subtitle": "Interest vs Principal",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Applied",
+      "value": 20.0
+     },
+     {
+      "label": "Interest",
+      "value": 80.0
+     }
+    ],
+    "hero": 1,
+    "frames": 112,
+    "seed": 167
+   }
+  },
+  {
+   "i": 4,
+   "start": 18.797,
+   "end": 24.111,
+   "spec": {
+    "type": "line",
+    "title": "Balance Progress",
+    "subtitle": "$20 Reduction Per Month",
+    "fmt": "${:,}",
+    "points": [
+     4000.0,
+     3980.0,
+     3960.0,
+     3940.0,
+     3920.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 5"
+    ],
+    "frames": 128,
+    "seed": 167
+   }
+  },
+  {
+   "i": 5,
+   "start": 24.111,
+   "end": 28.334,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE 16-YEAR",
+      "DEBT TRAP",
+      "REVEALED"
+     ],
+     "circle": "16-YEAR",
+     "sub": "Why minimum payments keep borrowers trapped for decades."
+    },
+    "frames": 101,
+    "seed": 167
+   }
+  },
+  {
+   "i": 6,
+   "start": 28.334,
+   "end": 33.113,
+   "spec": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Income vs Waste",
+    "name": "Mark",
+    "display": "$3,200",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Original Debt",
+      "sub": "$4,000 purchase"
+     },
+     {
+      "label": "Total Cost",
+      "sub": "$15,360 over 16 years"
+     }
+    ],
+    "frames": 115,
+    "seed": 173
+   }
+  },
+  {
+   "i": 7,
+   "start": 33.113,
+   "end": 36.948,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "THE ONE",
+     "ESCAPE",
+     "PLAN"
+    ],
+    "highlight": "ESCAPE",
+    "frames": 92,
+    "seed": 167
+   }
+  },
+  {
+   "i": 8,
+   "start": 36.948,
+   "end": 42.135,
+   "spec": {
+    "type": "stacks",
+    "title": "New Payment",
+    "subtitle": "Attacking the Principal",
+    "unit": 2,
+    "items": [
+     {
+      "label": "Min",
+      "amount": 100.0
+     },
+     {
+      "label": "Extra",
+      "amount": 100.0
+     }
+    ],
+    "frames": 124,
+    "seed": 167
+   }
+  },
+  {
+   "i": 9,
+   "start": 42.135,
+   "end": 48.187,
+   "spec": {
+    "type": "bars",
+    "title": "NEW MONTHLY\nIMPACT",
+    "subtitle": "Shifting the Leverage",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Debt Cut",
+      "value": 120.0
+     },
+     {
+      "label": "Interest",
+      "value": 80.0
+     }
+    ],
+    "hero": 0,
+    "frames": 145,
+    "seed": 167
+   }
+  },
+  {
+   "i": 10,
+   "start": 48.187,
+   "end": 52.396,
+   "spec": {
+    "type": "line",
+    "title": "New Trajectory",
+    "subtitle": "$120 Reduction Per Month",
+    "fmt": "${:,}",
+    "points": [
+     4000.0,
+     3880.0,
+     3760.0,
+     3640.0,
+     3520.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 5"
+    ],
+    "frames": 101,
+    "seed": 167
+   }
+  },
+  {
+   "i": 11,
+   "start": 52.396,
+   "end": 56.582,
+   "spec": {
+    "type": "phone",
+    "title": "Freedom Goal",
+    "header": "Credit Card",
+    "big_label": "Balance Forecast",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Time Saved",
+      "value": "13 Years"
+     },
+     {
+      "label": "Total Savings",
+      "value": "+$12,000"
+     }
+    ],
+    "banner": "Goal Achieved",
+    "banner_sub": "Interest trap eliminated.",
+    "frames": 100,
+    "seed": 167
+   }
+  },
+  {
+   "i": 12,
+   "start": 56.582,
+   "end": 61.631,
+   "spec": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "Wealth Recovery",
+    "name": "Mark's Fund",
+    "display": "$0",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Cash Saved",
+      "sub": "Rescued from interest"
+     },
+     {
+      "label": "Action",
+      "sub": "Paying above minimum"
+     }
+    ],
+    "frames": 121,
+    "seed": 179
+   }
+  },
+  {
+   "i": 13,
+   "start": 61.631,
+   "end": 65.954,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "BE THE",
+     "OWNER OF",
+     "YOUR MATH"
+    ],
+    "highlight": "OWNER",
+    "frames": 104,
+    "seed": 167
+   }
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "topic": "The math of minimum payments vs principal",
+ "title": "Why a $4,000 Credit Card Debt Takes 16 Years to Pay",
+ "character": "Mark, logistics coordinator",
+ "retention_devices": "The peak is the six-times-faster realization in beat 11. Re-hooks at the $80 interest reveal in beat 4 and the $100 extra payment in beat 9.",
+ "beats": [
+  {
+   "say": "Why is Mark’s $4,000 debt stuck after a full year?",
+   "emotion": "curious",
+   "shot": {
+    "type": "phone",
+    "title": "Account Status",
+    "header": "Credit Card",
+    "big_label": "Current Balance",
+    "big_value": "$4,000",
+    "rows": [
+     {
+      "label": "Last Payment",
+      "value": "-$100"
+     },
+     {
+      "label": "Status",
+      "value": "Past Due"
+     }
+    ],
+    "banner": "Payment Alert",
+    "banner_sub": "No balance progress made."
+   }
+  },
+  {
+   "say": "Every single month, he pays his $100 minimum payment like clockwork.",
+   "emotion": "serious",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Monthly Budget",
+    "name": "Mark",
+    "display": "$100",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Minimum Payment",
+      "sub": "Fixed monthly amount"
+     },
+     {
+      "label": "Frequency",
+      "sub": "Monthly schedule"
+     }
+    ]
+   }
+  },
+  {
+   "say": "But his credit card carries a very heavy 24% interest rate.",
+   "emotion": "tense",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "But his credit",
+     "card carries a",
+     "very heavy 24%",
+     "interest rate"
+    ],
+    "highlight": "24%"
+   }
+  },
+  {
+   "say": "This means the bank charges Mark $80 every month for interest.",
+   "emotion": "frustrated",
+   "shot": {
+    "type": "bars",
+    "title": "MONTHLY FEE\nBREAKDOWN",
+    "subtitle": "Interest vs Principal",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Applied",
+      "value": 20.0
+     },
+     {
+      "label": "Interest",
+      "value": 80.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "That leaves only $20 to actually reduce his $4,000 balance.",
+   "emotion": "disappointed",
+   "shot": {
+    "type": "line",
+    "title": "Balance Progress",
+    "subtitle": "$20 Reduction Per Month",
+    "fmt": "${:,}",
+    "points": [
+     4000.0,
+     3980.0,
+     3960.0,
+     3940.0,
+     3920.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 5"
+    ]
+   }
+  },
+  {
+   "say": "At this snail's pace, it will take Mark 16 years to finish.",
+   "emotion": "shocked",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE 16-YEAR",
+      "DEBT TRAP",
+      "REVEALED"
+     ],
+     "circle": "16-YEAR",
+     "sub": "Why minimum payments keep borrowers trapped for decades."
+    }
+   }
+  },
+  {
+   "say": "He realizes he will pay over $15,000 total for that debt.",
+   "emotion": "worried",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Income vs Waste",
+    "name": "Mark",
+    "display": "$3,200",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Original Debt",
+      "sub": "$4,000 purchase"
+     },
+     {
+      "label": "Total Cost",
+      "sub": "$15,360 over 16 years"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Mark decides to break the cycle with one bold, simple move.",
+   "emotion": "determined",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "THE ONE",
+     "ESCAPE",
+     "PLAN"
+    ],
+    "highlight": "ESCAPE"
+   }
+  },
+  {
+   "say": "He adds exactly $100 extra to his monthly credit card payment.",
+   "emotion": "focused",
+   "shot": {
+    "type": "stacks",
+    "title": "New Payment",
+    "subtitle": "Attacking the Principal",
+    "unit": 2,
+    "items": [
+     {
+      "label": "Min",
+      "amount": 100.0
+     },
+     {
+      "label": "Extra",
+      "amount": 100.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Suddenly, $120 hits the principal instead of just a tiny $20.",
+   "emotion": "surprised",
+   "shot": {
+    "type": "bars",
+    "title": "NEW MONTHLY\nIMPACT",
+    "subtitle": "Shifting the Leverage",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Debt Cut",
+      "value": 120.0
+     },
+     {
+      "label": "Interest",
+      "value": 80.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "His progress is now six times faster because of that one change.",
+   "emotion": "excited",
+   "shot": {
+    "type": "line",
+    "title": "New Trajectory",
+    "subtitle": "$120 Reduction Per Month",
+    "fmt": "${:,}",
+    "points": [
+     4000.0,
+     3880.0,
+     3760.0,
+     3640.0,
+     3520.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 5"
+    ]
+   }
+  },
+  {
+   "say": "Mark will be completely debt-free in 3 years instead of 16.",
+   "emotion": "relieved",
+   "shot": {
+    "type": "phone",
+    "title": "Freedom Goal",
+    "header": "Credit Card",
+    "big_label": "Balance Forecast",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Time Saved",
+      "value": "13 Years"
+     },
+     {
+      "label": "Total Savings",
+      "value": "+$12,000"
+     }
+    ],
+    "banner": "Goal Achieved",
+    "banner_sub": "Interest trap eliminated."
+   }
+  },
+  {
+   "say": "He saves $12,000 in future interest by attacking the balance now.",
+   "emotion": "satisfied",
+   "shot": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "Wealth Recovery",
+    "name": "Mark's Fund",
+    "display": "$0",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Cash Saved",
+      "sub": "Rescued from interest"
+     },
+     {
+      "label": "Action",
+      "sub": "Paying above minimum"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Stop paying the bank’s minimum and start paying yours.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "BE THE",
+     "OWNER OF",
+     "YOUR MATH"
+    ],
+    "highlight": "OWNER"
+   }
+  }
+ ],
+ "words": 152,
+ "angulo": "a debt trap explained with its real math, and the one move that breaks it"
+}

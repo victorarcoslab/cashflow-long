@@ -1,0 +1,294 @@
+{
+ "topic": "The financial impact of a car vs. transit lifestyle",
+ "title": "One Choice, Two Paths: The $27,000 Transportation Gap",
+ "character": "Ben and Sam, Graphic Designers",
+ "retention_devices": "The peak is at beat 11 with the $42,000 investment reveal; re-hooks occur at beat 7 (the $600 extra) and beat 9 (the 5-year outcome).",
+ "beats": [
+  {
+   "say": "Ben and Sam both earn exactly $3,500 a month.",
+   "emotion": "neutral",
+   "shot": {
+    "type": "stacks",
+    "title": "Monthly Take-Home",
+    "subtitle": "Identical starting point",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Ben",
+      "amount": 3500.0
+     },
+     {
+      "label": "Sam",
+      "amount": 3500.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "They work the same job and even pay the same rent.",
+   "emotion": "establishing",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Monthly Pay Stub",
+    "name": "Sam",
+    "display": "$3,500",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Rent Deduction",
+      "sub": "$1,200 for apartment"
+     },
+     {
+      "label": "Income Tax",
+      "sub": "Standard payroll tax"
+     }
+    ]
+   }
+  },
+  {
+   "say": "But Ben decided he deserved a brand-new ride for his commute.",
+   "emotion": "tension",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "DRIVE HOME",
+      "NEW LUXURY",
+      "ONLY $550/MO"
+     ],
+     "circle": "NEW LUXURY",
+     "sub": "Zero down payment special offer"
+    }
+   }
+  },
+  {
+   "say": "Between the loan, insurance, and gas, Ben’s car costs $800 monthly.",
+   "emotion": "burden",
+   "shot": {
+    "type": "phone",
+    "title": "Vehicle Expenses",
+    "header": "Spending App",
+    "big_label": "Auto Monthly",
+    "big_value": "$800",
+    "rows": [
+     {
+      "label": "Car Loan",
+      "value": "-$550"
+     },
+     {
+      "label": "Insurance",
+      "value": "-$150"
+     },
+     {
+      "label": "Fuel",
+      "value": "-$100"
+     }
+    ],
+    "banner": "High Spending Alert",
+    "banner_sub": "23% of income on transport"
+   }
+  },
+  {
+   "say": "Sam bought a $100 transit pass and kept his old bicycle.",
+   "emotion": "practical",
+   "shot": {
+    "type": "receipt",
+    "store": "City Transit",
+    "items": [
+     {
+      "label": "Monthly Pass",
+      "value": "$100.00"
+     },
+     {
+      "label": "Bike Chain",
+      "value": "$15.00"
+     },
+     {
+      "label": "Safety Helmet",
+      "value": "$85.00"
+     }
+    ],
+    "total_label": "TOTAL",
+    "total_value": "$200.00"
+   }
+  },
+  {
+   "say": "Including occasional ride-shares, Sam only spends $200 a month on travel.",
+   "emotion": "relief",
+   "shot": {
+    "type": "bars",
+    "title": "MONTHLY TRAVEL\nSPENDING",
+    "subtitle": "Transport cost comparison",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Ben",
+      "value": 800.0
+     },
+     {
+      "label": "Sam",
+      "value": 200.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "That leaves Sam with an extra $600 every month Ben doesn't.",
+   "emotion": "opportunity",
+   "shot": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "The Monthly Margin",
+    "name": "Sam's Savings",
+    "display": "$0",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Extra Cash",
+      "sub": "$600 per month"
+     },
+     {
+      "label": "Total Savings",
+      "sub": "Compounding potential"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Sam doesn't spend it; he puts that $600 into an investment.",
+   "emotion": "discipline",
+   "shot": {
+    "type": "line",
+    "title": "Investment Growth",
+    "subtitle": "S&P 500 average returns",
+    "fmt": "${:,}",
+    "points": [
+     600.0,
+     1200.0,
+     1800.0,
+     2400.0,
+     3000.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 5"
+    ]
+   }
+  },
+  {
+   "say": "Five years later, Ben makes his final payment and owns the car.",
+   "emotion": "achievement",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Car Loan Paid",
+    "name": "Final Balance",
+    "display": "0.00",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Term Length",
+      "sub": "60 monthly payments"
+     },
+     {
+      "label": "Total Paid",
+      "sub": "$33,000 principal"
+     }
+    ]
+   }
+  },
+  {
+   "say": "His car is worth $15,000, but he spent $48,000 on it.",
+   "emotion": "shock",
+   "shot": {
+    "type": "stacks",
+    "title": "The Car Math",
+    "subtitle": "Includes gas & insurance",
+    "unit": 1000,
+    "items": [
+     {
+      "label": "Value",
+      "amount": 15000.0
+     },
+     {
+      "label": "Cost",
+      "amount": 48000.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Meanwhile, Sam’s $600 monthly contributions have grown to $42,000 in cash.",
+   "emotion": "surprise",
+   "shot": {
+    "type": "bars",
+    "title": "LIQUID NET\nWORTH",
+    "subtitle": "After five years",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Ben",
+      "value": 15000.0
+     },
+     {
+      "label": "Sam",
+      "value": 42000.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Sam has a house deposit; Ben has a five-year-old sedan.",
+   "emotion": "contrast",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "HOUSE DEPOSIT",
+     "VS",
+     "USED CAR"
+    ],
+    "highlight": "DEPOSIT"
+   }
+  },
+  {
+   "say": "Same income, but one choice created a $27,000 gap in wealth.",
+   "emotion": "realization",
+   "shot": {
+    "type": "line",
+    "title": "The Wealth Gap",
+    "subtitle": "Difference over 60 months",
+    "fmt": "${:,}",
+    "points": [
+     0.0,
+     5000.0,
+     12000.0,
+     20000.0,
+     27000.0
+    ],
+    "x_labels": [
+     "Year 0",
+     "Year 5"
+    ]
+   }
+  },
+  {
+   "say": "Wealth isn't what you earn; it is the margin you keep.",
+   "emotion": "wisdom",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "WEALTH ISN'T",
+     "WHAT YOU EARN",
+     "IT'S THE MARGIN",
+     "YOU KEEP"
+    ],
+    "highlight": "MARGIN"
+   }
+  }
+ ],
+ "words": 152,
+ "angulo": "two people with the same income who make one different choice, and where each ends up"
+}

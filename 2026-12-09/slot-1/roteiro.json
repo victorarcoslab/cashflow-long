@@ -1,0 +1,312 @@
+{
+ "topic": "The hidden annual cost of delivery fees and tips on work lunches.",
+ "title": "Leo’s $6,480 Salad: The High Cost of Convenience",
+ "character": "Leo, Graphic Designer",
+ "retention_devices": "The peak occurs at beat 12 with the reveal of the $2,880 annual fee total. Re-hooks are placed at beat 4 (introduction of hidden fees) and beat 10 (the monthly comparison).",
+ "beats": [
+  {
+   "say": "Why did Leo's $15 lunch cost him $6,480?",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "phone",
+    "title": "Banking Alert",
+    "header": "Leo's Account",
+    "big_label": "Balance",
+    "big_value": "$1,420",
+    "rows": [
+     {
+      "label": "Lunch Order",
+      "value": "-$27.00"
+     }
+    ],
+    "banner": "Spending Alert",
+    "banner_sub": "Food delivery is up 12%"
+   }
+  },
+  {
+   "say": "Leo is a busy graphic designer who orders lunch every day.",
+   "emotion": "neutral",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Leo's Math",
+    "name": "Leo",
+    "display": "5.0",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Work Days",
+      "sub": "Monday to Friday"
+     },
+     {
+      "label": "Role",
+      "sub": "Graphic Designer"
+     }
+    ]
+   }
+  },
+  {
+   "say": "He usually picks a healthy $15 salad from a local deli.",
+   "emotion": "content",
+   "shot": {
+    "type": "receipt",
+    "store": "Green Deli",
+    "items": [
+     {
+      "label": "Cobb Salad",
+      "value": "$12.00"
+     },
+     {
+      "label": "Extra Protein",
+      "value": "$3.00"
+     }
+    ],
+    "total_label": "SUBTOTAL",
+    "total_value": "$15.00"
+   }
+  },
+  {
+   "say": "But the delivery app adds a $3 fee and $4 service charge.",
+   "emotion": "realization",
+   "shot": {
+    "type": "stacks",
+    "title": "Added Fees",
+    "subtitle": "Before the food arrives",
+    "unit": 1,
+    "items": [
+     {
+      "label": "Delivery",
+      "amount": 3.0
+     },
+     {
+      "label": "Service",
+      "amount": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Then he adds a $5 tip to ensure it arrives hot.",
+   "emotion": "concern",
+   "shot": {
+    "type": "bars",
+    "title": "THE TIP",
+    "subtitle": "Standard 20% driver tip",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Salad",
+      "value": 15.0
+     },
+     {
+      "label": "Fees",
+      "value": 7.0
+     },
+     {
+      "label": "Tip",
+      "value": 5.0
+     }
+    ],
+    "hero": 2
+   }
+  },
+  {
+   "say": "That $15 salad now costs Leo exactly $27 every single day.",
+   "emotion": "surprise",
+   "shot": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "Actual Daily Cost",
+    "name": "LEO",
+    "display": "$27",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Total Cost",
+      "sub": "Includes all fees"
+     },
+     {
+      "label": "Food Only",
+      "sub": "$15.00"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The extra $12 feels like a tiny price for his convenience.",
+   "emotion": "dismissive",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE PRICE OF",
+      "FAST DELIVERY",
+      "IS RISING"
+     ],
+     "circle": "FAST DELIVERY",
+     "sub": "Why we pay for time we do not actually save."
+    }
+   }
+  },
+  {
+   "say": "But Leo hits that \"order\" button five days every single week.",
+   "emotion": "determined",
+   "shot": {
+    "type": "line",
+    "title": "Weekly Spend",
+    "subtitle": "Accumulated daily costs",
+    "fmt": "${:,}",
+    "points": [
+     27.0,
+     54.0,
+     81.0,
+     108.0,
+     135.0
+    ],
+    "x_labels": [
+     "Mon",
+     "Fri"
+    ]
+   }
+  },
+  {
+   "say": "By every Friday, he has spent $60 just on the fees.",
+   "emotion": "worried",
+   "shot": {
+    "type": "phone",
+    "title": "Order History",
+    "header": "FoodApp",
+    "big_label": "This Week",
+    "big_value": "$135",
+    "rows": [
+     {
+      "label": "Food Cost",
+      "value": "$75"
+     },
+     {
+      "label": "Total Fees",
+      "value": "$60"
+     }
+    ],
+    "banner": "Weekly Summary",
+    "banner_sub": "You spent $60 on fees."
+   }
+  },
+  {
+   "say": "In a single month, those fees add up to $240 total.",
+   "emotion": "shock",
+   "shot": {
+    "type": "stacks",
+    "title": "Monthly Fees",
+    "subtitle": "Non-food spending",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Week 1",
+      "amount": 60.0
+     },
+     {
+      "label": "Full",
+      "amount": 240.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "That is actually more than Leo pays for his car insurance.",
+   "emotion": "comparison",
+   "shot": {
+    "type": "objeto",
+    "object": "coin_jar",
+    "title": "The Fee Jar",
+    "name": "Leo",
+    "display": "$0",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Monthly Fees",
+      "sub": "$240.00"
+     },
+     {
+      "label": "Comparison",
+      "sub": "Car Insurance: $180"
+     }
+    ]
+   }
+  },
+  {
+   "say": "After one year, those delivery fees reach a shocking $2,880.",
+   "emotion": "peak",
+   "shot": {
+    "type": "bars",
+    "title": "ANNUAL FEES",
+    "subtitle": "48 weeks of deliveries",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Week",
+      "value": 60.0
+     },
+     {
+      "label": "Month",
+      "value": 240.0
+     },
+     {
+      "label": "Year",
+      "value": 2880.0
+     }
+    ],
+    "hero": 2
+   }
+  },
+  {
+   "say": "Leo realized he paid nearly $3,000 just for someone to walk.",
+   "emotion": "regret",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "LEO PAID $3,000",
+     "JUST FOR",
+     "SOMEONE TO WALK"
+    ],
+    "highlight": "WALK"
+   }
+  },
+  {
+   "say": "When you include the food, his lunches cost him $6,480.",
+   "emotion": "wisdom",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Yearly Lunch Total",
+    "name": "Leo",
+    "display": "$6,480",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Food Portion",
+      "sub": "$3,600"
+     },
+     {
+      "label": "Convenience",
+      "sub": "$2,880"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Small leaks sink big ships.",
+   "emotion": "payoff",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "SMALL LEAKS",
+     "SINK BIG SHIPS"
+    ],
+    "highlight": "SHIPS"
+   }
+  }
+ ],
+ "words": 155,
+ "angulo": "a hidden cost: something small and regular that quietly adds up to a shocking yearly number"
+}
