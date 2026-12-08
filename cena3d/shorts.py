@@ -78,7 +78,7 @@ def gerar_roteiro(day, slot, evitar):
                 if CFG.get("sem_dinheiro") and sp.get("fmt") == "${:,}": sp["fmt"] = "{:,}"     # canal que não fala de dinheiro: número puro
                 b["shot"] = sp; prev = sp["type"]
             beats[-1]["shot"] = beats[-1]["shot"] if beats[-1]["shot"]["type"] == "quote" else C.quote_from_text(beats[-1]["say"])
-            nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"]["type"] for b in beats})
+            nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"].get("kind", b["shot"]["type"]) for b in beats})
             r["beats"] = beats; r["words"] = words; r["angulo"] = ang
             err = auditar(beats)
             if err:
@@ -150,6 +150,33 @@ def planejar(day, slot, rot, voz, d):
     return plano
 
 
+def texturas(plano, d):
+    """tomadas "folha" (mapa, planta, documento): a imagem da folha é desenhada aqui pelo motor `quadro` do canal (skia, CPU)"""
+    fl = [s for s in plano["shots"] if s["spec"]["type"] == "folha"]
+    if not fl: return plano
+    rot = jload(d / "roteiro.json")
+    try:
+        sys.path.insert(0, str(HERE.parent / "criador-de-videos")); import quadro
+    except Exception as e:
+        log("quadro indisponível:", e); quadro = None
+    for s in fl:
+        sp = s["spec"]; rel = f"tex/{s['i']:02d}.png"; p = d / rel
+        try:
+            assert quadro is not None
+            doc = sp["kind"] == "document"
+            quadro.render_still(sp["draw"], str(p), 1600, 1200, style=CFG.get("quadro_estilo") if not (doc and CFG.get("quadro_estilo") != "dossie") else "dossie")
+            if doc:                                             # fica só a página (o fundo escuro do desenho sai)
+                from PIL import Image
+                im = Image.open(p).convert("RGB"); bb = im.convert("L").point(lambda v: 255 if v > 150 else 0).getbbox()
+                if bb and (bb[2] - bb[0]) > 300: im.crop(bb).save(p)
+            sp["tex"] = rel
+        except Exception as e:
+            log(f"folha {s['i']} falhou ({e}); vira frase 3D")
+            s["spec"] = dict(C.quote_from_text(rot["beats"][s["i"]]["say"]), frames=sp["frames"], seed=sp.get("seed", 0))
+    jsave(d / "plano.json", plano)
+    return plano
+
+
 def preparar(day, slots):
     import longo
     evitar = longo.channel_titles() + [x for p in sorted(DATA.glob("*.json")) for x in [v.get("title", "") for v in jload(p, {}).get("videos", [])]]
@@ -165,6 +192,7 @@ def preparar(day, slots):
             CFG["velocidade"] = round(max(0.8, min(1.22, CFG.get("velocidade", 1.0) * plano["total"] / (71.0 if plano["total"] > 74.5 else 67.0))), 3)
             log(f"slot {slot}: {plano['total']} s, regravando com velocidade {CFG['velocidade']}")
             voz = narrar(rot, d); plano = planejar(day, slot, rot, voz, d); CFG["velocidade"] = jload(HERE / "shorts.json")["velocidade"]
+        plano = texturas(plano, d)
         log(f"slot {slot}: '{rot.get('title')}' {rot['words']} palavras, {plano['total']} s, {len(plano['shots'])} tomadas:",
             " ".join(s["spec"]["type"] for s in plano["shots"]))
         matrix += [{"slot": slot, "i": s["i"]} for s in plano["shots"]]
@@ -181,7 +209,7 @@ def tomada(day, slot, i):
     fr = Path(f"/tmp/cena3d_frames/{slot}_{i}")
     def render(spec):
         shutil.rmtree(fr, ignore_errors=True)
-        jsave("/tmp/spec.json", spec)
+        jsave("/tmp/spec.json", dict(spec, tex=str(d / spec["tex"])) if spec.get("tex") else spec)
         env = dict(os.environ, SCALE=os.environ.get("SCALE", "75"), SAMPLES=os.environ.get("SAMPLES", "6"))
         r = subprocess.run([sys.executable, str(HERE / "render.py"), spec["type"], str(fr), f"1-{spec['frames']}", "/tmp/spec.json"],
                            env=env, capture_output=True, text=True)
