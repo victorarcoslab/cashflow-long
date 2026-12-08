@@ -1,282 +1,300 @@
 {
- "topic": "The math of minimum payments vs principal",
- "title": "Why a $4,000 Credit Card Debt Takes 16 Years to Pay",
- "character": "Mark, logistics coordinator",
- "retention_devices": "The peak is the six-times-faster realization in beat 11. Re-hooks at the $80 interest reveal in beat 4 and the $100 extra payment in beat 9.",
+ "topic": "The deferred interest debt trap on store credit cards and the 11-month rule to escape it",
+ "title": "Why Chloe's $80 Leftover Balance Secretly Cost Her $640",
+ "character": "Chloe, graphic designer",
+ "retention_devices": "Peak is beat 10 ($80 balance jumping to $640). Re-hooks at beat 6 (surprise fee reveal) and beat 12 (the 11-month math shortcut).",
  "beats": [
   {
-   "say": "Why is Mark’s $4,000 debt stuck after a full year?",
-   "emotion": "curious",
-   "shot": {
-    "type": "phone",
-    "title": "Account Status",
-    "header": "Credit Card",
-    "big_label": "Current Balance",
-    "big_value": "$4,000",
-    "rows": [
-     {
-      "label": "Last Payment",
-      "value": "-$100"
-     },
-     {
-      "label": "Status",
-      "value": "Past Due"
-     }
-    ],
-    "banner": "Payment Alert",
-    "banner_sub": "No balance progress made."
-   }
-  },
-  {
-   "say": "Every single month, he pays his $100 minimum payment like clockwork.",
-   "emotion": "serious",
+   "say": "Chloe owed just $80 on her store card.",
+   "emotion": "neutral",
    "shot": {
     "type": "objeto",
-    "object": "calculator",
-    "title": "Monthly Budget",
-    "name": "Mark",
-    "display": "$100",
-    "fill": 0.6,
+    "object": "credit_card",
+    "title": "STORE CREDIT CARD",
+    "name": "Chloe",
+    "display": "$80",
+    "fill": 0.1,
     "callouts": [
      {
-      "label": "Minimum Payment",
-      "sub": "Fixed monthly amount"
-     },
-     {
-      "label": "Frequency",
-      "sub": "Monthly schedule"
+      "label": "Store Card",
+      "sub": "0% promo period ending"
      }
     ]
    }
   },
   {
-   "say": "But his credit card carries a very heavy 24% interest rate.",
-   "emotion": "tense",
+   "say": "She thought her zero percent laptop deal was smoothly ending.",
+   "emotion": "optimistic",
    "shot": {
-    "type": "quote",
-    "lines": [
-     "But his credit",
-     "card carries a",
-     "very heavy 24%",
-     "interest rate"
+    "type": "phone",
+    "title": "Store Card App",
+    "header": "Chloe Account",
+    "big_label": "Remaining",
+    "big_value": "$80",
+    "rows": [
+     {
+      "label": "Promo End",
+      "value": "12 Mos"
+     }
     ],
-    "highlight": "24%"
+    "banner": "Promo Expiring",
+    "banner_sub": "Pay balance before deadline"
    }
   },
   {
-   "say": "This means the bank charges Mark $80 every month for interest.",
-   "emotion": "frustrated",
+   "say": "For twelve straight months, she faithfully paid $160 each month.",
+   "emotion": "confident",
+   "shot": {
+    "type": "stacks",
+    "title": "MONTHLY PAYMENTS",
+    "subtitle": "$160 paid every month",
+    "unit": 50,
+    "items": [
+     {
+      "label": "6 Mos",
+      "amount": 960.0
+     },
+     {
+      "label": "12 Mos",
+      "amount": 1920.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "That added up to $1,920 paid towards her $2,000 laptop.",
+   "emotion": "satisfied",
+   "shot": {
+    "type": "receipt",
+    "store": "Tech Superstore",
+    "items": [
+     {
+      "label": "Laptop",
+      "value": "$2,000.00"
+     },
+     {
+      "label": "Payments",
+      "value": "-$1,920.00"
+     }
+    ],
+    "total_label": "BALANCE",
+    "total_value": "$80.00"
+   }
+  },
+  {
+   "say": "So only $80 remained on her balance when month twelve ended.",
+   "emotion": "calm",
+   "shot": {
+    "type": "line",
+    "title": "Laptop Balance",
+    "subtitle": "Steadily dropping to $80",
+    "fmt": "${:,}",
+    "points": [
+     2000.0,
+     1520.0,
+     1040.0,
+     560.0,
+     80.0
+    ],
+    "x_labels": [
+     "Mo 1",
+     "Mo 12"
+    ]
+   }
+  },
+  {
+   "say": "But on month thirteen, a brutal surprise hit her phone.",
+   "emotion": "shocked",
+   "shot": {
+    "type": "phone",
+    "title": "Account Alert",
+    "header": "Chloe Account",
+    "big_label": "New Balance",
+    "big_value": "$640",
+    "rows": [
+     {
+      "label": "Leftover",
+      "value": "$80"
+     },
+     {
+      "label": "Back Interest",
+      "value": "+$560"
+     }
+    ],
+    "banner": "Deferred Charge",
+    "banner_sub": "28% APR charged from Day 1"
+   }
+  },
+  {
+   "say": "Her statement showed a massive back-interest fee of $560.",
+   "emotion": "angry",
    "shot": {
     "type": "bars",
-    "title": "MONTHLY FEE\nBREAKDOWN",
-    "subtitle": "Interest vs Principal",
+    "title": "DEFERRED DEBT\n28% INTEREST",
+    "subtitle": "Calculated on original $2,000",
     "fmt": "${:,}",
     "items": [
      {
-      "label": "Applied",
-      "value": 20.0
+      "label": "Left",
+      "value": 80.0
      },
      {
-      "label": "Interest",
-      "value": 80.0
+      "label": "Fee",
+      "value": 560.0
+     },
+     {
+      "label": "Total",
+      "value": 640.0
      }
     ],
     "hero": 1
    }
   },
   {
-   "say": "That leaves only $20 to actually reduce his $4,000 balance.",
-   "emotion": "disappointed",
-   "shot": {
-    "type": "line",
-    "title": "Balance Progress",
-    "subtitle": "$20 Reduction Per Month",
-    "fmt": "${:,}",
-    "points": [
-     4000.0,
-     3980.0,
-     3960.0,
-     3940.0,
-     3920.0
-    ],
-    "x_labels": [
-     "Month 1",
-     "Month 5"
-    ]
-   }
-  },
-  {
-   "say": "At this snail's pace, it will take Mark 16 years to finish.",
-   "emotion": "shocked",
+   "say": "The store card fine print contained a deferred interest trap.",
+   "emotion": "realization",
    "shot": {
     "type": "news",
     "paper": {
      "headline": [
-      "THE 16-YEAR",
-      "DEBT TRAP",
-      "REVEALED"
+      "DEFERRED DEBT",
+      "STORE CARDS",
+      "CHARGE EXTRA"
      ],
-     "circle": "16-YEAR",
-     "sub": "Why minimum payments keep borrowers trapped for decades."
+     "circle": "CHARGE",
+     "sub": "Missing promo deadline triggers retroactive interest from day one."
     }
    }
   },
   {
-   "say": "He realizes he will pay over $15,000 total for that debt.",
-   "emotion": "worried",
-   "shot": {
-    "type": "objeto",
-    "object": "paycheck",
-    "title": "Income vs Waste",
-    "name": "Mark",
-    "display": "$3,200",
-    "fill": 0.6,
-    "callouts": [
-     {
-      "label": "Original Debt",
-      "sub": "$4,000 purchase"
-     },
-     {
-      "label": "Total Cost",
-      "sub": "$15,360 over 16 years"
-     }
-    ]
-   }
-  },
-  {
-   "say": "Mark decides to break the cycle with one bold, simple move.",
-   "emotion": "determined",
+   "say": "Leaving even one dollar unpaid triggered 28% interest on $2,000.",
+   "emotion": "frustrated",
    "shot": {
     "type": "quote",
     "lines": [
-     "THE ONE",
-     "ESCAPE",
-     "PLAN"
+     "1 DOLLAR LEFT",
+     "TRIGGERS 28%",
+     "ON FULL $2,000"
     ],
-    "highlight": "ESCAPE"
+    "highlight": "FULL"
    }
   },
   {
-   "say": "He adds exactly $100 extra to his monthly credit card payment.",
-   "emotion": "focused",
-   "shot": {
-    "type": "stacks",
-    "title": "New Payment",
-    "subtitle": "Attacking the Principal",
-    "unit": 2,
-    "items": [
-     {
-      "label": "Min",
-      "amount": 100.0
-     },
-     {
-      "label": "Extra",
-      "amount": 100.0
-     }
-    ]
-   }
-  },
-  {
-   "say": "Suddenly, $120 hits the principal instead of just a tiny $20.",
-   "emotion": "surprised",
-   "shot": {
-    "type": "bars",
-    "title": "NEW MONTHLY\nIMPACT",
-    "subtitle": "Shifting the Leverage",
-    "fmt": "${:,}",
-    "items": [
-     {
-      "label": "Debt Cut",
-      "value": 120.0
-     },
-     {
-      "label": "Interest",
-      "value": 80.0
-     }
-    ],
-    "hero": 0
-   }
-  },
-  {
-   "say": "His progress is now six times faster because of that one change.",
-   "emotion": "excited",
+   "say": "So her tiny $80 balance instantly exploded into $640.",
+   "emotion": "distressed",
    "shot": {
     "type": "line",
-    "title": "New Trajectory",
-    "subtitle": "$120 Reduction Per Month",
+    "title": "Balance Spike",
+    "subtitle": "Retroactive interest added",
     "fmt": "${:,}",
     "points": [
-     4000.0,
-     3880.0,
-     3760.0,
-     3640.0,
-     3520.0
+     2000.0,
+     1040.0,
+     80.0,
+     640.0
     ],
     "x_labels": [
-     "Month 1",
-     "Month 5"
+     "Mo 1",
+     "Mo 13"
     ]
    }
   },
   {
-   "say": "Mark will be completely debt-free in 3 years instead of 16.",
-   "emotion": "relieved",
+   "say": "That single leftover dollar wiped out a full year of savings.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "stacks",
+    "title": "DEBT VS PAID",
+    "subtitle": "Interest ballooning debt",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Paid",
+      "amount": 1920.0
+     },
+     {
+      "label": "Owed",
+      "amount": 640.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "So Chloe changed her math strategy for her next purchase.",
+   "emotion": "determined",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "SAFE PAYOFF MATH",
+    "name": "Chloe",
+    "display": "$182",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Total Cost",
+      "sub": "$2,000 purchase"
+     },
+     {
+      "label": "Timeline",
+      "sub": "11 months buffer plan"
+     }
+    ]
+   }
+  },
+  {
+   "say": "She divided the total balance by eleven months instead of twelve.",
+   "emotion": "focused",
+   "shot": {
+    "type": "bars",
+    "title": "11-MONTH PLAN\nMONTHLY COST",
+    "subtitle": "Clearing balance one month",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "12-Mo",
+      "value": 160.0
+     },
+     {
+      "label": "11-Mo",
+      "value": 182.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Paying $182 monthly cleared the bill thirty days before deadline.",
+   "emotion": "triumphant",
    "shot": {
     "type": "phone",
-    "title": "Freedom Goal",
-    "header": "Credit Card",
-    "big_label": "Balance Forecast",
+    "title": "Account Status",
+    "header": "Chloe Account",
+    "big_label": "Balance",
     "big_value": "$0",
     "rows": [
      {
-      "label": "Time Saved",
-      "value": "13 Years"
-     },
-     {
-      "label": "Total Savings",
-      "value": "+$12,000"
+      "label": "Month 11",
+      "value": "$0.00"
      }
     ],
-    "banner": "Goal Achieved",
-    "banner_sub": "Interest trap eliminated."
+    "banner": "Promo Cleared!",
+    "banner_sub": "Zero interest paid"
    }
   },
   {
-   "say": "He saves $12,000 in future interest by attacking the balance now.",
-   "emotion": "satisfied",
-   "shot": {
-    "type": "objeto",
-    "object": "coin_jar",
-    "title": "Wealth Recovery",
-    "name": "Mark's Fund",
-    "display": "$0",
-    "fill": 0.8,
-    "callouts": [
-     {
-      "label": "Cash Saved",
-      "sub": "Rescued from interest"
-     },
-     {
-      "label": "Action",
-      "sub": "Paying above minimum"
-     }
-    ]
-   }
-  },
-  {
-   "say": "Stop paying the bank’s minimum and start paying yours.",
+   "say": "Early payoff destroys deferred interest traps before they can strike.",
    "emotion": "empowered",
    "shot": {
     "type": "quote",
     "lines": [
-     "BE THE",
-     "OWNER OF",
-     "YOUR MATH"
+     "PAY EARLY",
+     "DESTROY DEBT",
+     "TRAPS FOREVER"
     ],
-    "highlight": "OWNER"
+    "highlight": "DESTROY"
    }
   }
  ],
- "words": 152,
+ "words": 149,
  "angulo": "a debt trap explained with its real math, and the one move that breaks it"
 }

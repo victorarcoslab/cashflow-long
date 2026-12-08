@@ -2,319 +2,340 @@
  "day": "2026-12-09",
  "slot": 3,
  "fps": 24,
- "total": 65.954,
+ "total": 69.507,
  "shots": [
   {
    "i": 0,
    "start": 0.0,
-   "end": 3.985,
+   "end": 2.904,
    "spec": {
-    "type": "phone",
-    "title": "Account Status",
-    "header": "Credit Card",
-    "big_label": "Current Balance",
-    "big_value": "$4,000",
-    "rows": [
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "STORE CREDIT CARD",
+    "name": "Chloe",
+    "display": "$80",
+    "fill": 0.1,
+    "callouts": [
      {
-      "label": "Last Payment",
-      "value": "-$100"
-     },
-     {
-      "label": "Status",
-      "value": "Past Due"
+      "label": "Store Card",
+      "sub": "0% promo period ending"
      }
     ],
-    "banner": "Payment Alert",
-    "banner_sub": "No balance progress made.",
-    "frames": 96,
+    "frames": 70,
     "seed": 167
    }
   },
   {
    "i": 1,
-   "start": 3.985,
-   "end": 9.299,
+   "start": 2.904,
+   "end": 6.437,
    "spec": {
-    "type": "objeto",
-    "object": "calculator",
-    "title": "Monthly Budget",
-    "name": "Mark",
-    "display": "$100",
-    "fill": 0.6,
-    "callouts": [
+    "type": "phone",
+    "title": "Store Card App",
+    "header": "Chloe Account",
+    "big_label": "Remaining",
+    "big_value": "$80",
+    "rows": [
      {
-      "label": "Minimum Payment",
-      "sub": "Fixed monthly amount"
-     },
-     {
-      "label": "Frequency",
-      "sub": "Monthly schedule"
+      "label": "Promo End",
+      "value": "12 Mos"
      }
     ],
-    "frames": 128,
-    "seed": 168
+    "banner": "Promo Expiring",
+    "banner_sub": "Pay balance before deadline",
+    "frames": 85,
+    "seed": 167
    }
   },
   {
    "i": 2,
-   "start": 9.299,
-   "end": 14.143,
+   "start": 6.437,
+   "end": 11.382,
    "spec": {
-    "type": "quote",
-    "lines": [
-     "But his credit",
-     "card carries a",
-     "very heavy 24%",
-     "interest rate"
+    "type": "stacks",
+    "title": "MONTHLY PAYMENTS",
+    "subtitle": "$160 paid every month",
+    "unit": 50,
+    "items": [
+     {
+      "label": "6 Mos",
+      "amount": 960.0
+     },
+     {
+      "label": "12 Mos",
+      "amount": 1920.0
+     }
     ],
-    "highlight": "24%",
-    "frames": 116,
+    "frames": 119,
     "seed": 167
    }
   },
   {
    "i": 3,
-   "start": 14.143,
-   "end": 18.797,
+   "start": 11.382,
+   "end": 17.62,
    "spec": {
-    "type": "bars",
-    "title": "MONTHLY FEE\nBREAKDOWN",
-    "subtitle": "Interest vs Principal",
-    "fmt": "${:,}",
+    "type": "receipt",
+    "store": "Tech Superstore",
     "items": [
      {
-      "label": "Applied",
-      "value": 20.0
+      "label": "Laptop",
+      "value": "$2,000.00"
      },
      {
-      "label": "Interest",
-      "value": 80.0
+      "label": "Payments",
+      "value": "-$1,920.00"
      }
     ],
-    "hero": 1,
-    "frames": 112,
+    "total_label": "BALANCE",
+    "total_value": "$80.00",
+    "frames": 150,
     "seed": 167
    }
   },
   {
    "i": 4,
-   "start": 18.797,
-   "end": 24.111,
+   "start": 17.62,
+   "end": 21.898,
    "spec": {
     "type": "line",
-    "title": "Balance Progress",
-    "subtitle": "$20 Reduction Per Month",
+    "title": "Laptop Balance",
+    "subtitle": "Steadily dropping to $80",
     "fmt": "${:,}",
     "points": [
-     4000.0,
-     3980.0,
-     3960.0,
-     3940.0,
-     3920.0
+     2000.0,
+     1520.0,
+     1040.0,
+     560.0,
+     80.0
     ],
     "x_labels": [
-     "Month 1",
-     "Month 5"
+     "Mo 1",
+     "Mo 12"
     ],
-    "frames": 128,
+    "frames": 103,
     "seed": 167
    }
   },
   {
    "i": 5,
-   "start": 24.111,
-   "end": 28.334,
+   "start": 21.898,
+   "end": 25.609,
    "spec": {
-    "type": "news",
-    "paper": {
-     "headline": [
-      "THE 16-YEAR",
-      "DEBT TRAP",
-      "REVEALED"
-     ],
-     "circle": "16-YEAR",
-     "sub": "Why minimum payments keep borrowers trapped for decades."
-    },
-    "frames": 101,
+    "type": "phone",
+    "title": "Account Alert",
+    "header": "Chloe Account",
+    "big_label": "New Balance",
+    "big_value": "$640",
+    "rows": [
+     {
+      "label": "Leftover",
+      "value": "$80"
+     },
+     {
+      "label": "Back Interest",
+      "value": "+$560"
+     }
+    ],
+    "banner": "Deferred Charge",
+    "banner_sub": "28% APR charged from Day 1",
+    "frames": 89,
     "seed": 167
    }
   },
   {
    "i": 6,
-   "start": 28.334,
-   "end": 33.113,
+   "start": 25.609,
+   "end": 30.818,
    "spec": {
-    "type": "objeto",
-    "object": "paycheck",
-    "title": "Income vs Waste",
-    "name": "Mark",
-    "display": "$3,200",
-    "fill": 0.6,
-    "callouts": [
+    "type": "bars",
+    "title": "DEFERRED DEBT\n28% INTEREST",
+    "subtitle": "Calculated on original $2,000",
+    "fmt": "${:,}",
+    "items": [
      {
-      "label": "Original Debt",
-      "sub": "$4,000 purchase"
+      "label": "Left",
+      "value": 80.0
      },
      {
-      "label": "Total Cost",
-      "sub": "$15,360 over 16 years"
+      "label": "Fee",
+      "value": 560.0
+     },
+     {
+      "label": "Total",
+      "value": 640.0
      }
     ],
-    "frames": 115,
-    "seed": 173
+    "hero": 1,
+    "frames": 125,
+    "seed": 167
    }
   },
   {
    "i": 7,
-   "start": 33.113,
-   "end": 36.948,
+   "start": 30.818,
+   "end": 34.604,
    "spec": {
-    "type": "quote",
-    "lines": [
-     "THE ONE",
-     "ESCAPE",
-     "PLAN"
-    ],
-    "highlight": "ESCAPE",
-    "frames": 92,
+    "type": "news",
+    "paper": {
+     "headline": [
+      "DEFERRED DEBT",
+      "STORE CARDS",
+      "CHARGE EXTRA"
+     ],
+     "circle": "CHARGE",
+     "sub": "Missing promo deadline triggers retroactive interest from day one."
+    },
+    "frames": 91,
     "seed": 167
    }
   },
   {
    "i": 8,
-   "start": 36.948,
-   "end": 42.135,
+   "start": 34.604,
+   "end": 40.853,
    "spec": {
-    "type": "stacks",
-    "title": "New Payment",
-    "subtitle": "Attacking the Principal",
-    "unit": 2,
-    "items": [
-     {
-      "label": "Min",
-      "amount": 100.0
-     },
-     {
-      "label": "Extra",
-      "amount": 100.0
-     }
+    "type": "quote",
+    "lines": [
+     "1 DOLLAR LEFT",
+     "TRIGGERS 28%",
+     "ON FULL $2,000"
     ],
-    "frames": 124,
+    "highlight": "FULL",
+    "frames": 150,
     "seed": 167
    }
   },
   {
    "i": 9,
-   "start": 42.135,
-   "end": 48.187,
+   "start": 40.853,
+   "end": 46.943,
    "spec": {
-    "type": "bars",
-    "title": "NEW MONTHLY\nIMPACT",
-    "subtitle": "Shifting the Leverage",
+    "type": "line",
+    "title": "Balance Spike",
+    "subtitle": "Retroactive interest added",
     "fmt": "${:,}",
-    "items": [
-     {
-      "label": "Debt Cut",
-      "value": 120.0
-     },
-     {
-      "label": "Interest",
-      "value": 80.0
-     }
+    "points": [
+     2000.0,
+     1040.0,
+     80.0,
+     640.0
     ],
-    "hero": 0,
-    "frames": 145,
+    "x_labels": [
+     "Mo 1",
+     "Mo 13"
+    ],
+    "frames": 146,
     "seed": 167
    }
   },
   {
    "i": 10,
-   "start": 48.187,
-   "end": 52.396,
+   "start": 46.943,
+   "end": 50.854,
    "spec": {
-    "type": "line",
-    "title": "New Trajectory",
-    "subtitle": "$120 Reduction Per Month",
-    "fmt": "${:,}",
-    "points": [
-     4000.0,
-     3880.0,
-     3760.0,
-     3640.0,
-     3520.0
+    "type": "stacks",
+    "title": "DEBT VS PAID",
+    "subtitle": "Interest ballooning debt",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Paid",
+      "amount": 1920.0
+     },
+     {
+      "label": "Owed",
+      "amount": 640.0
+     }
     ],
-    "x_labels": [
-     "Month 1",
-     "Month 5"
-    ],
-    "frames": 101,
+    "frames": 94,
     "seed": 167
    }
   },
   {
    "i": 11,
-   "start": 52.396,
-   "end": 56.582,
+   "start": 50.854,
+   "end": 54.407,
    "spec": {
-    "type": "phone",
-    "title": "Freedom Goal",
-    "header": "Credit Card",
-    "big_label": "Balance Forecast",
-    "big_value": "$0",
-    "rows": [
+    "type": "objeto",
+    "object": "calculator",
+    "title": "SAFE PAYOFF MATH",
+    "name": "Chloe",
+    "display": "$182",
+    "fill": 0.5,
+    "callouts": [
      {
-      "label": "Time Saved",
-      "value": "13 Years"
+      "label": "Total Cost",
+      "sub": "$2,000 purchase"
      },
      {
-      "label": "Total Savings",
-      "value": "+$12,000"
+      "label": "Timeline",
+      "sub": "11 months buffer plan"
      }
     ],
-    "banner": "Goal Achieved",
-    "banner_sub": "Interest trap eliminated.",
-    "frames": 100,
-    "seed": 167
+    "frames": 85,
+    "seed": 178
    }
   },
   {
    "i": 12,
-   "start": 56.582,
-   "end": 61.631,
+   "start": 54.407,
+   "end": 58.377,
    "spec": {
-    "type": "objeto",
-    "object": "coin_jar",
-    "title": "Wealth Recovery",
-    "name": "Mark's Fund",
-    "display": "$0",
-    "fill": 0.8,
-    "callouts": [
+    "type": "bars",
+    "title": "11-MONTH PLAN\nMONTHLY COST",
+    "subtitle": "Clearing balance one month",
+    "fmt": "${:,}",
+    "items": [
      {
-      "label": "Cash Saved",
-      "sub": "Rescued from interest"
+      "label": "12-Mo",
+      "value": 160.0
      },
      {
-      "label": "Action",
-      "sub": "Paying above minimum"
+      "label": "11-Mo",
+      "value": 182.0
      }
     ],
-    "frames": 121,
-    "seed": 179
+    "hero": 1,
+    "frames": 95,
+    "seed": 167
    }
   },
   {
    "i": 13,
-   "start": 61.631,
-   "end": 65.954,
+   "start": 58.377,
+   "end": 64.088,
+   "spec": {
+    "type": "phone",
+    "title": "Account Status",
+    "header": "Chloe Account",
+    "big_label": "Balance",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Month 11",
+      "value": "$0.00"
+     }
+    ],
+    "banner": "Promo Cleared!",
+    "banner_sub": "Zero interest paid",
+    "frames": 137,
+    "seed": 167
+   }
+  },
+  {
+   "i": 14,
+   "start": 64.088,
+   "end": 69.507,
    "spec": {
     "type": "quote",
     "lines": [
-     "BE THE",
-     "OWNER OF",
-     "YOUR MATH"
+     "PAY EARLY",
+     "DESTROY DEBT",
+     "TRAPS FOREVER"
     ],
-    "highlight": "OWNER",
-    "frames": 104,
+    "highlight": "DESTROY",
+    "frames": 130,
     "seed": 167
    }
   }
