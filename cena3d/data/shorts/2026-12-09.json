@@ -19,11 +19,22 @@
   },
   {
    "slot": 3,
+   "id": "3aLXtme52go",
+   "title": "How an $80 Balance Triggered a $560 Fee",
+   "topic": "The deferred interest debt trap on store credit cards and the 11-month rule to escape it",
+   "publish_at": "2026-12-09T22:05:00+00:00",
+   "estilo": "cena3d"
+  }
+ ],
+ "retirados": [
+  {
+   "slot": 3,
    "id": "EdMnVk_GKw0",
    "title": "How an Extra $100 Saved Mark $12,000 in Credit Card Debt",
    "topic": "The math of minimum payments vs principal",
    "publish_at": "2026-12-09T22:05:00+00:00",
-   "estilo": "cena3d"
+   "estilo": "cena3d",
+   "privado": true
   }
  ]
 }
