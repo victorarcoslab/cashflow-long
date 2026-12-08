@@ -9,7 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "longo"))
+sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "longo"))
 import catalogo as C
 
 FPS = 24
@@ -26,18 +26,18 @@ def jsave(p, o): Path(p).parent.mkdir(parents=True, exist_ok=True); Path(p).writ
 def prompt_sistema():
     import retencao
     return (CFG["estilo"] + "\n\nYou write ONE vertical Short of 62 to 74 seconds as a list of beats. Each beat has the narration "
-            "(`say`) and the 3D shot that is on screen while it is spoken (`shot`).\n" + C.GUIA + """
+            "(`say`) and the 3D shot that is on screen while it is spoken (`shot`).\n" + C.guia(CFG) + """
 RULES
 - 13 to 15 beats. 150 to 170 words of narration in total (amounts like $15,000 take long to say). Each beat: 8 to 14 words, one idea.
-- Beat 1 is the hook: 9 words or fewer, a concrete surprising fact or question about the character's money, and its
+""" + CFG.get("regra_gancho", """- Beat 1 is the hook: 9 words or fewer, a concrete surprising fact or question about the character's money, and its
   shot is "objeto", "phone", "stacks" or "news" (never "quote").
-- One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).
+- One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).""") + """
 - Every number shown in a shot must be a number spoken in that beat or an earlier beat, and all the math must be right.
   Chart heights are drawn to scale, so only compare numbers of the same unit.
 - Never use the same shot type twice in a row. Use at least 5 different types. At most 3 "quote" beats.
 - Vary the "objeto" object: never the same object twice.
 - The last beat is the payoff: the most satisfying line, shot type "quote". No recap, no call to action, no "follow".
-- No promises of returns, no advice to buy a specific product, no real brands or real people.
+""" + CFG.get("regra_conteudo", "- No promises of returns, no advice to buy a specific product, no real brands or real people.") + """
 """ + retencao.WRITER + """
 Answer with ONLY this JSON:
 {"topic":"one line","title":"working title, max 60 chars","character":"name, job","retention_devices":"where the peak is",
@@ -57,7 +57,7 @@ def gerar_roteiro(day, slot, evitar):
             beats = [b for b in r.get("beats", []) if isinstance(b, dict) and str(b.get("say", "")).strip()]
             words = sum(len(str(b["say"]).split()) for b in beats)
             txt = " ".join(str(b["say"]) for b in beats).lower()
-            bad = [w for w in longo.BANNED if w.lower() in txt]
+            bad = [w for w in list(longo.BANNED) + CFG.get("proibido", []) if w.lower() in txt]
             sim = longo.too_similar(r.get("title", ""), evitar)
             prob = (f"{len(beats)} beats" if not 11 <= len(beats) <= 16 else "") or (f"{words} words (need 150-170)" if not 140 <= words <= 182 else "") \
                 or (f"banned phrase {bad}" if bad else "") or (f"too similar to '{sim}'" if sim else "")
@@ -69,8 +69,8 @@ def gerar_roteiro(day, slot, evitar):
                 b["say"] = re.sub(r"\s+", " ", str(b["say"])).strip()
                 sp = C.validar(b.get("shot") or {}, b["say"])
                 if k == 0 and sp["type"] == "quote":       # gancho visual: nunca só palavras
-                    sp = C.validar({"type": "objeto", "object": "paycheck", "title": r.get("character", "")[:22], "name": str(r.get("character", "TALE")).split(",")[0][:14],
-                                    "display": (re.findall(r"\$[\d,]+", b["say"]) or ["$0"])[0],
+                    sp = C.validar({"type": "objeto", "object": CFG.get("gancho_objeto", "paycheck"), "title": r.get("character", "")[:22], "name": str(r.get("character", "TALE")).split(",")[0][:14],
+                                    "display": (re.findall(r"\$[\d,]+", b["say"]) or [CFG.get("gancho_display", "$0")])[0],
                                     "callouts": [{"label": " ".join(b["say"].split()[:3]), "sub": " ".join(b["say"].split()[3:8])},
                                                  {"label": " ".join(b["say"].split()[-3:]), "sub": ""}]}, b["say"])
                 b["shot"] = sp; prev = sp["type"]
@@ -81,7 +81,7 @@ def gerar_roteiro(day, slot, evitar):
             if nq > 3 or nt < 5:
                 last = f"{nq} quote beats and {nt} shot types"
                 user += (f"\n\nYour previous answer was rejected: it ended with {nq} 'quote' beats and only {nt} shot types. Invalid shots were replaced by quotes: "
-                         f"{C.ERROS[:6]}. Never repeat a shot type twice in a row, follow each shot's JSON shape exactly, and use more objeto/phone/stacks/bars/line/news.")
+                         f"{C.ERROS[:6]}. Never repeat a shot type twice in a row, follow each shot's JSON shape exactly, and use more of the non-quote shot types.")
                 log("roteiro rejeitado:", last, C.ERROS[:6]); continue
             return r
         except Exception as e:
@@ -191,12 +191,12 @@ def seo(rot):
     txt = " ".join(b["say"] for b in rot["beats"])
     try:
         r = llm.ask_json(CFG["estilo"] + "\nYou write YouTube Shorts metadata. Never clickbait that the video does not deliver; no hype words.",
-                         f"Narration of the Short:\n{txt}\n\nAnswer with ONLY this JSON: {{\"title\":\"max 62 chars, curiosity + the key number, no hashtags, no emoji\","
+                         f"Narration of the Short:\n{txt}\n\nAnswer with ONLY this JSON: {{\"title\":\"max 62 chars, {CFG.get('regra_titulo', 'curiosity + the key number')}, no hashtags, no emoji\","
                          "\"description\":\"2 short sentences about the story\",\"tags\":[\"8 to 12 lowercase tags\"]}", temperature=0.7)
         title = re.sub(r"\s+", " ", str(r["title"])).strip()[:66]; desc = str(r.get("description", "")); tags = [str(t)[:28] for t in r.get("tags", [])][:12]
     except Exception as e:
-        log("seo falhou:", e); title, desc, tags = rot.get("title", "A money story")[:66], rot.get("topic", ""), ["money", "personal finance"]
-    return {"title": title, "description": f"{desc}\n\n{CFG['aviso']}\n\n#shorts #money #personalfinance", "tags": tags}
+        log("seo falhou:", e); title, desc, tags = rot.get("title", "A short story")[:66], rot.get("topic", ""), CFG.get("tags_reserva", ["money", "personal finance"])
+    return {"title": title, "description": f"{desc}\n\n{CFG['aviso']}\n\n{CFG.get('hashtags', '#shorts #money #personalfinance')}", "tags": tags}
 
 
 def conferir(mp4, plano, rot, d):
@@ -278,7 +278,7 @@ def publicar(day):
         try:                                   # TikTok pelo Zernio (só se o repo tiver o segredo ZERNIO_API_KEY)
             import zernio
             if zernio.pronto() and when:
-                cap = f"{meta['title']} #money #personalfinance #moneytok #fyp"
+                cap = f"{meta['title']} {CFG.get('tiktok_tags', '#money #personalfinance #moneytok #fyp')}"
                 r = zernio.schedule(mp4, cap, when + timedelta(minutes=35))
                 rec["tiktok"] = {"zernio_id": r["id"], "publish_at": (when + timedelta(minutes=35)).isoformat()}
                 jsave(DATA / f"{day}.json", st); log(f"slot {slot} agendado no TikTok (Zernio)")

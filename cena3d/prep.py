@@ -26,7 +26,7 @@ if __name__ == "__main__":
 
 def tela(spec):
     """phone screen UI (invented bank app) as a PNG; returns path"""
-    key = hashlib.md5(json.dumps({k: spec.get(k) for k in ("header", "big_label", "big_value", "rows", "seed")}, sort_keys=True).encode()).hexdigest()[:10]
+    key = hashlib.md5(json.dumps({k: spec.get(k) for k in ("header", "big_label", "big_value", "rows", "seed", "messages")}, sort_keys=True).encode()).hexdigest()[:10]
     p = os.path.join(CACHE, f"tela_{key}.png")
     if os.path.exists(p): return p
     os.makedirs(CACHE, exist_ok=True)
@@ -41,8 +41,23 @@ def tela(spec):
     im = Image.new("RGB", (W, H), (13, 16, 24)); d = ImageDraw.Draw(im)
     d.text((60, 70), "9:41", font=F("Inter-SemiBold.otf", 40), fill=(230, 232, 240))
     d.rounded_rectangle([W - 150, 76, W - 60, 112], 12, outline=(230, 232, 240), width=4); d.rectangle([W - 142, 84, W - 90, 104], fill=(230, 232, 240))
-    d.ellipse([60, 190, 150, 280], fill=ac); d.text((105, 235), "T", font=F("Inter-ExtraBold.otf", 56), fill=(13, 16, 24), anchor="mm")
+    d.ellipse([60, 190, 150, 280], fill=ac); d.text((105, 235), (str(spec.get("header") or "T")[:1]).upper(), font=F("Inter-ExtraBold.otf", 56), fill=(13, 16, 24), anchor="mm")
     d.text((180, 205), str(spec.get("header", "Checking"))[:18], font=F("Inter-Bold.otf", 56), fill=(240, 242, 248))
+    if spec.get("messages"):                       # conversa por mensagens (canais que não são de finanças)
+        import textwrap
+        d.line([50, 330, W - 50, 330], fill=(34, 40, 56), width=3); y = 400; f = F("Inter-Medium.otf", 50)
+        for m in spec["messages"][:4]:
+            me = m.get("from") == "me"; lines = textwrap.wrap(str(m.get("text", "")), 24)[:4] or [""]
+            bw = int(max(d.textlength(l, font=f) for l in lines)) + 90; bh = 66 * len(lines) + 64
+            x0 = W - 60 - bw if me else 60
+            d.rounded_rectangle([x0, y, x0 + bw, y + bh], 44, fill=ac if me else (30, 36, 52))
+            for k, l in enumerate(lines): d.text((x0 + 45, y + 30 + 66 * k), l, font=f, fill=(13, 16, 24) if me else (232, 234, 242))
+            y += bh + 44
+        d.rounded_rectangle([50, H - 230, W - 50, H - 120], 55, outline=(48, 56, 76), width=4)
+        d.text((100, H - 200), "Message", font=F("Inter-Medium.otf", 44), fill=(110, 120, 140))
+        d.rounded_rectangle([W / 2 - 170, H - 60, W / 2 + 170, H - 46], 7, fill=(200, 204, 214))
+        im.save(p)
+        return p
     d.rounded_rectangle([50, 360, W - 50, 800], 46, fill=(24, 29, 42))
     d.text((100, 420), str(spec.get("big_label", "Available"))[:22].upper(), font=F("Inter-SemiBold.otf", 38), fill=(150, 160, 180))
     bv = str(spec.get("big_value", "$0"))[:10]; size = 190
