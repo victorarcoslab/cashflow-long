@@ -31,7 +31,7 @@ def build(spec):
     L.cyl("pencil", 0.0038, 0.15, (ex + 0.035, -0.02, 0.0038), (math.pi / 2, 0, math.radians(14)), L.mat("pencil", (0.75, 0.52, 0.08), rough=0.4))
     if kind == "blueprint":
         L.box("ruler", (0.26, 0.022, 0.002), (-0.01, -ey - 0.035, 0.001), L.mat("ruler", (0.7, 0.72, 0.74), rough=0.3, metal=0.9), rot=(0, 0, math.radians(-3)))
-        L.cyl("roll", 0.016, 0.3, (0.02, ey + 0.05, 0.016), (0, math.pi / 2, math.radians(4)), L.mat("roll", (0.05, 0.14, 0.4), rough=0.6))
+        L.cyl("roll", 0.016, 0.3, (0.02, ey + 0.105, 0.016), (0, math.pi / 2, math.radians(4)), L.mat("roll", (0.05, 0.14, 0.4), rough=0.6))
     elif kind == "document":
         L.box("stamp", (0.05, 0.022, 0.016), (-ex - 0.05, 0.03, 0.008), L.mat("rubber", (0.35, 0.03, 0.03), rough=0.6), bevel=0.002, rot=(0, 0, math.radians(20)))
         L.cyl("handle", 0.008, 0.035, (-ex - 0.05, 0.03, 0.033), material=L.wood("hw"))

@@ -173,7 +173,7 @@ def texturas(plano, d):
         try:
             assert quadro is not None
             doc = sp["kind"] == "document"
-            quadro.render_still(sp["draw"], str(p), 1600, 1200, style=CFG.get("quadro_estilo") if not (doc and CFG.get("quadro_estilo") != "dossie") else "dossie")
+            quadro.render_still(sp["draw"], str(p), *((1120, 840) if sp["kind"] == "blueprint" else (1600, 1200)), style=CFG.get("quadro_estilo") if not (doc and CFG.get("quadro_estilo") != "dossie") else "dossie")
             if doc:                                             # fica só a página (o fundo escuro do desenho sai)
                 from PIL import Image
                 im = Image.open(p).convert("RGB"); bb = im.convert("L").point(lambda v: 255 if v > 150 else 0).getbbox()
