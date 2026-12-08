@@ -102,8 +102,10 @@ def recibo(spec):
         d.text((W - 60, y), str(it.get("value", ""))[:9], font=mono, fill=ink, anchor="ra"); y += step
     y += 20; d.text((W / 2, y), "- " * 22, font=mono, fill=ink, anchor="mm"); y += 90
     big = F("DejaVuSansMono-Bold.ttf", 84)
-    d.text((60, y), str(spec.get("total_label", "TOTAL")).upper()[:10], font=big, fill=ink)
     tv = str(spec.get("total_value", "$0"))[:9]; tw = d.textlength(tv, font=big)
+    tl = str(spec.get("total_label", "TOTAL")).upper()[:10]; lf, sz = big, 84
+    while d.textlength(tl, font=lf) > W - 120 - tw - 70 and sz > 40: sz -= 6; lf = F("DejaVuSansMono-Bold.ttf", sz)   # rótulo nunca encosta no valor
+    d.text((60, y + (84 - sz)), tl, font=lf, fill=ink)
     d.text((W - 60, y), tv, font=big, fill=ink, anchor="ra")
     box = ((W - 60 - tw) / W, 1 - (y + 96) / H, (W - 60) / W, 1 - (y - 6) / H)
     y += 190

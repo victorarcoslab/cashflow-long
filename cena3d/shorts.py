@@ -33,6 +33,8 @@ RULES
   shot is "objeto", "phone", "stacks" or "news" (never "quote").
 - One fictional character with a first name and a job. Plain everyday words. Write amounts as digits ($1,850).""") + """
 - Every number shown in a shot must be a number spoken in that beat or an earlier beat, and all the math must be right.
+  Keep the math simple (sums, products, differences). Never state how long a debt takes to pay off or its total interest
+  unless you simulated it month by month; an independent auditor recomputes everything and rejects wrong numbers.
   Chart heights are drawn to scale, so only compare numbers of the same unit.
 - Never use the same shot type twice in a row. Use at least 5 different types. At most 3 "quote" beats.
 - Vary the "objeto" object: never the same object twice.
@@ -73,10 +75,17 @@ def gerar_roteiro(day, slot, evitar):
                                     "display": (re.findall(r"\$[\d,]+", b["say"]) or [CFG.get("gancho_display", "$0")])[0],
                                     "callouts": [{"label": " ".join(b["say"].split()[:3]), "sub": " ".join(b["say"].split()[3:8])},
                                                  {"label": " ".join(b["say"].split()[-3:]), "sub": ""}]}, b["say"])
+                if CFG.get("sem_dinheiro") and sp.get("fmt") == "${:,}": sp["fmt"] = "{:,}"     # canal que não fala de dinheiro: número puro
                 b["shot"] = sp; prev = sp["type"]
             beats[-1]["shot"] = beats[-1]["shot"] if beats[-1]["shot"]["type"] == "quote" else C.quote_from_text(beats[-1]["say"])
             nq = sum(1 for b in beats if b["shot"]["type"] == "quote"); nt = len({b["shot"]["type"] for b in beats})
             r["beats"] = beats; r["words"] = words; r["angulo"] = ang
+            err = auditar(beats)
+            if err:
+                last = f"math errors {err[:3]}"
+                user += (f"\n\nYour previous answer was rejected by the arithmetic auditor: {err[:4]}. Write a different story whose numbers are simple "
+                         "sums, multiplications and differences that are all exactly right.")
+                log("roteiro rejeitado:", last); continue
             if melhor is None or nq < melhor[0]: melhor = (nq, json.loads(json.dumps(r)))
             if nq > 3 or nt < 5:
                 last = f"{nq} quote beats and {nt} shot types"
@@ -88,6 +97,33 @@ def gerar_roteiro(day, slot, evitar):
             last = f"{type(e).__name__}: {e}"; log("roteiro falhou:", last)
     if melhor and melhor[0] <= 5: return melhor[1]
     raise RuntimeError(f"sem roteiro para {day} slot {slot}: {last}")
+
+
+def auditar(beats):
+    """segunda leitura só das contas (Gemini, temperatura 0): devolve a lista de erros, ou [] se está tudo certo ou se o auditor falhou"""
+    if not any(re.search(r"\d", b["say"]) for b in beats): return []
+    import llm
+    try:
+        r = llm.ask_json("You are a strict arithmetic auditor for a short educational video script. Recompute every number the narration states or implies: "
+                         "sums, differences, products, percentages, yearly and multi-year totals. For any loan or card payoff with interest, simulate it month by "
+                         "month (balance = balance * (1 + rate/12) - payment) and compare the months and total paid with what the script says. A claim is wrong if it "
+                         "is off by more than 3 percent. Rounded figures introduced with about, nearly, over or almost are fine when the rounding is fair.",
+                         "Narration, one beat per line:\n" + "\n".join(b["say"] for b in beats) +
+                         "\n\nAnswer with ONLY this JSON: {\"checks\":[\"claim = your result\", ...],\"ok\":true or false,\"errors\":[\"what is wrong and the right value\", ...]}", temperature=0)
+        return [] if r.get("ok") else [str(e)[:200] for e in (r.get("errors") or ["unspecified math error"])]
+    except Exception as e:
+        log("auditor falhou:", e); return []
+
+
+def retirar(day, slots):
+    """tira do ar vídeos já enviados (ficam privados, sem data) e libera o slot para ser refeito"""
+    import longo
+    st = jload(DATA / f"{day}.json", {"day": day, "videos": []})
+    for v in list(st["videos"]):
+        if v["slot"] in slots:
+            ok = longo.yt_privar(v["id"]); log(f"slot {v['slot']} {v['id']} privado: {ok}")
+            st["videos"].remove(v); st.setdefault("retirados", []).append({**v, "privado": ok})
+    jsave(DATA / f"{day}.json", st)
 
 
 def narrar(rot, d):
@@ -296,3 +332,4 @@ if __name__ == "__main__":
     elif a.cmd == "tomada": tomada(a.day, a.slot, a.i)
     elif a.cmd == "finalizar": finalizar(a.day, slots)
     elif a.cmd == "publicar": publicar(a.day)
+    elif a.cmd == "retirar": retirar(a.day, slots)
