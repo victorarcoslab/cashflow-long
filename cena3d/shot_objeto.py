@@ -95,7 +95,84 @@ def paycheck(pal, spec):
     for k in range(3): L.box("ln", (0.08, 0.0004, 0.0009), at(-0.045, -0.006 - k * 0.011, -0.0003), ink, rot=Rb)
     return [at(0.088, -0.012), at(-0.09, 0.03), at(-0.088, -0.02)], 0.05
 
-PROPS = dict(credit_card=credit_card, coin_jar=coin_jar, envelope=envelope, calculator=calculator, price_tag=price_tag, paycheck=paycheck)
+def hourglass(pal, spec):
+    wood = L.wood("hgw", (0.05, 0.028, 0.014), (0.2, 0.11, 0.05)); g = L.mat("hgg", (0.92, 0.96, 1.0), rough=0.03, transmission=1.0, ior=1.45)
+    sand = L.mat("sand", (0.78, 0.6, 0.32), rough=0.9)
+    for z in (0.006, 0.134): L.cyl("hgc", 0.038, 0.012, (0, 0, z), material=wood, verts=48)
+    for a in range(3):
+        an = a * 2.094 + 0.5; L.cyl("hgp", 0.003, 0.118, (0.032 * math.cos(an), 0.032 * math.sin(an), 0.07), material=_brass(), verts=16)
+    for z, flip in ((0.041, False), (0.099, True)):
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.027, radius2=0.004, depth=0.056, location=(0, 0, z), rotation=(math.pi if flip else 0, 0, 0))
+        o = bpy.context.object; o.data.materials.append(g); bpy.ops.object.shade_smooth()
+        md = o.modifiers.new("s", "SOLIDIFY"); md.thickness = 0.0015
+    fill = max(0.1, min(0.9, float(spec.get("fill", 0.5))))
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.024, radius2=0.002, depth=0.05 * (1 - fill) + 0.006, location=(0, 0, 0.015 + (0.05 * (1 - fill) + 0.006) / 2))
+    bpy.context.object.data.materials.append(sand); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.004, radius2=0.004 + 0.02 * fill, depth=0.05 * fill + 0.004, location=(0, 0, 0.073 + (0.05 * fill + 0.004) / 2))
+    bpy.context.object.data.materials.append(sand); bpy.ops.object.shade_smooth()
+    L.cyl("hgs", 0.0009, 0.05, (0, 0, 0.045), material=sand, verts=8)
+    return [Vector((0.0, -0.02, 0.1)), Vector((0.02, -0.02, 0.03)), Vector((-0.03, -0.025, 0.134))], 0.07
+
+def candle(pal, spec):
+    wax = L.mat("wax", (0.86, 0.82, 0.72), rough=0.55); wax.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.3 if "Subsurface Weight" in wax.node_tree.nodes["Principled BSDF"].inputs else 0
+    fill = max(0.25, min(1.0, float(spec.get("fill", 0.7)))); h = 0.11 * fill
+    L.cyl("dish", 0.05, 0.006, (0, 0, 0.003), material=_brass(), verts=64)
+    L.cyl("cnd", 0.022, h, (0, 0, 0.006 + h / 2), material=wax, verts=48)
+    L.cyl("wick", 0.0008, 0.01, (0, 0, 0.006 + h + 0.005), material=L.mat("wk", (0.02, 0.02, 0.02), rough=0.9), verts=8)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.006, location=(0, 0, 0.006 + h + 0.018)); fl = bpy.context.object; fl.scale = (0.75, 0.75, 1.9)
+    fl.data.materials.append(L.emit_mat("flame", (1.0, 0.55, 0.15), 28)); bpy.ops.object.shade_smooth()
+    L.light("cl", 'POINT', (0, -0.01, 0.006 + h + 0.03), 0.35, (1.0, 0.6, 0.25), 0.01)
+    return [Vector((0.0, -0.01, 0.006 + h + 0.018)), Vector((0.02, -0.02, 0.006 + h * 0.5)), Vector((-0.04, -0.03, 0.004))], 0.06
+
+def mug(pal, spec):
+    cer = L.mat("cer", tuple(min(1, c * 3 + 0.25) for c in pal["wall"]), rough=0.25, coat=0.5)
+    m = L.cyl("mug", 0.04, 0.085, (0, 0, 0.0425), material=cer, verts=64)
+    L.cyl("cof", 0.036, 0.002, (0, 0, 0.0852), material=L.mat("cof", (0.05, 0.025, 0.012), rough=0.15), verts=64)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.024, minor_radius=0.006, location=(0.045, 0, 0.045), rotation=(math.pi / 2, 0, 0))
+    bpy.context.object.data.materials.append(cer); bpy.ops.object.shade_smooth()
+    L.text("mn", str(spec.get("name", "")).upper()[:10], 0.013, (0, -0.0405, 0.045), (math.pi / 2, 0, 0), L.mat("mink", (0.05, 0.05, 0.06), rough=0.6), "Inter-ExtraBold.otf", extrude=0.0003)
+    return [Vector((0.0, -0.03, 0.082)), Vector((0.062, -0.005, 0.045)), Vector((-0.03, -0.035, 0.02))], 0.05
+
+def alarm_clock(pal, spec):
+    body = L.mat("clk", (0.55, 0.08, 0.06), rough=0.3, metal=0.4, coat=0.6); R = (math.pi / 2, 0, 0)
+    L.cyl("cb", 0.055, 0.04, (0, 0, 0.07), R, body, verts=64)
+    L.cyl("cf", 0.049, 0.002, (0, -0.0205, 0.07), R, L.mat("face", (0.88, 0.86, 0.8), rough=0.6), verts=64)
+    for k in range(12):
+        a = k * math.pi / 6; L.box("tk", (0.0018, 0.001, 0.007), (0.042 * math.sin(a), -0.022, 0.07 + 0.042 * math.cos(a)), L.mat("tki", (0.05, 0.05, 0.05)), rot=(0, -a, 0))
+    hh, mm = 7, 0
+    try: hh, mm = (int(x) for x in str(spec.get("display", "7:00")).split(":")[:2])
+    except Exception: pass
+    ink = L.mat("hand", (0.04, 0.04, 0.05), rough=0.4)
+    for ln, w, a in ((0.024, 0.004, (hh % 12 + mm / 60) * math.pi / 6), (0.036, 0.0026, mm * math.pi / 30)):
+        L.box("hd", (w, 0.0012, ln), (ln / 2 * math.sin(a), -0.0225, 0.07 + ln / 2 * math.cos(a)), ink, rot=(0, -a, 0))
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.02, location=(sx * 0.034, 0, 0.128)); b = bpy.context.object; b.scale = (1, 1, 0.6); b.data.materials.append(_brass()); bpy.ops.object.shade_smooth()
+        L.cyl("leg", 0.004, 0.03, (sx * 0.035, 0, 0.014), (0, sx * 0.35, 0), _brass(), verts=16)
+    return [Vector((0.0, -0.024, 0.07)), Vector((0.034, -0.01, 0.132)), Vector((-0.04, -0.02, 0.04))], 0.07
+
+def notebook(pal, spec):
+    R = (math.radians(70), 0, math.radians(-9)); C = Vector((0, 0, 0.07)); Rb = (R[0] - math.pi / 2, 0, R[2])
+    import mathutils
+    M = mathutils.Euler(Rb).to_matrix()
+    def at(x, z, off=-0.004): return C + M @ Vector((x, off, z))
+    L.box("cover", (0.118, 0.008, 0.16), C, L.mat("cov", (0.06, 0.035, 0.02), rough=0.6), bevel=0.002, rot=Rb)
+    pm = L.mat("page", (0.86, 0.83, 0.74), rough=0.85); L.add_noise_rough(pm, 200, 0.7, 0.95, bump=0.02)
+    L.box("page", (0.108, 0.002, 0.15), at(0, 0, -0.0045), pm, rot=Rb)
+    ink = L.mat("nink", (0.05, 0.06, 0.12), rough=0.8)
+    L.text("nt", str(spec.get("name", "JOURNAL")).upper()[:14], 0.0095, at(-0.045, 0.058, -0.006), R, ink, "Inter-ExtraBold.otf", align='LEFT')
+    words = str(spec.get("display", ""))[:44].split(); lines, cur = [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > 15 and cur: lines.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    if cur: lines.append(cur)
+    for k in range(6):
+        z = 0.036 - k * 0.019
+        L.box("rl", (0.092, 0.0003, 0.0006), at(0, z - 0.006, -0.0057), L.mat("rule", (0.55, 0.6, 0.7), rough=0.9), rot=Rb)
+        if k < len(lines): L.text(f"nl{k}", lines[k], 0.0098, at(-0.045, z, -0.006), R, ink, "Inter-Medium.otf", align='LEFT')
+    return [at(0.04, 0.036), at(-0.05, 0.058), at(0.045, -0.06)], 0.07
+
+PROPS = dict(credit_card=credit_card, coin_jar=coin_jar, envelope=envelope, calculator=calculator, price_tag=price_tag, paycheck=paycheck,
+             hourglass=hourglass, candle=candle, mug=mug, alarm_clock=alarm_clock, notebook=notebook)
 
 def build(spec):
     frames = spec.get("frames", 132)

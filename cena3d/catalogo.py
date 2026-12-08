@@ -1,37 +1,27 @@
 """Catálogo das tomadas 3D: o que o roteirista pode pedir, e a validação/normalização do que ele devolve."""
 import re
 
-GUIA = """
+INTRO = """
 SHOT TYPES (each beat picks ONE; the picture is a real 3D scene rendered in Blender, there are NO people or
 characters on screen: the story is told with objects, money, charts, paper and words):
-
-- "objeto": one hero object on a dark desk with thin white callout lines to labels.
-  {"type":"objeto","object":"credit_card|coin_jar|envelope|calculator|price_tag|paycheck","title":"max 22 chars",
-   "name":"max 14 chars printed on the object (person's first name, or what the envelope/tag is for)",
-   "display":"max 8 chars shown on calculator/price_tag/paycheck, e.g. $1,240","fill":0.1-1.0 (coin_jar only),
-   "callouts":[{"label":"max 20 chars","sub":"max 30 chars"}, ... 2 or 3 items]}
-- "stacks": stacks of banknotes growing note by note, a bar chart made of cash. The LAST item is the point of the shot.
-  {"type":"stacks","title":"max 20 chars","subtitle":"max 28 chars","items":[{"label":"max 8 chars","amount":number}, ... 2 or 3 items]}
-- "bars": tall glass bars rising one after another; one bar glows (the point of the shot).
-  {"type":"bars","title":"max 2 lines of 14 chars, use \\n","subtitle":"max 28 chars","fmt":"${:,}" or "{:,}" or "{}%",
-   "items":[{"label":"max 7 chars","value":number}, ... 2 to 5 items],"hero":index of the glowing bar}
-- "line": a glowing line graph drawing itself, with the live value travelling on its tip.
-  {"type":"line","title":"max 20 chars","subtitle":"max 30 chars","fmt":"${:,}","points":[4 to 8 numbers],"x_labels":["start","end"]}
-- "news": a newspaper landing on a stack, camera pushes into the headline, a red pencil circle draws around key words.
-  {"type":"news","headline":["3 lines","max 13 chars","each"],"circle":"exact word(s) from ONE headline line","sub":"max 70 chars"}
-- "phone": a phone standing on a desk showing a banking app, with a notification card popping in above it.
-  {"type":"phone","title":"max 20 chars","header":"account name, max 14 chars","big_label":"max 16 chars","big_value":"max 8 chars, e.g. $312",
-   "rows":[{"label":"max 14 chars","value":"-$1,400 or +$3,200"}, ... 2 to 4 rows],"banner":"notification, max 24 chars","banner_sub":"max 30 chars"}
-- "receipt": a long till receipt on a desk; the camera travels down the items to the total, which gets circled in red.
-  {"type":"receipt","store":"generic shop name, max 16 chars","items":[{"label":"max 14 chars","value":"$6.50"}, ... 3 to 7 items],
-   "total_label":"max 8 chars","total_value":"max 8 chars"}
-- "quote": big 3D words popping in line by line (use for the hook question, a turning point, and the final lesson).
-  {"type":"quote","lines":["2 to 4 lines","max 14 chars each"],"highlight":"one word that appears in the lines"}
 """
 
-OBJECTS = ["credit_card", "coin_jar", "envelope", "calculator", "price_tag", "paycheck"]
-ERROS = []      # motivos das tomadas inválidas da última validação (o roteirista recebe de volta)
+GUIAS = {'objeto': '- "objeto": one hero object on a dark desk with thin white callout lines to labels.\n  {"type":"objeto","object":"@OBJ@","title":"max 22 chars",\n   "name":"max 14 chars printed on the object (person\'s first name, or what the envelope/tag is for)",\n   "display":"max 8 chars shown on calculator/price_tag/paycheck (e.g. $1,240); a time like 6:40 on alarm_clock; a handwritten line of max 40 chars on notebook","fill":0.1-1.0 (how full: coin_jar, hourglass sand left, candle height),\n   "callouts":[{"label":"max 20 chars","sub":"max 30 chars"}, ... 2 or 3 items]}', 'stacks': '- "stacks": stacks of banknotes growing note by note, a bar chart made of cash. The LAST item is the point of the shot.\n  {"type":"stacks","title":"max 20 chars","subtitle":"max 28 chars","items":[{"label":"max 8 chars","amount":number}, ... 2 or 3 items]}', 'bars': '- "bars": tall glass bars rising one after another; one bar glows (the point of the shot).\n  {"type":"bars","title":"max 2 lines of 14 chars, use \\\\n","subtitle":"max 28 chars","fmt":"${:,}" or "{:,}" or "{}%",\n   "items":[{"label":"max 7 chars","value":number}, ... 2 to 5 items],"hero":index of the glowing bar}', 'line': '- "line": a glowing line graph drawing itself, with the live value travelling on its tip.\n  {"type":"line","title":"max 20 chars","subtitle":"max 30 chars","fmt":"${:,}","points":[4 to 8 numbers],"x_labels":["start","end"]}', 'news': '- "news": a newspaper landing on a stack, camera pushes into the headline, a red pencil circle draws around key words.\n  {"type":"news","headline":["3 lines","max 13 chars","each"],"circle":"exact word(s) from ONE headline line","sub":"max 70 chars"}', 'phone': '- "phone": a phone standing on a desk showing a banking app, with a notification card popping in above it.\n  {"type":"phone","title":"max 20 chars","header":"account name, max 14 chars","big_label":"max 16 chars","big_value":"max 8 chars, e.g. $312",\n   "rows":[{"label":"max 14 chars","value":"-$1,400 or +$3,200"}, ... 2 to 4 rows],"banner":"notification, max 24 chars","banner_sub":"max 30 chars"}', 'receipt': '- "receipt": a long till receipt on a desk; the camera travels down the items to the total, which gets circled in red.\n  {"type":"receipt","store":"generic shop name, max 16 chars","items":[{"label":"max 14 chars","value":"$6.50"}, ... 3 to 7 items],\n   "total_label":"max 8 chars","total_value":"max 8 chars"}', 'quote': '- "quote": big 3D words popping in line by line (use for the hook question, a turning point, and the final lesson).\n  {"type":"quote","lines":["2 to 4 lines","max 14 chars each"],"highlight":"one word that appears in the lines"}', 'chat': '- "chat": a phone standing on a desk showing a text-message conversation, with a notification card popping in above it.\n  {"type":"chat","title":"max 20 chars","contact":"who the chat is with, max 14 chars","messages":[{"from":"them" or "me","text":"max 60 chars"}, ... 2 to 4 messages],\n   "banner":"notification, max 24 chars","banner_sub":"max 30 chars"}'}
+
+OBJECTS_ALL = ["credit_card", "coin_jar", "envelope", "calculator", "price_tag", "paycheck", "hourglass", "candle", "mug", "alarm_clock", "notebook"]
+OBJECTS = OBJECTS_ALL[:6]
 TYPES = ["objeto", "stacks", "bars", "line", "news", "quote", "phone", "receipt"]
+
+
+def guia(cfg=None):
+    """shot guide for the scriptwriter, limited to the channel's shot types and objects (shorts.json "tipos"/"objetos")"""
+    cfg = cfg or {}
+    tipos = [t for t in cfg.get("tipos", TYPES) if t in GUIAS]; objs = [o for o in cfg.get("objetos", OBJECTS) if o in OBJECTS_ALL]
+    return INTRO + "\n" + "\n".join(GUIAS[t] for t in tipos).replace("@OBJ@", "|".join(objs)) + "\n"
+
+
+GUIA = guia()
+ERROS = []      # motivos das tomadas inválidas da última validação (o roteirista recebe de volta)
 
 
 def _s(v, n):
@@ -84,9 +74,9 @@ def validar(shot, say=""):
         t = shot.get("type")
         if t == "objeto":
             cs = [{"label": _s(c.get("label"), 22), "sub": _s(c.get("sub"), 34)} for c in (shot.get("callouts") or []) if _s(c.get("label"), 22)][:3]
-            assert len(cs) >= 2 and shot.get("object") in OBJECTS
+            assert len(cs) >= 2 and shot.get("object") in OBJECTS_ALL
             return {"type": t, "object": shot["object"], "title": _s(shot.get("title"), 24), "name": _s(shot.get("name"), 14) or "TALE",
-                    "display": _s(shot.get("display"), 9) or "$0", "fill": max(0.1, min(1.0, float(shot.get("fill") or 0.6))), "callouts": cs}
+                    "display": _s(shot.get("display"), 44 if shot["object"] == "notebook" else 9) or ("" if shot["object"] in OBJECTS_ALL[6:] else "$0"), "fill": max(0.1, min(1.0, float(shot.get("fill") or 0.6))), "callouts": cs}
         if t == "stacks":
             items = [{"label": _s(i.get("label"), 9), "amount": _num(i.get("amount"))} for i in (shot.get("items") or [])][:3]
             assert len(items) >= 2 and all(i["amount"] is not None and i["amount"] > 0 and i["label"] for i in items)
@@ -120,6 +110,11 @@ def validar(shot, say=""):
             assert rows and _s(shot.get("big_value"), 10)
             return {"type": t, "title": _s(shot.get("title"), 22), "header": _s(shot.get("header"), 16) or "Checking", "big_label": _s(shot.get("big_label"), 18) or "Available",
                     "big_value": _s(shot.get("big_value"), 10), "rows": rows, "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
+        if t == "chat":
+            ms = [{"from": "me" if str(m.get("from")).lower() == "me" else "them", "text": _s(m.get("text"), 64)} for m in (shot.get("messages") or []) if _s(m.get("text"), 64)][:4]
+            assert len(ms) >= 2
+            return {"type": t, "title": _s(shot.get("title"), 22), "header": _s(shot.get("contact"), 16) or "Messages", "messages": ms,
+                    "banner": _s(shot.get("banner"), 26), "banner_sub": _s(shot.get("banner_sub"), 32)}
         if t == "receipt":
             items = [{"label": _s(r.get("label"), 16), "value": _s(r.get("value"), 9)} for r in (shot.get("items") or []) if _s(r.get("label"), 16)][:7]
             assert len(items) >= 2 and _s(shot.get("total_value"), 9)
