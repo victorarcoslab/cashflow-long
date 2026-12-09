@@ -1,0 +1,294 @@
+{
+ "day": "2026-12-10",
+ "slot": 1,
+ "fps": 24,
+ "total": 72.247,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 5.091,
+   "spec": {
+    "type": "phone",
+    "title": "First Month",
+    "header": "Sean Bank",
+    "big_label": "Gross Revenue",
+    "big_value": "$1,200",
+    "rows": [
+     {
+      "label": "Driveways",
+      "value": "+$1,200"
+     }
+    ],
+    "banner": "Side Hustle Launch",
+    "banner_sub": "Month 1 earnings cleared",
+    "frames": 122,
+    "seed": 753
+   }
+  },
+  {
+   "i": 1,
+   "start": 5.091,
+   "end": 10.592,
+   "spec": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Actual Cash Left",
+    "name": "Sean",
+    "display": "$500",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Gross Income",
+      "sub": "$1,200"
+     },
+     {
+      "label": "Take Home Cash",
+      "sub": "$500"
+     }
+    ],
+    "frames": 132,
+    "seed": 754
+   }
+  },
+  {
+   "i": 2,
+   "start": 10.592,
+   "end": 16.164,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "he spent $400",
+     "on a pressure",
+     "washer"
+    ],
+    "highlight": "$400",
+    "frames": 134,
+    "seed": 753
+   }
+  },
+  {
+   "i": 3,
+   "start": 16.164,
+   "end": 23.055,
+   "spec": {
+    "type": "line",
+    "title": "Startup Spending",
+    "subtitle": "Gear and marketing costs",
+    "fmt": "${:,}",
+    "points": [
+     0.0,
+     400.0,
+     600.0
+    ],
+    "x_labels": [
+     "Start",
+     "Ads"
+    ],
+    "frames": 165,
+    "seed": 753
+   }
+  },
+  {
+   "i": 4,
+   "start": 23.055,
+   "end": 30.172,
+   "spec": {
+    "type": "stacks",
+    "title": "First Month Costs",
+    "subtitle": "Where revenue went",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Gas Soap",
+      "amount": 100.0
+     },
+     {
+      "label": "Ads",
+      "amount": 200.0
+     },
+     {
+      "label": "Washer",
+      "amount": 400.0
+     }
+    ],
+    "frames": 171,
+    "seed": 753
+   }
+  },
+  {
+   "i": 5,
+   "start": 30.172,
+   "end": 38.076,
+   "spec": {
+    "type": "bars",
+    "title": "MONTH 1 MATH\nCOSTS VS INCOME",
+    "subtitle": "Expenses took over half",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Gross",
+      "value": 1200.0
+     },
+     {
+      "label": "Costs",
+      "value": 700.0
+     },
+     {
+      "label": "Net",
+      "value": 500.0
+     }
+    ],
+    "hero": 1,
+    "frames": 190,
+    "seed": 753
+   }
+  },
+  {
+   "i": 6,
+   "start": 38.076,
+   "end": 42.484,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "SIDE HUSTLE",
+      "RETURNS FEEL",
+      "TOO LOW"
+     ],
+     "circle": "TOO LOW",
+     "sub": "Initial setup fees obscure long term profit potential"
+    },
+    "frames": 106,
+    "seed": 753
+   }
+  },
+  {
+   "i": 7,
+   "start": 42.484,
+   "end": 47.31,
+   "spec": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Month 2 Setup",
+    "name": "Sean",
+    "display": "$0",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "Washer Expense",
+      "sub": "$0 in Month 2"
+     },
+     {
+      "label": "One Time Cost",
+      "sub": "Paid off in Month 1"
+     }
+    ],
+    "frames": 116,
+    "seed": 760
+   }
+  },
+  {
+   "i": 8,
+   "start": 47.31,
+   "end": 53.049,
+   "spec": {
+    "type": "phone",
+    "title": "Month 2 Revenue",
+    "header": "Sean Business",
+    "big_label": "Total Sales",
+    "big_value": "$1,800",
+    "rows": [
+     {
+      "label": "Client Jobs",
+      "value": "+$1,800"
+     }
+    ],
+    "banner": "New Bookings",
+    "banner_sub": "12 driveways booked",
+    "frames": 138,
+    "seed": 753
+   }
+  },
+  {
+   "i": 9,
+   "start": 53.049,
+   "end": 57.801,
+   "spec": {
+    "type": "stacks",
+    "title": "Month 2 Expenses",
+    "subtitle": "No startup costs left",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Gas Soap",
+      "amount": 200.0
+     },
+     {
+      "label": "Ads",
+      "amount": 200.0
+     }
+    ],
+    "frames": 114,
+    "seed": 753
+   }
+  },
+  {
+   "i": 10,
+   "start": 57.801,
+   "end": 62.934,
+   "spec": {
+    "type": "bars",
+    "title": "MONTHLY PROFIT\nCOMPARISON",
+    "subtitle": "Net profit grew dramatically",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Month 1",
+      "value": 500.0
+     },
+     {
+      "label": "Month 2",
+      "value": 1400.0
+     }
+    ],
+    "hero": 1,
+    "frames": 123,
+    "seed": 753
+   }
+  },
+  {
+   "i": 11,
+   "start": 62.934,
+   "end": 67.152,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "setup fee had",
+     "hidden the true",
+     "earning power",
+     "of his work"
+    ],
+    "highlight": "earning",
+    "frames": 101,
+    "seed": 753
+   }
+  },
+  {
+   "i": 12,
+   "start": 67.152,
+   "end": 72.247,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "STARTUP COSTS",
+     "ARE A WALL",
+     "NOT YOUR WAGE"
+    ],
+    "highlight": "WALL",
+    "frames": 122,
+    "seed": 753
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "topic": "Side hustle startup costs vs recurring profit in month one vs month two",
+ "title": "Why Sean's $1,200 First Month Secretly Paid Him $500",
+ "character": "Sean, driveway pressure washer",
+ "retention_devices": "The peak reversal is Beat 11 where net profit jumps from $500 to $1,400 once one-time equipment costs vanish. Re-hooks open on setup friction (Beat 3) and month two scaling (Beat 8).",
+ "beats": [
+  {
+   "say": "Sean earned $1,200 his first month cleaning driveways.",
+   "emotion": "excited",
+   "shot": {
+    "type": "phone",
+    "title": "First Month",
+    "header": "Sean Bank",
+    "big_label": "Gross Revenue",
+    "big_value": "$1,200",
+    "rows": [
+     {
+      "label": "Driveways",
+      "value": "+$1,200"
+     }
+    ],
+    "banner": "Side Hustle Launch",
+    "banner_sub": "Month 1 earnings cleared"
+   }
+  },
+  {
+   "say": "But when he checked his bank account, his actual cash only grew by $500.",
+   "emotion": "confused",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Actual Cash Left",
+    "name": "Sean",
+    "display": "$500",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Gross Income",
+      "sub": "$1,200"
+     },
+     {
+      "label": "Take Home Cash",
+      "sub": "$500"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Before cleaning his very first driveway, he spent $400 on a pressure washer.",
+   "emotion": "curious",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "he spent $400",
+     "on a pressure",
+     "washer"
+    ],
+    "highlight": "$400"
+   }
+  },
+  {
+   "say": "Printing local flyers added $200, bringing his upfront startup costs to $600.",
+   "emotion": "annoyed",
+   "shot": {
+    "type": "line",
+    "title": "Startup Spending",
+    "subtitle": "Gear and marketing costs",
+    "fmt": "${:,}",
+    "points": [
+     0.0,
+     400.0,
+     600.0
+    ],
+    "x_labels": [
+     "Start",
+     "Ads"
+    ]
+   }
+  },
+  {
+   "say": "Gas and cleaning soap added another $100, pushing total expenses to $700.",
+   "emotion": "neutral",
+   "shot": {
+    "type": "stacks",
+    "title": "First Month Costs",
+    "subtitle": "Where revenue went",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Gas Soap",
+      "amount": 100.0
+     },
+     {
+      "label": "Ads",
+      "amount": 200.0
+     },
+     {
+      "label": "Washer",
+      "amount": 400.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Out of $1,200 revenue, those $700 in costs left just $500 in profit.",
+   "emotion": "realization",
+   "shot": {
+    "type": "bars",
+    "title": "MONTH 1 MATH\nCOSTS VS INCOME",
+    "subtitle": "Expenses took over half",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Gross",
+      "value": 1200.0
+     },
+     {
+      "label": "Costs",
+      "value": 700.0
+     },
+     {
+      "label": "Net",
+      "value": 500.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Most new side hustlers quit right here, assuming the pay is far too low.",
+   "emotion": "tense",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "SIDE HUSTLE",
+      "RETURNS FEEL",
+      "TOO LOW"
+     ],
+     "circle": "TOO LOW",
+     "sub": "Initial setup fees obscure long term profit potential"
+    }
+   }
+  },
+  {
+   "say": "But in Month 2, his equipment expense dropped completely to $0.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "Month 2 Setup",
+    "name": "Sean",
+    "display": "$0",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "Washer Expense",
+      "sub": "$0 in Month 2"
+     },
+     {
+      "label": "One Time Cost",
+      "sub": "Paid off in Month 1"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Word of mouth spread, bringing in $1,800 in total client jobs.",
+   "emotion": "optimistic",
+   "shot": {
+    "type": "phone",
+    "title": "Month 2 Revenue",
+    "header": "Sean Business",
+    "big_label": "Total Sales",
+    "big_value": "$1,800",
+    "rows": [
+     {
+      "label": "Client Jobs",
+      "value": "+$1,800"
+     }
+    ],
+    "banner": "New Bookings",
+    "banner_sub": "12 driveways booked"
+   }
+  },
+  {
+   "say": "With no gear to buy, gas and ads cost only $400 total.",
+   "emotion": "focused",
+   "shot": {
+    "type": "stacks",
+    "title": "Month 2 Expenses",
+    "subtitle": "No startup costs left",
+    "unit": 5,
+    "items": [
+     {
+      "label": "Gas Soap",
+      "amount": 200.0
+     },
+     {
+      "label": "Ads",
+      "amount": 200.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Sean kept $1,400 in net profit for his second month of work.",
+   "emotion": "triumphant",
+   "shot": {
+    "type": "bars",
+    "title": "MONTHLY PROFIT\nCOMPARISON",
+    "subtitle": "Net profit grew dramatically",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Month 1",
+      "value": 500.0
+     },
+     {
+      "label": "Month 2",
+      "value": 1400.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "That one-time setup fee had hidden the true earning power of his work.",
+   "emotion": "insightful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "setup fee had",
+     "hidden the true",
+     "earning power",
+     "of his work"
+    ],
+    "highlight": "earning"
+   }
+  },
+  {
+   "say": "First month startup costs are a wall, not your actual wage.",
+   "emotion": "inspired",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "STARTUP COSTS",
+     "ARE A WALL",
+     "NOT YOUR WAGE"
+    ],
+    "highlight": "WALL"
+   }
+  }
+ ],
+ "words": 156,
+ "angulo": "a first small business or side job: the real numbers of the first months"
+}

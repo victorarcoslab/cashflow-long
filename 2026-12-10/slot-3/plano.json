@@ -1,0 +1,308 @@
+{
+ "day": "2026-12-10",
+ "slot": 3,
+ "fps": 24,
+ "total": 74.403,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 4.793,
+   "spec": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "NINA'S SAVINGS",
+    "name": "Nina",
+    "display": "$3,000",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "Locked Savings",
+      "sub": "$3,000 locked"
+     },
+     {
+      "label": "Net Cost",
+      "sub": "$80 loss"
+     }
+    ],
+    "frames": 115,
+    "seed": 185
+   }
+  },
+  {
+   "i": 1,
+   "start": 4.793,
+   "end": 10.134,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "entire $3,000",
+     "emergency fund",
+     "into a locked",
+     "account"
+    ],
+    "highlight": "$3,000",
+    "frames": 128,
+    "seed": 185
+   }
+  },
+  {
+   "i": 2,
+   "start": 10.134,
+   "end": 14.846,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "She chased an",
+     "extra $120 in",
+     "bonus interest",
+     "for the year"
+    ],
+    "highlight": "$120",
+    "frames": 113,
+    "seed": 185
+   }
+  },
+  {
+   "i": 3,
+   "start": 14.846,
+   "end": 18.571,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CAR ENGINE",
+      "FAILS ON NINA",
+      "REPAIR NEEDED"
+     ],
+     "circle": "FAILS",
+     "sub": "Unexpected repair bill disrupts savings plan"
+    },
+    "frames": 89,
+    "seed": 185
+   }
+  },
+  {
+   "i": 4,
+   "start": 18.571,
+   "end": 22.936,
+   "spec": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "REPAIR BILL",
+    "name": "Nina",
+    "display": "$1,000",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Mechanic Charge",
+      "sub": "$1,000 repair cost"
+     }
+    ],
+    "frames": 105,
+    "seed": 189
+   }
+  },
+  {
+   "i": 5,
+   "start": 22.936,
+   "end": 28.046,
+   "spec": {
+    "type": "phone",
+    "title": "BANK APP",
+    "header": "Nina Account",
+    "big_label": "Available Cash",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Locked Cash",
+      "value": "$3,000"
+     }
+    ],
+    "banner": "WITHDRAWAL BLOCKED",
+    "banner_sub": "Locked until term expires",
+    "frames": 123,
+    "seed": 185
+   }
+  },
+  {
+   "i": 6,
+   "start": 28.046,
+   "end": 33.183,
+   "spec": {
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "EMERGENCY CARD",
+    "name": "Nina",
+    "display": "$1,000",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Card Charge",
+      "sub": "$1,000 for repair"
+     }
+    ],
+    "frames": 123,
+    "seed": 191
+   }
+  },
+  {
+   "i": 7,
+   "start": 33.183,
+   "end": 38.331,
+   "spec": {
+    "type": "stacks",
+    "title": "TOTAL REPAIR COST",
+    "subtitle": "Original bill plus card fee",
+    "unit": 20,
+    "items": [
+     {
+      "label": "Repair",
+      "amount": 1000.0
+     },
+     {
+      "label": "Interest",
+      "amount": 200.0
+     }
+    ],
+    "frames": 124,
+    "seed": 185
+   }
+  },
+  {
+   "i": 8,
+   "start": 38.331,
+   "end": 44.407,
+   "spec": {
+    "type": "bars",
+    "title": "YIELD VS COST\nCOMPARISON",
+    "subtitle": "Interest earned vs paid",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Earned",
+      "value": 120.0
+     },
+     {
+      "label": "Paid",
+      "value": 200.0
+     }
+    ],
+    "hero": 1,
+    "frames": 146,
+    "seed": 185
+   }
+  },
+  {
+   "i": 9,
+   "start": 44.407,
+   "end": 52.187,
+   "spec": {
+    "type": "phone",
+    "title": "NET RESULT",
+    "header": "Nina Summary",
+    "big_label": "Net Loss",
+    "big_value": "-$80",
+    "rows": [
+     {
+      "label": "Earned Yield",
+      "value": "+$120"
+     },
+     {
+      "label": "Card Interest",
+      "value": "-$200"
+     }
+    ],
+    "banner": "NET LOSS CALCULATED",
+    "banner_sub": "Locking cash backfired",
+    "frames": 187,
+    "seed": 185
+   }
+  },
+  {
+   "i": 10,
+   "start": 52.187,
+   "end": 56.993,
+   "spec": {
+    "type": "line",
+    "title": "NET CASH IMPACT",
+    "subtitle": "From bonus yield to net loss",
+    "fmt": "${:,}",
+    "points": [
+     120.0,
+     0.0,
+     80.0
+    ],
+    "x_labels": [
+     "yield",
+     "loss"
+    ],
+    "frames": 115,
+    "seed": 185
+   }
+  },
+  {
+   "i": 11,
+   "start": 56.993,
+   "end": 62.864,
+   "spec": {
+    "type": "stacks",
+    "title": "TWO BUCKET PLAN",
+    "subtitle": "Buffer plus locked savings",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Liquid",
+      "amount": 1000.0
+     },
+     {
+      "label": "Locked",
+      "amount": 2000.0
+     }
+    ],
+    "frames": 141,
+    "seed": 185
+   }
+  },
+  {
+   "i": 12,
+   "start": 62.864,
+   "end": 68.793,
+   "spec": {
+    "type": "bars",
+    "title": "NEW BUFFER\nPROTECTION",
+    "subtitle": "Liquid buffer covers repair",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Buffer",
+      "value": 1000.0
+     },
+     {
+      "label": "Repair",
+      "value": 1000.0
+     }
+    ],
+    "hero": 0,
+    "frames": 142,
+    "seed": 185
+   }
+  },
+  {
+   "i": 13,
+   "start": 68.793,
+   "end": 74.403,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "LIQUIDITY IS",
+     "YOUR REAL",
+     "INSURANCE"
+    ],
+    "highlight": "INSURANCE",
+    "frames": 135,
+    "seed": 185
+   }
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "topic": "The hidden cost of carrier free phone upgrades",
+ "title": "Why Chloe's 'Free' $1,200 Phone Cost Her $3,820",
+ "character": "Chloe, graphic designer",
+ "retention_devices": "Peak reversal occurs at Beat 13 showing the $1,540 net penalty of taking a free promo over cash. Re-hooks open at Beat 3 (plan lock-in trap) and Beat 11 (the cash alternative math).",
+ "beats": [
+  {
+   "say": "Why did Chloe's free phone upgrade cost $3,820?",
+   "emotion": "curious",
+   "shot": {
+    "type": "phone",
+    "title": "Carrier Bill",
+    "header": "Chloe's Line",
+    "big_label": "36-Mo Total",
+    "big_value": "$3,820",
+    "rows": [
+     {
+      "label": "Plan / mo",
+      "value": "$90"
+     },
+     {
+      "label": "Insurance",
+      "value": "$15"
+     }
+    ],
+    "banner": "Free Phone Promo",
+    "banner_sub": "36 Month Agreement Active"
+   }
+  },
+  {
+   "say": "Chloe traded in her working smartphone for a brand new $1,200 device.",
+   "emotion": "excited",
+   "shot": {
+    "type": "receipt",
+    "store": "Phone Store",
+    "items": [
+     {
+      "label": "Flagship Phone",
+      "value": "$1,200"
+     },
+     {
+      "label": "Trade-In Credit",
+      "value": "-$1,200"
+     }
+    ],
+    "total_label": "TOTAL DUE",
+    "total_value": "$0.00"
+   }
+  },
+  {
+   "say": "To claim the credit, her carrier forced her onto a premium plan.",
+   "emotion": "suspicious",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CARRIERS TRAP",
+      "BUYERS WITH",
+      "FREE UPGRADES"
+     ],
+     "circle": "TRAP",
+     "sub": "Premium plans required to unlock trade-in credit"
+    }
+   }
+  },
+  {
+   "say": "Her existing budget phone plan was costing her just $30 each month.",
+   "emotion": "calm",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "phone plan was",
+     "costing her",
+     "just $30 each",
+     "month"
+    ],
+    "highlight": "$30"
+   }
+  },
+  {
+   "say": "The required new contract jacked her bill up to $90 every month.",
+   "emotion": "tense",
+   "shot": {
+    "type": "objeto",
+    "object": "envelope",
+    "title": "New Bill",
+    "name": "Chloe",
+    "display": "$90/mo",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Required Tier",
+      "sub": "$90 per month"
+     },
+     {
+      "label": "Contract",
+      "sub": "36 months"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Across the required 36 month contract, that service alone cost $3,240.",
+   "emotion": "frustrated",
+   "shot": {
+    "type": "line",
+    "title": "3-Year Plan Cost",
+    "subtitle": "$90 per month over 36 months",
+    "fmt": "${:,}",
+    "points": [
+     90.0,
+     1080.0,
+     2160.0,
+     3240.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 36"
+    ]
+   }
+  },
+  {
+   "say": "The salesperson also tacked on monthly device protection for $15 extra.",
+   "emotion": "annoyed",
+   "shot": {
+    "type": "phone",
+    "title": "Add-On Feature",
+    "header": "Chloe's Line",
+    "big_label": "Protection",
+    "big_value": "$15/mo",
+    "rows": [
+     {
+      "label": "Coverage",
+      "value": "Full"
+     },
+     {
+      "label": "Monthly",
+      "value": "$15"
+     }
+    ],
+    "banner": "Protection Plan",
+    "banner_sub": "Added at Checkout"
+   }
+  },
+  {
+   "say": "That optional insurance added another $540 over the 3 year contract.",
+   "emotion": "shocked",
+   "shot": {
+    "type": "stacks",
+    "title": "Insurance Cost",
+    "subtitle": "$15 over 36 months",
+    "unit": 10,
+    "items": [
+     {
+      "label": "Monthly",
+      "amount": 15.0
+     },
+     {
+      "label": "36 Months",
+      "amount": 540.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "On top of that, a $40 activation fee hit her first statement.",
+   "emotion": "dismayed",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "a $40",
+     "activation fee",
+     "hit her first",
+     "statement"
+    ],
+    "highlight": "$40"
+   }
+  },
+  {
+   "say": "Altogether, Chloe's free phone trade in added up to $3,820.",
+   "emotion": "overwhelmed",
+   "shot": {
+    "type": "bars",
+    "title": "3-YEAR PROMO\nTOTAL",
+    "subtitle": "Plan + Insurance + Fee",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Plan",
+      "value": 3240.0
+     },
+     {
+      "label": "Protect",
+      "value": 540.0
+     },
+     {
+      "label": "Fee",
+      "value": 40.0
+     },
+     {
+      "label": "Total",
+      "value": 3820.0
+     }
+    ],
+    "hero": 3
+   }
+  },
+  {
+   "say": "If Chloe had simply bought the $1,200 phone outright with cash...",
+   "emotion": "thoughtful",
+   "shot": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Cash Option",
+    "name": "Chloe",
+    "display": "$1,200",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Phone Price",
+      "sub": "Paid Upfront"
+     },
+     {
+      "label": "No Lock-in",
+      "sub": "Keep Old Plan"
+     }
+    ]
+   }
+  },
+  {
+   "say": "And kept her $30 monthly budget plan, her total cost was $2,280.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "line",
+    "title": "Cash Option Cost",
+    "subtitle": "$1,200 phone + $30 plan",
+    "fmt": "${:,}",
+    "points": [
+     1230.0,
+     1560.0,
+     1920.0,
+     2280.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 36"
+    ]
+   }
+  },
+  {
+   "say": "Taking the free phone promo secretly cost her $1,540 more.",
+   "emotion": "surprised",
+   "shot": {
+    "type": "stacks",
+    "title": "Cost Comparison",
+    "subtitle": "3-Year Total Spent",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Cash Way",
+      "amount": 2280.0
+     },
+     {
+      "label": "Free Deal",
+      "amount": 3820.0
+     },
+     {
+      "label": "Extra",
+      "amount": 1540.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Nothing costs more than a free upgrade.",
+   "emotion": "wise",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "NOTHING COSTS",
+     "MORE THAN A",
+     "FREE UPGRADE"
+    ],
+    "highlight": "FREE"
+   }
+  }
+ ],
+ "words": 151,
+ "angulo": "a big purchase (car, phone, wedding, house) seen through its total cost, not its sticker price"
+}

@@ -1,0 +1,330 @@
+{
+ "day": "2026-12-10",
+ "slot": 2,
+ "fps": 24,
+ "total": 73.707,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 4.823,
+   "spec": {
+    "type": "phone",
+    "title": "Carrier Bill",
+    "header": "Chloe's Line",
+    "big_label": "36-Mo Total",
+    "big_value": "$3,820",
+    "rows": [
+     {
+      "label": "Plan / mo",
+      "value": "$90"
+     },
+     {
+      "label": "Insurance",
+      "value": "$15"
+     }
+    ],
+    "banner": "Free Phone Promo",
+    "banner_sub": "36 Month Agreement Active",
+    "frames": 116,
+    "seed": 779
+   }
+  },
+  {
+   "i": 1,
+   "start": 4.823,
+   "end": 10.949,
+   "spec": {
+    "type": "receipt",
+    "store": "Phone Store",
+    "items": [
+     {
+      "label": "Flagship Phone",
+      "value": "$1,200"
+     },
+     {
+      "label": "Trade-In Credit",
+      "value": "-$1,200"
+     }
+    ],
+    "total_label": "TOTAL DUE",
+    "total_value": "$0.00",
+    "frames": 147,
+    "seed": 779
+   }
+  },
+  {
+   "i": 2,
+   "start": 10.949,
+   "end": 14.963,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CARRIERS TRAP",
+      "BUYERS WITH",
+      "FREE UPGRADES"
+     ],
+     "circle": "TRAP",
+     "sub": "Premium plans required to unlock trade-in credit"
+    },
+    "frames": 96,
+    "seed": 779
+   }
+  },
+  {
+   "i": 3,
+   "start": 14.963,
+   "end": 19.666,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "phone plan was",
+     "costing her",
+     "just $30 each",
+     "month"
+    ],
+    "highlight": "$30",
+    "frames": 113,
+    "seed": 779
+   }
+  },
+  {
+   "i": 4,
+   "start": 19.666,
+   "end": 24.314,
+   "spec": {
+    "type": "objeto",
+    "object": "envelope",
+    "title": "New Bill",
+    "name": "Chloe",
+    "display": "$90/mo",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Required Tier",
+      "sub": "$90 per month"
+     },
+     {
+      "label": "Contract",
+      "sub": "36 months"
+     }
+    ],
+    "frames": 112,
+    "seed": 783
+   }
+  },
+  {
+   "i": 5,
+   "start": 24.314,
+   "end": 31.523,
+   "spec": {
+    "type": "line",
+    "title": "3-Year Plan Cost",
+    "subtitle": "$90 per month over 36 months",
+    "fmt": "${:,}",
+    "points": [
+     90.0,
+     1080.0,
+     2160.0,
+     3240.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 36"
+    ],
+    "frames": 173,
+    "seed": 779
+   }
+  },
+  {
+   "i": 6,
+   "start": 31.523,
+   "end": 36.941,
+   "spec": {
+    "type": "phone",
+    "title": "Add-On Feature",
+    "header": "Chloe's Line",
+    "big_label": "Protection",
+    "big_value": "$15/mo",
+    "rows": [
+     {
+      "label": "Coverage",
+      "value": "Full"
+     },
+     {
+      "label": "Monthly",
+      "value": "$15"
+     }
+    ],
+    "banner": "Protection Plan",
+    "banner_sub": "Added at Checkout",
+    "frames": 130,
+    "seed": 779
+   }
+  },
+  {
+   "i": 7,
+   "start": 36.941,
+   "end": 42.877,
+   "spec": {
+    "type": "stacks",
+    "title": "Insurance Cost",
+    "subtitle": "$15 over 36 months",
+    "unit": 10,
+    "items": [
+     {
+      "label": "Monthly",
+      "amount": 15.0
+     },
+     {
+      "label": "36 Months",
+      "amount": 540.0
+     }
+    ],
+    "frames": 142,
+    "seed": 779
+   }
+  },
+  {
+   "i": 8,
+   "start": 42.877,
+   "end": 47.448,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "a $40",
+     "activation fee",
+     "hit her first",
+     "statement"
+    ],
+    "highlight": "$40",
+    "frames": 110,
+    "seed": 779
+   }
+  },
+  {
+   "i": 9,
+   "start": 47.448,
+   "end": 53.069,
+   "spec": {
+    "type": "bars",
+    "title": "3-YEAR PROMO\nTOTAL",
+    "subtitle": "Plan + Insurance + Fee",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Plan",
+      "value": 3240.0
+     },
+     {
+      "label": "Protect",
+      "value": 540.0
+     },
+     {
+      "label": "Fee",
+      "value": 40.0
+     },
+     {
+      "label": "Total",
+      "value": 3820.0
+     }
+    ],
+    "hero": 3,
+    "frames": 135,
+    "seed": 779
+   }
+  },
+  {
+   "i": 10,
+   "start": 53.069,
+   "end": 58.076,
+   "spec": {
+    "type": "objeto",
+    "object": "calculator",
+    "title": "Cash Option",
+    "name": "Chloe",
+    "display": "$1,200",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Phone Price",
+      "sub": "Paid Upfront"
+     },
+     {
+      "label": "No Lock-in",
+      "sub": "Keep Old Plan"
+     }
+    ],
+    "frames": 120,
+    "seed": 789
+   }
+  },
+  {
+   "i": 11,
+   "start": 58.076,
+   "end": 64.946,
+   "spec": {
+    "type": "line",
+    "title": "Cash Option Cost",
+    "subtitle": "$1,200 phone + $30 plan",
+    "fmt": "${:,}",
+    "points": [
+     1230.0,
+     1560.0,
+     1920.0,
+     2280.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 36"
+    ],
+    "frames": 165,
+    "seed": 779
+   }
+  },
+  {
+   "i": 12,
+   "start": 64.946,
+   "end": 70.559,
+   "spec": {
+    "type": "stacks",
+    "title": "Cost Comparison",
+    "subtitle": "3-Year Total Spent",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Cash Way",
+      "amount": 2280.0
+     },
+     {
+      "label": "Free Deal",
+      "amount": 3820.0
+     },
+     {
+      "label": "Extra",
+      "amount": 1540.0
+     }
+    ],
+    "frames": 135,
+    "seed": 779
+   }
+  },
+  {
+   "i": 13,
+   "start": 70.559,
+   "end": 73.707,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "NOTHING COSTS",
+     "MORE THAN A",
+     "FREE UPGRADE"
+    ],
+    "highlight": "FREE",
+    "frames": 76,
+    "seed": 779
+   }
+  }
+ ]
+}

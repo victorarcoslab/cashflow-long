@@ -1,0 +1,268 @@
+{
+ "topic": "The danger of locking up your entire emergency fund for tiny extra yield",
+ "title": "Why Nina's $3,000 Savings Lockup Cost Her $80",
+ "character": "Nina, freelance illustrator",
+ "retention_devices": "The peak occurs at Beat 10 when the net math shows her $120 interest gain turned into an $80 net loss after emergency credit card fees. Re-hooks open at Beat 4 with the unexpected car breakdown and Beat 12 with the two-bucket solution.",
+ "beats": [
+  {
+   "say": "Why did Nina's $3,000 savings trap cost her $80?",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "objeto",
+    "object": "paycheck",
+    "title": "NINA'S SAVINGS",
+    "name": "Nina",
+    "display": "$3,000",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "Locked Savings",
+      "sub": "$3,000 locked"
+     },
+     {
+      "label": "Net Cost",
+      "sub": "$80 loss"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Nina put her entire $3,000 emergency fund into a locked account.",
+   "emotion": "neutral",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "entire $3,000",
+     "emergency fund",
+     "into a locked",
+     "account"
+    ],
+    "highlight": "$3,000"
+   }
+  },
+  {
+   "say": "She chased an extra $120 in bonus interest for the year.",
+   "emotion": "hopeful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "She chased an",
+     "extra $120 in",
+     "bonus interest",
+     "for the year"
+    ],
+    "highlight": "$120"
+   }
+  },
+  {
+   "say": "But two months later, her car engine suddenly broke down.",
+   "emotion": "shock",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CAR ENGINE",
+      "FAILS ON NINA",
+      "REPAIR NEEDED"
+     ],
+     "circle": "FAILS",
+     "sub": "Unexpected repair bill disrupts savings plan"
+    }
+   }
+  },
+  {
+   "say": "The local mechanic handed her a sudden $1,000 bill.",
+   "emotion": "concern",
+   "shot": {
+    "type": "objeto",
+    "object": "price_tag",
+    "title": "REPAIR BILL",
+    "name": "Nina",
+    "display": "$1,000",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Mechanic Charge",
+      "sub": "$1,000 repair cost"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Because her $3,000 was locked tight, she had zero liquid cash.",
+   "emotion": "frustration",
+   "shot": {
+    "type": "phone",
+    "title": "BANK APP",
+    "header": "Nina Account",
+    "big_label": "Available Cash",
+    "big_value": "$0",
+    "rows": [
+     {
+      "label": "Locked Cash",
+      "value": "$3,000"
+     }
+    ],
+    "banner": "WITHDRAWAL BLOCKED",
+    "banner_sub": "Locked until term expires"
+   }
+  },
+  {
+   "say": "So Nina paid the $1,000 repair using her high-interest credit card.",
+   "emotion": "anxiety",
+   "shot": {
+    "type": "objeto",
+    "object": "credit_card",
+    "title": "EMERGENCY CARD",
+    "name": "Nina",
+    "display": "$1,000",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Card Charge",
+      "sub": "$1,000 for repair"
+     }
+    ]
+   }
+  },
+  {
+   "say": "High interest added $200 in extra card fees over six months.",
+   "emotion": "pain",
+   "shot": {
+    "type": "stacks",
+    "title": "TOTAL REPAIR COST",
+    "subtitle": "Original bill plus card fee",
+    "unit": 20,
+    "items": [
+     {
+      "label": "Repair",
+      "amount": 1000.0
+     },
+     {
+      "label": "Interest",
+      "amount": 200.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Her planned $120 interest gain was wiped out by that $200 fee.",
+   "emotion": "regret",
+   "shot": {
+    "type": "bars",
+    "title": "YIELD VS COST\nCOMPARISON",
+    "subtitle": "Interest earned vs paid",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Earned",
+      "value": 120.0
+     },
+     {
+      "label": "Paid",
+      "value": 200.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "Subtracting her $120 earnings from $200 interest created an $80 net loss.",
+   "emotion": "realization",
+   "shot": {
+    "type": "phone",
+    "title": "NET RESULT",
+    "header": "Nina Summary",
+    "big_label": "Net Loss",
+    "big_value": "-$80",
+    "rows": [
+     {
+      "label": "Earned Yield",
+      "value": "+$120"
+     },
+     {
+      "label": "Card Interest",
+      "value": "-$200"
+     }
+    ],
+    "banner": "NET LOSS CALCULATED",
+    "banner_sub": "Locking cash backfired"
+   }
+  },
+  {
+   "say": "Her real loss tracked downward month by month until hitting $80.",
+   "emotion": "determination",
+   "shot": {
+    "type": "line",
+    "title": "NET CASH IMPACT",
+    "subtitle": "From bonus yield to net loss",
+    "fmt": "${:,}",
+    "points": [
+     120.0,
+     0.0,
+     80.0
+    ],
+    "x_labels": [
+     "yield",
+     "loss"
+    ]
+   }
+  },
+  {
+   "say": "To fix this, Nina kept $1,000 cash liquid and locked $2,000.",
+   "emotion": "relief",
+   "shot": {
+    "type": "stacks",
+    "title": "TWO BUCKET PLAN",
+    "subtitle": "Buffer plus locked savings",
+    "unit": 50,
+    "items": [
+     {
+      "label": "Liquid",
+      "amount": 1000.0
+     },
+     {
+      "label": "Locked",
+      "amount": 2000.0
+     }
+    ]
+   }
+  },
+  {
+   "say": "Her $1,000 emergency buffer now covers sudden bills without credit debt.",
+   "emotion": "satisfaction",
+   "shot": {
+    "type": "bars",
+    "title": "NEW BUFFER\nPROTECTION",
+    "subtitle": "Liquid buffer covers repair",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Buffer",
+      "value": 1000.0
+     },
+     {
+      "label": "Repair",
+      "value": 1000.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "Liquidity is insurance: never lock up cash you might need tomorrow.",
+   "emotion": "empowerment",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "LIQUIDITY IS",
+     "YOUR REAL",
+     "INSURANCE"
+    ],
+    "highlight": "INSURANCE"
+   }
+  }
+ ],
+ "words": 151,
+ "angulo": "a mistake with savings or an emergency that had no fund behind it, and the fix"
+}
