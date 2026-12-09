@@ -1,0 +1,29 @@
+{
+ "day": "2026-12-10",
+ "videos": [
+  {
+   "slot": 1,
+   "id": "gq3Vemjzzw0",
+   "title": "Why Sean's $1,200 Side Hustle Only Paid $500",
+   "topic": "Side hustle startup costs vs recurring profit in month one vs month two",
+   "publish_at": "2026-12-10T14:05:00+00:00",
+   "estilo": "cena3d"
+  },
+  {
+   "slot": 2,
+   "id": "zX_lhk328nA",
+   "title": "The $3,820 Trap Behind Chloe's Free Phone Upgrade",
+   "topic": "The hidden cost of carrier free phone upgrades",
+   "publish_at": "2026-12-10T18:05:00+00:00",
+   "estilo": "cena3d"
+  },
+  {
+   "slot": 3,
+   "id": "ayhypftTZEY",
+   "title": "How Nina's $3,000 Savings Trap Cost Her $80",
+   "topic": "The danger of locking up your entire emergency fund for tiny extra yield",
+   "publish_at": "2026-12-10T22:05:00+00:00",
+   "estilo": "cena3d"
+  }
+ ]
+}
