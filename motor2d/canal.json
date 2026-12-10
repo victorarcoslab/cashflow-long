@@ -1,0 +1,37 @@
+{
+ "nome": "Cashflow Tales",
+ "nicho": "money, business and personal finance stories with real numbers",
+ "formato": "a real money story or money fact with concrete numbers: what someone did with money, how a common money habit really costs, how compound interest/debt/fees work. Real people only if well documented.",
+ "cenas": [
+  "chart",
+  "stack",
+  "number",
+  "versus",
+  "think",
+  "timer",
+  "phone",
+  "building",
+  "react",
+  "travel"
+ ],
+ "props": [
+  "coin",
+  "bill",
+  "moneybag",
+  "card",
+  "house",
+  "car",
+  "crown",
+  "trophy",
+  "clock"
+ ],
+ "categoria": 27,
+ "hashtags": [
+  "#money",
+  "#personalfinance",
+  "#cashflowtales"
+ ],
+ "ideias": "Examples of the kind: the latte factor math, why lottery winners go broke, the real cost of a car loan.",
+ "voz": "am_michael",
+ "evitar": []
+}
