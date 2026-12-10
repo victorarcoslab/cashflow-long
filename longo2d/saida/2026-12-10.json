@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-10",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-10T00:28:54+00:00",
+ "title": "The 4% Rule: Why the 25x Formula Fails (and How to Fix It)",
+ "topic": "how sequence of returns risk and fixed spending break the 4 percent rule",
+ "duration": 770.0,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "395.65: the portfolio amount $901,633 contradicts the narrated value of $892,617",
+   "492.15: the calendar shows '50 AGE' but the narration specifies bankruptcy by age sixty"
+  ]
+ },
+ "words": 1655,
+ "minutos_de_maquina": 37.6,
+ "video_id": "ndQYHsL7iR0",
+ "url": "https://youtu.be/ndQYHsL7iR0",
+ "capa": "ok",
+ "etapa": "fim"
+}
