@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-12",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-12T06:29:05+00:00",
+ "title": "The 4% Rule Explained: Why 25x Math Can Fail",
+ "topic": "How the 25x spending rule works and why early retirement breaks it",
+ "duration": 731.7,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "173.85: empty frame"
+  ]
+ },
+ "words": 1505,
+ "minutos_de_maquina": 34.7,
+ "video_id": "jZfLg8sXyi8",
+ "url": "https://youtu.be/jZfLg8sXyi8",
+ "capa": "ok",
+ "etapa": "fim"
+}
