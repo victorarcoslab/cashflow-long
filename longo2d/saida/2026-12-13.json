@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-13",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-13T05:10:19+00:00",
+ "title": "Why This \"Easy\" Business Loan Almost Ruined Sam",
+ "topic": "how merchant cash advance factor rates destroy daily cashflow",
+ "duration": 768.0,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "9.60: Missing asset placeholder icon in top-left corner (persists in multiple frames including 105.60, 201.60, 259.20, 278.40, etc.)",
+   "163.20: The contract document is an empty white box missing the 'fine print' mentioned in the narration",
+   "259.20: Graphic shows a negative -$3,000 which contradicts the 'profit margin' text and the narration describing a successful business"
+  ]
+ },
+ "words": 1769,
+ "minutos_de_maquina": 29.4,
+ "video_id": "hMA0J223I6U",
+ "url": "https://youtu.be/hMA0J223I6U",
+ "capa": "ok",
+ "etapa": "fim"
+}
