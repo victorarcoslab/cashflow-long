@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-14",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-14T04:20:21+00:00",
+ "title": "The Hidden Home Expense That Traps New Buyers",
+ "topic": "The hidden cumulative cost of long-term home maintenance",
+ "duration": 704.4,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "96.80: Text truncated as 'SPACIOUS NEW HOM'",
+   "660.00: Frame artwork is missing"
+  ]
+ },
+ "words": 1555,
+ "minutos_de_maquina": 26.6,
+ "video_id": "Fbi0ln46ppA",
+ "url": "https://youtu.be/Fbi0ln46ppA",
+ "capa": "ok",
+ "etapa": "fim"
+}
