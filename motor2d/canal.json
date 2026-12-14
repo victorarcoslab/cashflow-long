@@ -1,8 +1,9 @@
 {
  "nome": "Cashflow Tales",
  "nicho": "money, business and personal finance stories with real numbers",
- "formato": "a real money story or money fact with concrete numbers: what someone did with money, how a common money habit really costs, how compound interest/debt/fees work. Real people only if well documented.",
+ "formato": "'What happens if you...?' about ONE everyday money habit the viewer has (paying only the minimum, a daily coffee, leasing a car, leaving cash in checking, ignoring a subscription): follow THEIR money step by step over time (month 1, year 1, year 10) with real, checkable math and one twist. Real people only if well documented.",
  "cenas": [
+  "hook",
   "chart",
   "stack",
   "number",
@@ -82,5 +83,22 @@
    ]
   }
  },
- "tiktok": "cashflowtales.tv"
+ "tiktok": "cashflowtales.tv",
+ "padrao": {
+  "medido_em": "2026-12-14",
+  "gancho": "Line 1 asks the question with 'you' and a dollar amount; scene 1 shows the money itself (hook with action 'show' and prop bill, coin or card, or stack).",
+  "titulos": [
+   "What Happens If You Only Pay the Minimum?",
+   "What Happens If You Save $5 a Day?",
+   "What Happens If You Never Cancel a Free Trial?"
+  ],
+  "titulo_max": 48,
+  "titulo_proibido": [
+   "trap",
+   "sneaky",
+   "brutal",
+   "explained"
+  ],
+  "fora": "scams and fraud, psychology effects, company histories, the human body"
+ }
 }
