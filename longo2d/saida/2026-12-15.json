@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-15",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-15T10:44:11+00:00",
+ "title": "Why a $12,500/Mo Business Kept Running Out of Cash",
+ "topic": "How customer churn quietly destroys recurring business cash flow",
+ "duration": 736.3,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "119.60: Truncated text in yellow label ('MONTH 1: $2,50' instead of '$2,500')",
+   "561.20: Truncated word in yellow label ('CLIENT SATISFACT' instead of 'CLIENT SATISFACTION')"
+  ]
+ },
+ "words": 1513,
+ "minutos_de_maquina": 36.9,
+ "video_id": "8_x6UfPOPQc",
+ "url": "https://youtu.be/8_x6UfPOPQc",
+ "capa": "ok",
+ "etapa": "fim"
+}
