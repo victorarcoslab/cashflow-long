@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-17",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-17T00:46:03+00:00",
+ "title": "How an $18,000 Month Almost Broke Her Business",
+ "topic": "Customer Concentration Risk and Accounts Receivable Cash Drag",
+ "duration": 689.9,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "94.60: The top-right label 'MASSIVE CONTRACT' is clipped off by the right frame edge."
+  ]
+ },
+ "words": 1536,
+ "minutos_de_maquina": 57.0,
+ "video_id": "sGOGJI3c1L8",
+ "url": "https://youtu.be/sGOGJI3c1L8",
+ "capa": "ok",
+ "etapa": "fim"
+}
