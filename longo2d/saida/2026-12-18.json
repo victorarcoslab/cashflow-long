@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-18",
+ "canal": "Cashflow Tales",
+ "status": "publicado",
+ "at": "2026-12-18T18:02:40+00:00",
+ "title": "Why Paper Profit Can Secretly Drain Your Bank Account",
+ "topic": "Why Loan Principal Repayments Can Drain Cash Despite High Profits",
+ "duration": 778.0,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "126.10: Marcus and his blue clipboard are missing from the frame despite the narration.",
+   "475.30: Caption mentions $35,000 and chart shows costs exceeding revenue, contradicting the narration ($40,000 revenue, $31,500 expenses).",
+   "669.30: Caption mentions $29,000, which is not mentioned in the narration."
+  ]
+ },
+ "words": 1780,
+ "minutos_de_maquina": 70.1,
+ "video_id": "qhG1jthSaUQ",
+ "url": "https://youtu.be/qhG1jthSaUQ",
+ "capa": "ok",
+ "etapa": "fim"
+}
